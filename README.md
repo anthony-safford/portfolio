@@ -2,8 +2,6 @@
 
 The source of Anthony Safford's portfolio site: a folded map of six sheets that you explore by turning from one to the next, built with a craftsman's care.
 
-> The live roadmap map goes here once the board exists.
-
 ## How it's built
 
 - Astro and strict TypeScript, with every sheet's spec kept next to its code.
