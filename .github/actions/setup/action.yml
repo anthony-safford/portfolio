@@ -1,0 +1,16 @@
+name: Set up the site
+description: Install pnpm, the pinned Node and the dependencies.
+runs:
+  using: composite
+  steps:
+    # Containers run as root over a checkout owned by another user, and git
+    # refuses that, which stops `lefthook install` (the prepare script).
+    - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      shell: bash
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
