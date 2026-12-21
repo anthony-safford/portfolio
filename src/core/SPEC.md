@@ -1,0 +1,450 @@
+---
+parent: docs/INTENTION.md#navigation
+refs: [behaim-erdapfel-1492]
+---
+
+# Core
+
+The pure-TypeScript heart of the site: the map of sheets and the navigator that moves a visitor across it. Nothing here touches the page, measures time or uses the network, so everything in it can be tested without a browser. It holds two board features: Map and Navigator Core, and Motion Core and Motion Tokens (whose token values are specified in `src/tokens/SPEC.md`).
+
+## Map and Navigator Core
+
+### Purpose
+
+The map decides which sheet lies beyond each edge of each sheet, and the navigator turns a visitor's lean and presses into moves between them. Together they let visitors handle the portfolio "as if handling a real map and its pages" (Navigation), and, because the only way anywhere is through an edge, they keep the deliberate friction of a site that is explored rather than processed.
+
+### Scope
+
+In: the map data (six sheets and their places), the rule that says what lies beyond each edge, the navigator's states and the events that move it between them.
+
+Out: how any of it looks or sounds (the shell and the sheets), how long a turn takes (Motion Core and Motion Tokens), the words on edge labels and on dead-end notes (shell and sheets), URLs and the browser's Back button (shell routing), input devices (shell input). Any travel animation for links and Back is version 2 (one idea: a sailing screen); for now they simply arrive.
+
+### Behaviour
+
+**The map.** Six sheets sit on a grid, each at a coordinate. Crossroads is the centre (0,0). Workshop is east of it (1,0), Guild Hall west (-1,0), Exhibition north (0,1), Drawing Room south (0,-1), and Pumping Station two turns south (0,-2). The map is plain data. Adding a sheet later means adding a coordinate, not changing the rules.
+
+**What lies beyond an edge.** Every sheet has four edges (north, east, south, west) and each one has exactly one outcome:
+
+- _North and south_ lead to the sheet in the neighbouring grid cell, if one exists. If none exists, the edge is a **dead end**. The first dead ends are north of Exhibition and south of Pumping Station. There are no corner exits, only real neighbours.
+- _East and west_ travel along the sheet's row and wrap round like a globe (Behaim's Erdapfel, 1492): east of the last sheet in a row is the first, so east of Workshop is Guild Hall and west of Guild Hall is Workshop. A wrap is an ordinary turn. When a row holds one sheet, that sheet is both neighbours: the edge is a **spin**, and the sheet turns all the way round and lands on itself. A sheet may claim its east and west edges for its own use, as the Exhibition does to walk its hall: the map data marks them, the navigator treats a claimed edge as neither a turn nor a spin, and the shell hands presses on it to the sheet.
+
+**The navigator.** It is a small state machine that is fed events and reports its state. It is always in one of four states:
+
+- _Resting_ on a sheet.
+- _Leaning_ toward an edge that leads somewhere (a dead end cannot be leaned toward, and stays flat until pressed), with a progress from 0 to 1. This is the sheet's corner lifting as the visitor hovers or drags. Releasing a lean ends it with no move, unless it is released past halfway (a touch drag), which commits the turn.
+- _Turning_ from one sheet to the next, or round to the same sheet for a spin.
+- _Refusing_: the failed attempt at a dead end, which carries a count of how many times the visitor has tried this edge on this sheet, so the shell can escalate its notes. The count belongs to the sheet: it starts again at one whenever the visitor has left the sheet and come back.
+
+The navigator never measures time, so it has no timers and never asks the computer what time it is. The shell tells it when a turn or refusal has finished, and the shell, not the navigator, knows how long that takes.
+
+While a turn, a spin or a refusal is playing, input is locked: presses and leans are ignored and not queued. An interrupt or speed-up was rejected, since a real page cannot be hurried.
+
+A link or the browser's Back can ask for a sheet that is not next door. In version 1 the navigator does not turn through the sheets between: it **arrives**, resting on the asked-for sheet at once.
+
+An arrival wins over a move in progress: if Back arrives mid-turn, the turn is cut short, since the page address must match the sheet.
+
+A navigator starts at whichever sheet it is given, so a visitor who arrives by a link to Workshop starts resting on Workshop.
+
+### Criteria
+
+#### Six sheets at their places
+
+`req~map-six-sheets~1`
+
+The map SHALL hold exactly six sheets at these coordinates: Crossroads (0,0), Workshop (1,0), Guild Hall (-1,0), Exhibition (0,1), Drawing Room (0,-1) and Pumping Station (0,-2).
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### No two sheets share a place
+
+`req~map-places-unique~1`
+
+The map SHALL NOT hold two sheets at the same coordinate.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Vertical edges lead to the neighbouring cell
+
+`req~edge-vertical-neighbour~1`
+
+WHEN a visitor moves north or south from a sheet and a sheet exists in the neighbouring grid cell, the map SHALL report that sheet as the destination.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Vertical edges end
+
+`req~edge-vertical-dead-end~1`
+
+IF no sheet exists in the neighbouring grid cell, THEN the map SHALL report the north or south edge as a dead end.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Rows wrap east and west
+
+`req~edge-row-wraps~1`
+
+WHEN a visitor moves east or west from a sheet that shares its row with other sheets, the map SHALL report the next sheet along the row in that direction, and past the end of the row SHALL report the sheet at the other end.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A row of one spins
+
+`req~edge-row-of-one-spins~1`
+
+IF a sheet is alone in its row and has not claimed its east and west edges, THEN the map SHALL report both as a spin, with the sheet itself as the destination; and a claimed edge SHALL be reported as claimed, with no destination.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### No corner exits
+
+`req~edge-no-diagonals~1`
+
+The map SHALL offer only north, east, south and west as directions of travel.
+
+Covers:
+
+- feat~navigation~1
+- feat~explored-not-processed~1
+
+Needs: utest
+
+#### The navigator starts resting
+
+`req~navigator-starts-resting~1`
+
+WHEN a navigator is created with a sheet from the map, it SHALL be resting on that sheet.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### An unknown sheet is refused
+
+`req~navigator-unknown-start~1`
+
+IF a navigator is created with a sheet that is not on the map, THEN it SHALL fail with an error and SHALL NOT choose a sheet of its own.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A press turns to the neighbour
+
+`req~navigator-press-turns~1`
+
+WHEN a visitor presses an edge that leads to a sheet and the navigator is resting or leaning, the navigator SHALL turn toward that sheet in the direction pressed.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A turn ends on its destination
+
+`req~navigator-turn-ends~1`
+
+WHEN the shell reports that a turn has finished, the navigator SHALL rest on the sheet it turned to.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Leaning reports where the visitor leans
+
+`req~navigator-lean-reported~1`
+
+WHILE the visitor leans toward an edge, the navigator SHALL report that edge and a progress between 0 and 1, so the sheet's lift and the colour seep can follow it.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A dead end cannot be leaned toward
+
+`req~navigator-no-lean-at-dead-end~1`
+
+IF a visitor leans toward an edge that is a dead end, THEN the navigator SHALL stay resting and SHALL report no lean.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Releasing a short lean does nothing
+
+`req~navigator-short-release~1`
+
+WHEN a lean is released at no more than halfway, the navigator SHALL return to resting on the same sheet without turning.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Releasing a long lean turns
+
+`req~navigator-long-release~1`
+
+WHEN a lean toward an edge that leads to a sheet is released at more than halfway, the navigator SHALL turn toward that sheet.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A dead end refuses
+
+`req~navigator-dead-end-refuses~1`
+
+WHEN a visitor presses an edge that is a dead end, the navigator SHALL enter the refusing state and SHALL stay on the same sheet.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Refusals are counted
+
+`req~navigator-refusals-counted~1`
+
+WHEN a visitor is refused at the same dead end again without having left the sheet, the navigator SHALL report a higher count of refusals than before, so the notes can escalate.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Leaving a sheet resets its refusals
+
+`req~navigator-refusals-reset~1`
+
+WHEN a visitor has left a sheet and is refused at one of its dead ends again, the navigator SHALL report a count of one.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A spin turns round
+
+`req~navigator-spin-turns~1`
+
+WHEN a visitor presses a spin edge, the navigator SHALL turn, and on finishing SHALL rest on the same sheet.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A link or Back arrives at once
+
+`req~navigator-arrives~1`
+
+WHEN the shell asks the navigator to arrive at a sheet on the map, the navigator SHALL rest on that sheet immediately, without turning, whatever sheet it was on and even while a turn is playing.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Arriving at an unknown sheet is refused
+
+`req~navigator-unknown-arrival~1`
+
+IF the shell asks the navigator to arrive at a sheet that is not on the map, THEN the navigator SHALL fail with an error and SHALL stay where it is.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Input is locked while a move plays
+
+`req~navigator-input-locked~1`
+
+WHILE a turn or a refusal is playing, the navigator SHALL ignore every press and lean, and SHALL NOT queue them for later.
+
+Covers:
+
+- feat~navigation~1
+- feat~explored-not-processed~1
+
+Needs: utest
+
+#### The navigator measures no time
+
+`req~navigator-no-timekeeping~1`
+
+The navigator SHALL change state only when it is given an event, and SHALL NOT read the system time or set a timer.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+### Open questions
+
+1. **Reference catalog.** `behaim-erdapfel-1492` needs an entry in `docs/references.yml` when that file is made.
+
+## Motion Core and Motion Tokens
+
+### Purpose
+
+Give every moving part of the site one clock, one way to start an animation and one way to honour a visitor's wish for less motion, so a sheet cannot drift out of step with the rest or ignore the setting.
+
+### Scope
+
+In: the motion mode (Normal or Reduced), the shared ticker, and the animation adapter. Out: the token values and how they reach the page (`src/tokens`), what any animation looks like (the shell and the sheets), and the navigator's rules (above).
+
+### Behaviour
+
+**Mode.** The core holds one motion mode, Normal or Reduced, and is given it as input. It never looks at the visitor's system setting itself: one small piece of the shell reads the setting and hands the mode over. If the visitor changes the setting mid-visit, the shell hands over the new mode and the core uses it from then on. Everything that moves reads its values through the core, so no renderer branches on a flag.
+
+**Ticker.** One shared ticker drives every per-frame update on the site. It takes a frame source: the browser's frame callback in the page, a hand-wound one in tests. Each frame it gives every subscriber the milliseconds since the previous frame, never more than 100. A hidden tab pauses frames, so the first frame back would otherwise report a gap of minutes and fling every moving part to its end; capped, the site resumes where it left off. When nothing is subscribed it asks for no more frames.
+
+**Adapter.** Animations that need keyframes go through one thin adapter, which hides the animation library behind an interface the shell and sheets share. The core defines that interface and holds no library code; the binding to Motion (MIT, chosen because it is small and can be swapped) sits in the shell, because Motion animates page elements and the core touches no page. Nothing else imports it, and the full timeline build loads lazily per sheet only where choreography needs it. An animation reports its completion once, which is how the shell learns a turn has finished.
+
+### Criteria
+
+#### The core holds a motion mode
+
+`req~motion-mode-input~1`
+
+The core SHALL hold exactly one motion mode, Normal or Reduced, and SHALL take it as input.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A change of mode applies at once
+
+`req~motion-mode-live~1`
+
+WHEN the motion mode changes while a sheet is showing, the core SHALL use the new mode's values from the next read, without a reload.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### Only one place reads the setting
+
+`req~motion-setting-read-once~1`
+
+The code base SHALL read the visitor's reduced-motion system setting in exactly one place.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### One ticker for every frame
+
+`req~motion-single-ticker~1`
+
+WHILE any number of subscribers are running, the ticker SHALL ask its frame source for one frame per frame, and SHALL call each subscriber once per frame with the milliseconds since the previous frame.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### An idle ticker stops
+
+`req~motion-ticker-idle~1`
+
+WHEN the last subscriber leaves, the ticker SHALL stop asking for frames, and WHEN a subscriber joins again, SHALL start asking again.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### The animation library has one door
+
+`req~motion-adapter-only~1`
+
+No file other than the adapter's binding in the shell SHALL import the animation library, and no file in `src/core` SHALL import it.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### A long gap is capped
+
+`req~motion-ticker-gap-cap~1`
+
+WHEN a frame arrives more than 100 milliseconds after the previous one, the ticker SHALL report 100 milliseconds to its subscribers.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+#### An animation finishes once
+
+`req~motion-finish-once~1`
+
+WHEN an animation started through the adapter completes, the adapter SHALL report completion exactly once, and SHALL report nothing if it was cancelled.
+
+Covers:
+
+- feat~navigation~1
+
+Needs: utest
+
+### Open questions
+
+None.
