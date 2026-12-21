@@ -1,0 +1,9 @@
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+.local/
+pnpm-lock.yaml
+tests/visual/__snapshots__/

@@ -1,0 +1,109 @@
+import js from '@eslint/js';
+import vitest from '@vitest/eslint-plugin';
+import astro from 'eslint-plugin-astro';
+import unicorn from 'eslint-plugin-unicorn';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+// Naming standards (dev-principles, 4 Dec): functions are verbs, variables and
+// classes are nouns, booleans read as questions, whole words, tests say the
+// behaviour. The rules below enforce what a linter can; the rest is review.
+// Abbreviations that are banned in names (whole words instead). Extend the
+// list when review catches a new one.
+const bannedAbbreviations =
+  '^(err|cb|btn|val|vals|idx|msg|ctx|evt|tmp|arr|str|num|obj|fn|el|elem|cfg|conf|param|params|attr|attrs|dest|src|prev|curr|cnt|len|ret|res|req|resp|dir|pos|img|doc|docs|impl)$';
+
+const notAbbreviated = { regex: bannedAbbreviations, match: false };
+
+const namingConvention = [
+  'error',
+  { selector: 'default', format: ['camelCase'], custom: notAbbreviated },
+  { selector: 'import', format: ['camelCase', 'PascalCase'], custom: notAbbreviated },
+  { selector: 'variable', format: ['camelCase', 'UPPER_CASE'], custom: notAbbreviated },
+  {
+    selector: ['variable', 'parameter', 'classProperty', 'accessor'],
+    types: ['boolean'],
+    format: ['PascalCase'],
+    prefix: ['is', 'has', 'can', 'should', 'does', 'will'],
+  },
+  { selector: 'typeLike', format: ['PascalCase'], custom: notAbbreviated },
+  { selector: 'enumMember', format: ['PascalCase'] },
+  // Quoted keys (HTTP headers, JSON) are allowed as they are; environment
+  // variable names in objects keep their UPPER_CASE.
+  { selector: 'objectLiteralProperty', modifiers: ['requiresQuotes'], format: null },
+  {
+    selector: 'objectLiteralProperty',
+    format: ['camelCase', 'UPPER_CASE'],
+    custom: notAbbreviated,
+  },
+  // A leading underscore marks an unused parameter.
+  {
+    selector: 'parameter',
+    modifiers: ['unused'],
+    format: ['camelCase'],
+    leadingUnderscore: 'allow',
+    custom: notAbbreviated,
+  },
+];
+
+export default defineConfig(
+  globalIgnores([
+    'dist/',
+    '.astro/',
+    'coverage/',
+    'playwright-report/',
+    'test-results/',
+    '.local/',
+  ]),
+  js.configs.recommended,
+  ...tseslint.configs.strictTypeChecked,
+  ...tseslint.configs.stylisticTypeChecked,
+  ...astro.configs.recommended,
+  {
+    files: ['**/*.{ts,js}'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  {
+    // The Astro parser does not take projectService; it reads the tsconfig itself.
+    files: ['**/*.astro'],
+    languageOptions: {
+      parserOptions: { project: './tsconfig.json', tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  {
+    // TypeScript's strictest settings require bracket access on environment
+    // variables (index signatures), so the dot-notation rule must allow it.
+    rules: {
+      '@typescript-eslint/dot-notation': ['error', { allowIndexSignaturePropertyAccess: true }],
+    },
+  },
+  {
+    files: ['**/*.{ts,js}'],
+    plugins: { unicorn },
+    rules: {
+      '@typescript-eslint/naming-convention': namingConvention,
+      // Whole words: no one-letter names (coordinates excepted).
+      'id-length': ['error', { min: 2, exceptions: ['x', 'y'] }],
+      'unicorn/filename-case': ['error', { case: 'kebabCase' }],
+    },
+  },
+  {
+    files: ['**/*.test.ts', 'tests/**/*.ts'],
+    plugins: { vitest },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      'vitest/valid-title': 'error',
+      'vitest/consistent-test-it': ['error', { fn: 'it', withinDescribe: 'it' }],
+    },
+  },
+  {
+    // Config files are named by their tools, not by us.
+    files: ['*.config.{js,ts}', '**/*.config.{js,ts}'],
+    rules: {
+      'unicorn/filename-case': 'off',
+      '@typescript-eslint/naming-convention': 'off',
+    },
+  },
+);
