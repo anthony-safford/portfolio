@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Pages, scripts and styles (brotli)",
+    "path": "dist/**/*.{html,js,css}",
+    "brotli": true,
+    "limit": "220 kB"
+  }
+]
