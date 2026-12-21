@@ -1,0 +1,5 @@
+# pnpm settings. Only these packages may run install scripts.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  workerd: true

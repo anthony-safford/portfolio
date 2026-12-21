@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+.cloudflare/
+
+# test output
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+.oft/
+
+# local-only workshop material and the private-term list (see tools/guard)
+.local/
+
+# environment and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.log

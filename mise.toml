@@ -1,0 +1,5 @@
+# Local tool versions (mise). CI reads .node-version and package.json instead.
+[tools]
+node = "26.15.1"
+java = "temurin-21"
+pnpm = "12.30.1"
