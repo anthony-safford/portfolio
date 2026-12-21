@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver"],
+  "timezone": "Europe/London",
+  "schedule": ["before 6am on monday"],
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "chore(deps):",
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "Minor and patch updates arrive together, one pull request a week.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "weekly minor and patch updates",
+      "matchPackageNames": ["!@playwright/test", "!mcr.microsoft.com/playwright", "!typescript"]
+    },
+    {
+      "description": "The Playwright package and its pinned test image must move together.",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright and its image"
+    },
+    {
+      "description": "TypeScript stays below 6.1 until typescript-eslint supports it.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    },
+    {
+      "description": "A new Node major is a decision, not an automatic update.",
+      "matchDatasources": ["node-version"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The OpenFastTrace version used by the traceability gate.",
+      "managerFilePatterns": ["/^tools/trace/oft\\.version$/"],
+      "matchStrings": ["^(?<currentValue>\\S+)\\s*$"],
+      "depNameTemplate": "org.itsallcode.openfasttrace:openfasttrace",
+      "datasourceTemplate": "maven"
+    }
+  ]
+}
