@@ -1,0 +1,24 @@
+name: Red-proof
+
+# Proves every gate still fails against its own deliberate violation. Weekly,
+# and by hand whenever a gate's configuration changes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  red-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pnpm build
+      - run: pnpm red-proof
