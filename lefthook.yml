@@ -1,0 +1,23 @@
+# Local hooks (Lefthook). Anything slow runs in CI instead.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: '*.{js,ts,astro,json,jsonc,md,yml,yaml,css}'
+      run: pnpm exec prettier --check {staged_files}
+    lint:
+      glob: '*.{js,ts,astro}'
+      run: pnpm exec eslint {staged_files}
+    # Reads the gitignored .local/private-terms.txt as well as the generic rules.
+    boundary:
+      run: node tools/guard/boundary.ts --staged
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  commands:
+    gates:
+      run: pnpm typecheck && pnpm test && pnpm trace
