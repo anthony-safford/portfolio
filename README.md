@@ -2,11 +2,38 @@
 
 The source of Anthony Safford's portfolio site: a folded map of six sheets that you explore by turning from one to the next, built with a craftsman's care.
 
+> The live roadmap map goes here once the board exists.
+
 ## How it's built
 
 - Astro and strict TypeScript, with every sheet's spec kept next to its code.
 - Every decision is written down in [`docs/decisions/`](docs/decisions/) with the reasons and the alternatives rejected.
 - Every object on the site is tied to a real historical reference, catalogued in [`docs/references/`](docs/references/).
+
+## Working on it
+
+Node is pinned in [`.node-version`](.node-version) and pnpm in `package.json`; [mise](https://mise.jdx.dev/) installs both (and Java, for the traceability check) with `mise install`.
+
+```sh
+pnpm install
+pnpm dev        # the site at http://localhost:4321
+pnpm check      # every gate that runs without a browser
+```
+
+Every change passes these gates in CI before it merges:
+
+| Gate                   | What it checks                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Format, lint and types | Prettier, ESLint (including the naming standards) and `astro check`                                              |
+| Commits                | Conventional Commits; no co-author or tool trailers                                                              |
+| Tests                  | Vitest; the pure core in `src/core` must be fully covered                                                        |
+| Traceability           | Every spec criterion covers an item in `docs/INTENTION.md`; no dangling links; each spec's parent heading exists |
+| Pull request           | The description cites the criterion it serves (not needed for chore and deps work)                               |
+| Public boundary        | No secrets, stray email addresses, oversized files or private terms                                              |
+| Size and speed         | Size budget, then Lighthouse against Core Web Vitals on a throttled mobile profile                               |
+| Visual                 | Screenshots in Chromium, Firefox and WebKit against baselines made only in CI                                    |
+
+`pnpm red-proof` plants one deliberate violation per gate and checks that each gate fails.
 
 ## AI assistance
 
