@@ -31,9 +31,9 @@ Out: how any of it looks or sounds (the shell and the sheets), how long a turn t
 **The navigator.** It is a small state machine that is fed events and reports its state. It is always in one of four states:
 
 - _Resting_ on a sheet.
-- _Leaning_ toward an edge that leads somewhere (a dead end cannot be leaned toward, and stays flat until pressed), with a progress from 0 to 1. This is the sheet's corner lifting as the visitor hovers or drags. Releasing a lean ends it with no move, unless it is released past halfway (a touch drag), which commits the turn.
+- _Leaning_ toward an edge that leads somewhere (a dead end or a claimed edge cannot be leaned toward, and stays flat; a dead end is refused when pressed, and a press on a claimed edge does nothing here, since the shell hands it to the sheet), with a progress from 0 to 1. This is the sheet's corner lifting as the visitor hovers or drags. Releasing a lean ends it with no move, unless it is released past halfway (a touch drag), which commits the turn.
 - _Turning_ from one sheet to the next, or round to the same sheet for a spin.
-- _Refusing_: the failed attempt at a dead end, which carries a count of how many times the visitor has tried this edge on this sheet, so the shell can escalate its notes. The count belongs to the sheet: it starts again at one whenever the visitor has left the sheet and come back.
+- _Refusing_: the failed attempt at a dead end, which carries a count of how many times the visitor has tried this edge on this sheet, so the shell can escalate its notes. The count belongs to the sheet: it starts again at one whenever the visitor has left the sheet and come back. A spin does not count as leaving, since the sheet lands on itself, so the count carries on through it.
 
 The navigator never measures time, so it has no timers and never asks the computer what time it is. The shell tells it when a turn or refusal has finished, and the shell, not the navigator, knows how long that takes.
 
@@ -327,7 +327,7 @@ Needs: utest
 
 ### Open questions
 
-1. **Reference catalog.** `behaim-erdapfel-1492` needs an entry in `docs/references.yml` when that file is made.
+None.
 
 ## Motion Core and Motion Tokens
 
