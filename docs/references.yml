@@ -1,0 +1,440 @@
+# The references catalogue: every real thing a sheet is drawn after, with where to find it and on
+# what terms. A spec cites an entry by its `id` in the `refs:` list of its front matter, and the
+# traceability gate (tools/trace) fails a spec that cites an id this file does not have.
+#
+# The gate finds ids by matching lines of the form `- id: some-id`, so an id is written bare:
+# no quotes, no trailing comment.
+#
+# Fields
+#   id            the name specs cite; lower case, hyphens, ends in a year when the object has one
+#   title         what the thing is
+#   kind          photograph, drawing, painting, map, object, building, document, textile, icon
+#   creator       who made it (only where checked)
+#   date          when it was made or taken
+#   source        the page that holds it (a stable link; never a search page)
+#   licence       the terms the source gives, as an SPDX-style short name where one exists
+#   local-copy    the file in Anthony's private references folder (not in this repo)
+#   used-by       the areas whose specs cite it
+#   confirmed     yes: link, creator and licence were read on the source page
+#                 partly: some of them were; `to-confirm` says which are not. It also covers
+#                 best-guess entries, where the exact photograph could not be found and the
+#                 nearest candidate (or the commonest licence seen, CC BY-SA) was taken
+#                 no: taken from the local file's name only; `to-confirm` says what is missing
+#   to-confirm    what still has to be read off the source page
+#   note          anything a reader needs
+#
+# The site draws after these; it does not reproduce them. The licence is recorded so that a
+# credits page can attribute each one correctly, and so that no image of a restricted source is
+# ever added to the repo by mistake.
+# Due diligence here is best effort: the references live in the FigJam record, not on the site.
+# Last checked: 22 Dec 2026.
+
+references:
+  # ---- The map and the way between sheets (src/core, src/shell) ----
+  - id: behaim-erdapfel-1492
+    title: Behaim's Erdapfel, the oldest surviving terrestrial globe
+    kind: object
+    creator: Vearthy (photograph, uploaded as own work); globe by Martin Behaim, painted by Georg Glockendon
+    date: 1492 (the globe); photograph of 31 March 2006
+    source: https://commons.wikimedia.org/wiki/File:Behaims_Erdapfel.jpg
+    licence: CC-BY-SA-2.0-DE
+    local-copy: commons/behaim-erdapfel-1492-ccbysa2de.jpg
+    used-by: [src/core, src/shell]
+    confirmed: yes
+    note: 'Why east of the last sheet in a row is the first (a globe wraps). Matched by eye to the saved copy: the upper hemisphere with its brass ring and a blurred crowd behind. The other three Erdapfel pages read (Commons Behaim Globus, Martin Behaim Erdapfel, Erdglobus sogenannter Behaim-Globus) are different photographs.'
+
+  - id: linnett-kineograph-1868
+    title: John Linnett's patent for the Kineograph, the first flip book
+    kind: document
+    creator: John Barnes Linnett
+    date: 1868-03-18
+    source: https://commons.wikimedia.org/wiki/File:1868_linett_kineograph_patent_fig._III.jpg
+    licence: 'public domain (tagged PD-old-70-expired: the author died more than 70 years ago)'
+    local-copy: commons/linnett-kineograph-patent-1868-pd.jpg
+    used-by: [src/shell]
+    confirmed: yes
+    note: The page turn. Fig. III of Letters Patent No. 925 of 18 March 1868, which the page spells Linett. The local folder also holds a photograph of the finished kineograph of 1886.
+
+  - id: wellcome-flap-sheet-1683
+    title: An anatomical flap sheet of 1683
+    kind: document
+    creator: Wellcome Collection (photograph of an engraving of 1683); the page's keyword names Johann Remmelin
+    date: 1683
+    source: https://commons.wikimedia.org/wiki/File:A_female_flap_anatomy_fugitive_sheet,_with_layered_flaps_lif_Wellcome_V0007737.jpg
+    licence: CC-BY-4.0
+    local-copy: commons/wellcome-flap-sheet-1683-ccby4.jpg
+    used-by: [src/shell]
+    confirmed: yes
+    note: "Layered sheets lifted from a corner, as the shell lifts a sheet. Matched by eye to the saved copy: standing figure with the torso flap lifted, the plinth inscription and the small figures FXI and FIGVI. The sheet's text columns look Italian, which is odd for Remmelin; the page gives his name only as a keyword, so check before crediting him."
+
+  - id: usgs-adjoining-quadrangles
+    title: US Topo quadrangle of Matinicus, Maine (2021), with its list of adjoining quadrangles
+    kind: map
+    creator: US Geological Survey
+    date: 2021
+    source: https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/ME/ME_Matinicus_OE_E_20210201_TM_geo.pdf
+    licence: public domain (US Government work)
+    local-copy: usgs/usgs-us-topo-2021-matinicus-adjoining-quadrangles.png
+    used-by: [src/shell]
+    confirmed: yes
+    note: 'The model for the parenthesised edge labels naming the neighbouring sheets. The PDF answers at the link above. Licence read at https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits: USGS-authored or produced data and information are considered to be in the U.S. Public Domain.'
+
+  # ---- Crossroads (src/sheets/crossroads) ----
+  - id: blaneys-corner-fingerpost
+    title: The fingerpost at Blaney's Corner, Lytchett Matravers
+    kind: photograph
+    creator: Milestone Society
+    date: 2013
+    source: https://commons.wikimedia.org/wiki/File:Old_Direction_Sign_-_Signpost_by_Wimborne_Road,_Lytchett_Matravers_-_geograph.org.uk_-_6044932.jpg
+    licence: CC-BY-SA-2.0
+    local-copy: commons/blaneys-corner-lytchett-matravers-ccbysa2.jpg
+    used-by: [src/sheets/crossroads]
+    confirmed: yes
+    note: "Commons title: Old Direction Sign, Signpost by Wimborne Road, Lytchett Matravers (Geograph 6044932). Matched by eye to the saved copy: blue sky, roundel reading DORSET / LYTCHETT MATRAVERS / BLANEYS CORNER / 947956, the Wareham / Organford arm and the post's shadow on the grass. Chris Downer's photographs of the same post (Geograph 1122762, 1122768, 1741484) are different pictures."
+
+  - id: hardys-cottage-he-1119859
+    title: Hardy's Cottage, Higher Bockhampton (Historic England list entry 1119859)
+    kind: building
+    source: https://historicengland.org.uk/listing/the-list/list-entry/1119859
+    licence: Open Government Licence v3.0
+    used-by: [src/sheets/crossroads]
+    confirmed: yes
+    note: A listing, not an image; there is no local copy. Grade II, first listed 26 January 1956. The page says all its text content is available under the Open Government Licence v3.0; its maps are Crown copyright and Ordnance Survey, not OGL.
+
+  - id: us-patent-office-f-street-portico
+    title: The F Street portico of the Old Patent Office, Washington
+    kind: building
+    creator: HABS (Historic American Buildings Survey) photographer
+    source: https://commons.wikimedia.org/wiki/File:4._DETAIL,_SOUTH_FRONT,_PORTICO.jpg
+    licence: public domain (HABS, Library of Congress)
+    used-by: [src/sheets/crossroads]
+    confirmed: partly
+    to-confirm: that this is the view the sheet is drawn after; the spec names no image
+    note: 'Best guess: the first HABS detail of the south front (the F Street side) portico; the page was read, the choice was not checked against the sheet. Other HABS views of the portico are in the Commons category Patent Office Building.'
+
+  - id: shillingstone-market-cross
+    title: The market cross at Shillingstone
+    kind: building
+    creator: Chris Downer
+    date: 1999 (as the page gives it)
+    source: https://commons.wikimedia.org/wiki/File:Shillingstone,_cross_-_geograph.org.uk_-_522893.jpg
+    licence: CC-BY-SA-2.0
+    used-by: [src/sheets/crossroads]
+    confirmed: partly
+    to-confirm: that this is the view the sheet is drawn after; the spec names no image
+    note: 'Best guess: Geograph photograph of the cross (the page says its base is 15th century and the rest of 1903); the page was read, the choice was not checked against the sheet. Others in https://commons.wikimedia.org/wiki/Category:Shillingstone_Cross. Stalbridge, named in the project notes as a second inspiration, has Geograph photographs titled Stalbridge Cross (Neil Owen 7596470, Roger Cornfoot 8382768, CC BY-SA 2.0) in https://commons.wikimedia.org/wiki/Category:Stalbridge, not opened.'
+
+  - id: rose-and-crown-lytchett-matravers
+    title: The Rose and Crown inn, Lytchett Matravers
+    kind: building
+    creator: Mike Faherty
+    date: 2010-05-11
+    source: https://commons.wikimedia.org/wiki/File:Lytchett_Matravers,_The_Rose_%5E_Crown_-_geograph.org.uk_-_1852313.jpg
+    licence: CC-BY-SA-2.0
+    used-by: [src/sheets/crossroads]
+    confirmed: partly
+    to-confirm: that this is the view the sheet is drawn after; the spec names no image
+    note: 'Best guess: Geograph photograph of the inn; the page was read, the choice was not checked against the sheet. Another is by Eirian Evans (2011, Geograph 2746086 and 2746087, CC BY-SA 2.0).'
+
+  # ---- Workshop (src/sheets/workshop) ----
+  - id: frohnauer-hammer-three-hammers-1925
+    title: The three tilt hammers of the Frohnauer Hammer (Hammerwerk Frohnau), Annaberg-Buchholz
+    kind: photograph
+    creator: unknown author; plate from Waldemar Berger and Guido Wolf Guenther, Der Frohnauer Hammer (Buchholz i. Sa., 1925)
+    date: 1925
+    source: https://commons.wikimedia.org/wiki/File:Frohnauer_Hammer_-_02_-_Im_Hammerwerk_-_Die_3_Eisenh%C3%A4mmer.jpg
+    licence: 'public domain (tagged PD-US-expired and a public-domain mark: published 1925)'
+    local-copy: commons/frohnauer-hammer-three-hammers-1925-pd.jpg
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+
+  - id: frohnauer-hammer-tilt-hammers-2010
+    title: Tilt hammers at the Frohnauer Hammer
+    kind: photograph
+    creator: Harke
+    date: 2010-07-22
+    source: https://commons.wikimedia.org/wiki/File:Frohnauer_Hammer_Schmiede_(2).jpg
+    licence: CC-BY-SA-3.0
+    local-copy: commons/frohnauer-hammer-tilt-hammers-2010-ccbysa3.jpg
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+    note: "Commons title: Frohnauer Hammer Schmiede (2). Matched by eye to the saved copy: two wooden tilt hammers on pivot posts over two hooped barrels, with the end of an iron scroll at lower right. Harke's 2010 exteriors (Frohnauer Hammer 2010 (1) to (3)) are not it."
+
+  - id: frohnauer-hammer-water-wheel
+    title: The water wheel of the Frohnauer Hammer
+    kind: photograph
+    creator: Harke
+    date: 2010-07-22
+    source: https://commons.wikimedia.org/wiki/File:Frohnauer_Hammer_Wasserrad.jpg
+    licence: CC-BY-SA-3.0
+    local-copy: commons/frohnauer-hammer-water-wheel-ccbysa3.jpg
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+
+  - id: wanderbuch-bachmann-1846
+    title: Wanderbuch of Johannes Bachmann of Lohra, a tailor journeyman's travel book, pages 12 and 13
+    kind: document
+    creator: Concord (uploaded as own work)
+    date: 1845 (the page; the id keeps 1846)
+    source: https://commons.wikimedia.org/wiki/File:Wanderbuch,_Johannes_Bachmann,_p_12-13.jpg
+    licence: CC-BY-SA-4.0
+    local-copy: commons/wanderbuch-bachmann-1846-p12-13-ccbysa4.jpg
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+    note: The page dates the book 1845, not 1846. It says Bachmann emigrated to the USA in 1852 and the book is in family ownership there.
+
+  - id: wanderbuch-wobrausky-1827
+    title: Wanderbuch of Wobrausky, a journeyman's travel book
+    kind: document
+    creator: unknown (Anton Wobrausky's Wanderbuch; photographed and uploaded by the user Kuerschner)
+    date: 1827
+    source: https://commons.wikimedia.org/wiki/File:Wanderbuch_journeyman_Wobrausky_from_Daschitz_01.jpg
+    licence: public domain (tagged PD-old)
+    local-copy: commons/wanderbuch-wobrausky-1827-pd.jpg
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+    note: "Commons title: Wanderbuch journeyman Wobrausky from Daschitz 01. Matched by eye to the saved copy: the inside cover with the name Anton Wobrausky von Daschitz in Boehmen facing the printed title page of the Wanderbuch of 24 February 1827. The book's category holds the cover and pages 01 to 27: https://commons.wikimedia.org/wiki/Category:Wanderbuch_des_K%C3%BCrschner-Gesellen_Wobrausky_aus_Daschitz"
+
+  - id: us-bank-shield-icon
+    title: The U.S. Bank shield, as a public-domain icon, redrawn as one-colour ink for a seal
+    kind: icon
+    creator: U.S. Bancorp
+    date: 2023
+    source: https://commons.wikimedia.org/wiki/File:US_Bank_icon_2023_red.svg
+    licence: 'public domain (tagged PD-textlogo: too simple to be copyrighted), but tagged as a trademark'
+    used-by: [src/sheets/workshop]
+    confirmed: yes
+    note: Not in the specs' front matter; the workshop spec names it as needing an entry. Public domain here means no copyright; the shield is still a trademark of U.S. Bank, so the seal must read as a period mark and not as the bank's own.
+
+  # ---- Guild Hall (src/sheets/guild-hall) ----
+  - id: artus-court-gdansk-interior-c1860
+    title: The interior of the Artus Court, Gdansk, about 1860
+    kind: painting
+    creator: Anonymous (Pomerania); National Museum in Warsaw collection
+    date: 'third quarter of the 19th century (the page: 1850 to 1875)'
+    source: https://commons.wikimedia.org/wiki/File:Anonymous_Artus_Court_in_Gda%C5%84sk.jpg
+    licence: public domain (tagged PD-Art and PD-old-100)
+    local-copy: commons/artus-court-gdansk-interior-c1860-pd.jpg
+    used-by: [src/sheets/guild-hall]
+    confirmed: yes
+
+  - id: artus-court-interior-2009
+    title: The interior of the Artus Court, Gdansk, today
+    kind: photograph
+    creator: Jess Pac from USA
+    date: 2009-07-02
+    source: https://commons.wikimedia.org/wiki/File:Artus_Court_in_Gda%C5%84sk_interior.JPG
+    licence: CC-BY-2.0
+    local-copy: commons/artus-court-interior-2009-ccby2.jpg
+    used-by: [src/sheets/guild-hall]
+    confirmed: yes
+
+  - id: artus-court-ship-model-2010
+    title: A ship model hanging in the Artus Court, Gdansk
+    kind: photograph
+    creator: Nemo
+    date: 2010-07-13
+    source: https://commons.wikimedia.org/wiki/File:Artus_Court_in_Gda%C5%84sk,_Cog_2958.JPG
+    licence: CC-BY-SA-3.0
+    local-copy: commons/artus-court-ship-model-2010-ccbysa3.jpg
+    used-by: [src/sheets/guild-hall]
+    confirmed: yes
+    note: 'Commons title: Artus Court in Gdansk, Cog 2958. Matched by eye to the saved copy: the ship model seen from the front and below, two cream square sails, an arched window at lower left and a dark painting at lower right. Cog 2957, 2959 and 2961 are other views of the model.'
+
+  - id: catterick-church-contract-1412
+    title: The contract of 18 April 1412 for building Catterick church (the form of the indenture)
+    kind: document
+    creator: Dame Katherine of Burgh and William of Burgh with the mason Richard of Cracall (the parties); printed by the Rev. James Raine, plates by Anthony Salvin
+    date: 1412-04-18
+    source: https://archive.org/details/catterickchurchi00rain
+    licence: public domain (a medieval text)
+    used-by: [src/sheets/guild-hall]
+    confirmed: partly
+    to-confirm: 'the licence: the Internet Archive page states none. Public-domain status rests on age (text of 1412, print of 1834, editor died 1858)'
+    note: Not in the specs' front matter; the guild hall spec names it as a source for the form of the indenture. The scan is of Catterick church, in the county of York (London, J. Weale, 1834; Getty Research Institute copy). Its text opens with the indenture made at Burgh on the 18th of April in the 13th year of Henry IV.
+
+  - id: guild-hall-arms-inferred
+    title: The choice of the three arms on the shields over the portal
+    kind: note
+    source: none
+    used-by: [src/sheets/guild-hall]
+    confirmed: yes
+    note: INFERRED, NOT ATTESTED. No source says these three arms hung in this hall; they are chosen to suit it. Not in the specs' front matter; the guild hall spec asks for the choice to be recorded as inferred.
+
+  # ---- Exhibition (src/sheets/exhibition) ----
+  - id: patent-office-model-room-brady-1865
+    title: The model room of the Patent Office, photographed by Brady's studio
+    kind: photograph
+    creator: Brady-Handy collection (Library of Congress, cwpbh.03283)
+    date: 1865
+    source: https://commons.wikimedia.org/wiki/File:Old_Patent_Office,_model_room_-_Washington,_D.C..jpg
+    licence: public domain (tagged PD-USGov)
+    local-copy: commons/patent-office-model-room-brady-1865-pd.jpg
+    used-by: [src/sheets/exhibition]
+    confirmed: yes
+
+  - id: patent-office-model-room-masson-plan-1868
+    title: Masson's plan of the numbered cases of the Patent Office model room
+    kind: drawing
+    creator: Edmund Masson, consulting engineer, Patent Office
+    date: 1868
+    source: https://commons.wikimedia.org/wiki/File:Plan_of_the_Patent_Office_model_room,_exhibiting_the_model_cases,_with_the_names_of_inventions_contained_therein_-_drawn_and_published_by_Edmund_Masson,_consulting_engineer,_Patent_Office_LCCN2006676657.jpg
+    licence: public domain
+    local-copy: commons/patent-office-model-room-masson-plan-1868-pd.jpg
+    used-by: [src/sheets/exhibition]
+    confirmed: yes
+    note: Library of Congress, Popular Graphic Arts (pga.03135, LCCN 2006676657).
+
+  - id: patent-office-model-room-stereoview-1860s
+    title: A stereoview of the Patent Office model room
+    kind: photograph
+    creator: E. and H. T. Anthony (Firm), publisher
+    date: 1860 to 1880 (the page)
+    source: https://commons.wikimedia.org/wiki/File:Model_Room,_U.S._Patent_Office,_by_E._%26_H.T._Anthony_(Firm).jpg
+    licence: public domain (New York Public Library, Robert N. Dennis collection of stereoscopic views)
+    local-copy: commons/patent-office-model-room-stereoview-1860s-pd.jpg
+    used-by: [src/sheets/exhibition]
+    confirmed: yes
+    note: 'NYPL digital ID G90F083_104F. Matched by eye to the saved copy, which is the same size (500 by 251): yellow mount, chequered floor, lamps along the gallery rail and three seated men. A PNG of the same card is also on Commons.'
+
+  - id: patent-office-great-hall-2024-schulenburg
+    title: The Great Hall of the Old Patent Office Building today (sienna columns, terracotta and slate floor)
+    kind: photograph
+    creator: Schulenburg (the local file's name; full name unconfirmed)
+    date: 2024
+    source: unconfirmed
+    licence: CC-BY-SA-4.0
+    local-copy: commons/patent-office-great-hall-2024-schulenburg-ccbysa4.jpg
+    used-by: [src/sheets/exhibition]
+    confirmed: partly
+    to-confirm: the file page; the photographer, year and licence come from the local file name only
+    note: 'Best guess, licence assumed CC-BY-SA-4.0 from the file name (also the common licence seen, CC BY-SA). No Commons file by Schulenburg was found. Nearest matches among Great Hall photographs, not the source: Bmzuckerman (2023, CC BY 4.0) and ZeWrestler (CC BY-SA 3.0).'
+
+  # ---- Drawing Room (src/sheets/drawing-room) ----
+  - id: kelmscott-house-drawing-room-new
+    title: The drawing room of Kelmscott House, a pen drawing by E. H. New
+    kind: drawing
+    creator: Edmund Hort New
+    date: 1907
+    source: https://commons.wikimedia.org/wiki/File:The_life_of_William_Morris_(1907)_(14758958786).jpg
+    licence: public domain (the page says no known copyright restrictions; Mackail, The Life of William Morris, 1907)
+    local-copy: commons/kelmscott-house-drawing-room-new-pd.jpg
+    used-by: [src/sheets/drawing-room]
+    confirmed: yes
+    note: From J. W. Mackail, The Life of William Morris (1907); the Commons page names only the book's author. The plate is captioned THE DRAWING-ROOM, KELMSCOTT HOUSE, HAMMERSMITH (read on the Commons thumbnail) and is signed EHN (read on the saved copy), which settles the attribution to New.
+
+  - id: kelmscott-house-from-thames
+    title: Kelmscott House seen from the Thames
+    kind: photograph
+    creator: David Hawgood
+    date: 2008-06-07
+    source: https://commons.wikimedia.org/wiki/File:Kelmscott_House_from_Thames_waterfront,_Hammersmith_-_geograph.org.uk_-_836437.jpg
+    licence: CC-BY-SA-2.0
+    local-copy: commons/kelmscott-house-from-thames-2008-ccbysa2.jpg
+    used-by: [src/sheets/drawing-room]
+    confirmed: yes
+
+  - id: marquis-hammersmith-from-barnes-1881
+    title: Hammersmith from Barnes, a painting of the far bank (by Marquis)
+    kind: painting
+    creator: James Richard Marquis (c. 1833 to 1885)
+    date: 1881
+    source: https://commons.wikimedia.org/wiki/File:James_Richard_Marquis_(c.1833-1885)_-_Hammersmith_from_Barnes_-_194_-_Kelmscott_House.jpg
+    licence: 'public domain (tagged PD-Art and PD-old-auto-expired: the artist died in 1885)'
+    local-copy: commons/marquis-hammersmith-from-barnes-1881-pd.jpg
+    used-by: [src/sheets/drawing-room]
+    confirmed: yes
+    note: The page credits Art UK; the holding collection is not named in the page data I read.
+
+  - id: morris-bird-woven-wool-met
+    title: Bird, a woven wool double cloth designed by William Morris
+    kind: textile
+    creator: William Morris
+    date: 1878
+    source: https://www.metmuseum.org/art/collection/search/221485
+    licence: public domain (the Metropolitan Museum's Open Access)
+    local-copy: commons/morris-bird-woven-wool-met-cc0.jpg
+    used-by: [src/sheets/drawing-room]
+    confirmed: yes
+    note: Metropolitan Museum of Art, accession 23.163.15; the page gives the design date as 1878.
+
+  - id: davison-longcase-clock-va-w50-1937
+    title: Longcase clock, dial signed DAVISON / ECCLESHAM, about 1775 (V&A W.50:1to4-1937)
+    kind: object
+    date: about 1775
+    source: https://collections.vam.ac.uk/item/O49422/longcase-clock
+    licence: V&A image terms (non-commercial use only)
+    used-by: [src/sheets/drawing-room]
+    confirmed: yes
+    note: Cited by museum number only. No V&A image is kept in the repo, because its terms bar commercial use.
+
+  # ---- Pumping Station (src/sheets/pumping-station) ----
+  - id: crossness-octagon-cadman-2007
+    title: The Octagon of the engine house at Crossness
+    kind: photograph
+    creator: Steve Cadman
+    date: 2007-06-02
+    source: https://commons.wikimedia.org/wiki/File:The_Octagon,_Crossness_Pumping_Station.jpg
+    licence: CC-BY-SA-2.0
+    local-copy: commons/crossness-octagon-cadman-2007-ccbysa2.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: yes
+    note: Originally posted to Flickr; the page records the Flickr licence check of 15 November 2008.
+
+  - id: crossness-octagon-looking-up-farrow-2023
+    title: Looking up into the roof of the Octagon at Crossness
+    kind: photograph
+    creator: Rob Farrow
+    date: 2023-08-20
+    source: https://commons.wikimedia.org/wiki/File:Crossness_-_Looking_up_from_the_Octagon_-_geograph.org.uk_-_7576214.jpg
+    licence: CC-BY-SA-2.0
+    local-copy: commons/crossness-octagon-looking-up-farrow-2023-ccbysa2.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: yes
+
+  - id: crossness-beam-floor-allen-1999
+    title: The beam floor of the engine house at Crossness
+    kind: photograph
+    creator: Chris Allen
+    date: 1999-01-17
+    source: https://commons.wikimedia.org/wiki/File:The_beam_floor,_Crossness_Pumping_Station_-_geograph.org.uk_-_1187136.jpg
+    licence: CC-BY-SA-2.0
+    local-copy: commons/crossness-beam-floor-allen-1999-ccbysa2.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: yes
+
+  - id: crossness-mbw-cypher-k7hpn-2025
+    title: The MBW cypher (Metropolitan Board of Works) at Crossness
+    kind: photograph
+    creator: k7hpn
+    date: 2025-08-17
+    source: https://commons.wikimedia.org/wiki/File:Restored_badge_-_Crossness_Pumping_Station_2025-08-17.jpg
+    licence: CC-BY-4.0
+    local-copy: commons/crossness-mbw-cypher-k7hpn-2025-ccby4.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: yes
+    note: 'Commons title: Restored badge. Flickr copy 54728406463, uploaded to Commons by Oxyman. Matched by eye to the saved copy: a red MBW monogram on a cream roundel in a green and maroon cast-iron gate. Unrestored badge is the same gate unrestored.'
+
+  - id: crossness-original-paint-doylewhite-2015
+    title: Surviving original paint at Crossness
+    kind: photograph
+    creator: Ethan Doyle White
+    date: 2015-04-19
+    source: https://commons.wikimedia.org/wiki/File:Surviving_original_decoration_in_Crossness_Pumping_Station.JPG
+    licence: CC-BY-SA-3.0
+    local-copy: commons/crossness-original-paint-doylewhite-2015-ccbysa3.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: yes
+
+  - id: crossness-arcade-acabashi-2026
+    title: The arcade of the engine house at Crossness
+    kind: photograph
+    creator: Acabashi
+    date: 2026-10-17
+    source: https://commons.wikimedia.org/wiki/File:Cast-iron_arcade_and_interior_Crossness_Pumping_Station_London_England.jpg
+    licence: CC-BY-SA-4.0
+    local-copy: commons/crossness-arcade-acabashi-2026-ccbysa4.jpg
+    used-by: [src/sheets/pumping-station]
+    confirmed: partly
+    to-confirm: which of three photographs the local copy is. Cast-iron arcade and interior, and Cast-iron arcades columns 01 and 02, are all by Acabashi, taken 2026-10-17, CC BY-SA 4.0; the source above is the first
+    note: Best guess among three Acabashi photographs; the page was read.
