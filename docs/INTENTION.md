@@ -20,7 +20,7 @@ Let visitors move between the portfolio's sheets as if handling a real map and i
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: feat, req
 
@@ -32,7 +32,7 @@ The site is made to be explored, not processed: a little deliberate friction fav
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: req
 
@@ -46,7 +46,7 @@ This sheet sets every visitor on their road. At a glance, an employer or client 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req
 
@@ -58,7 +58,7 @@ This sheet shows what Anthony has built for the people who employed him. Each sh
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req
 
@@ -70,7 +70,7 @@ This sheet shows what Anthony has made for the clients who commissioned him. Eac
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req
 
@@ -82,7 +82,7 @@ This sheet shows what Anthony builds unasked. Each exhibit is finished and worki
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req
 
@@ -94,7 +94,7 @@ This sheet turns interest into a conversation. A visitor who has seen what Antho
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req
 
@@ -106,6 +106,6 @@ This sheet opens the works beneath the site. A visitor who wants to see how it w
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: req

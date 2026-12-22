@@ -86,7 +86,7 @@ WHEN a scene is built from a description, the runtime SHALL find each layer that
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -98,7 +98,7 @@ Every layer SHALL be 106 per cent of the stage's width and height and centred on
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -110,7 +110,7 @@ The pointer SHALL be measured from the stage's centre as a fraction of its width
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -122,7 +122,7 @@ IF the pointer is a touch, has left the window, or has not yet been seen, THEN t
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -134,7 +134,7 @@ The target pointer SHALL be multiplied by `depth.driftScale`, so that WHILE the 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -146,7 +146,7 @@ The smoothed pointer SHALL close half of its gap to the target every 187 ms, so 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -158,7 +158,7 @@ A layer SHALL be shifted by −pointer × `amp` × 1.4 × W ÷ 1600 across and �
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -170,7 +170,7 @@ IF a layer of kind `far` has an amplitude of zero or more, THEN the build check 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -182,7 +182,7 @@ IF any layer's furthest shift, at a pointer of 0.6 on each axis, is more than 3 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -194,8 +194,8 @@ WHEN a sheet sets an offset for a layer, the runtime SHALL add it to that layer'
 
 Covers:
 
-- feat~site-purpose~1
-- feat~navigation~1
+- `feat~site-purpose~1`
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -207,8 +207,8 @@ WHEN the shell hands over a travel offset, the runtime SHALL add it to the targe
 
 Covers:
 
-- feat~site-purpose~1
-- feat~navigation~1
+- `feat~site-purpose~1`
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -220,7 +220,7 @@ A layer of kind `shade` and a layer of kind `glow` SHALL each have the amplitude
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -232,7 +232,7 @@ In every frame, the runtime SHALL hand each glint the smoothed pointer from the 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -244,7 +244,7 @@ A mounted scene SHALL hold exactly one subscription to the shared ticker, and no
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -256,7 +256,7 @@ IF any file in `src/scene` asks for animation frames, THEN the lint check SHALL 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -268,7 +268,7 @@ WHILE the smoothed pointer is within 0.0005 of its target and nothing else is ch
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -280,7 +280,7 @@ WHEN a scene is unmounted, it SHALL have removed its ticker subscription, its li
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -292,7 +292,7 @@ WHEN the stage changes size, the runtime SHALL re-fit its canvases 300 ms after 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -304,7 +304,7 @@ A layer SHALL begin to fold `order` × `arrival.staggerMs` + `arrival.firstDelay
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -316,7 +316,7 @@ A layer whose hinge is `base` SHALL turn about its foot, a layer whose hinge is 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -328,7 +328,7 @@ WHILE the motion mode is Reduced, every layer SHALL be upright from the moment t
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -340,7 +340,7 @@ The pop SHALL play once each time a sheet is mounted, and SHALL NOT replay on a 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -352,7 +352,7 @@ WHILE `ambient.isPlaying` is false, every registered ambient loop SHALL be pause
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -364,8 +364,8 @@ The sheet SHALL report `ready` when its art is in place, and SHALL NOT wait for 
 
 Covers:
 
-- feat~site-purpose~1
-- feat~navigation~1
+- `feat~site-purpose~1`
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -377,7 +377,7 @@ IF any file in `src/scene` imports from an area other than `src/core`, `src/toke
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -414,7 +414,7 @@ The built site SHALL hold the full build in a chunk of its own, and no entry of 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -426,7 +426,7 @@ WHEN a sheet that uses no sequence is visited, the browser SHALL NOT request the
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -438,7 +438,7 @@ WHEN `loadTimelines` is called more than once, whether together or one after ano
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -450,7 +450,7 @@ IF a sheet's first view uses a sequence, THEN the sheet SHALL NOT report `ready`
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -462,7 +462,7 @@ IF the full build cannot be fetched, THEN `loadTimelines` SHALL fail with an err
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -474,7 +474,7 @@ WHILE the motion mode is Reduced, a sequence made through the full build SHALL j
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -508,7 +508,7 @@ WHEN the quality tier is Full, the runtime SHALL give each glow card the screen 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -520,7 +520,7 @@ WHEN the quality tier changes while a sheet is showing, the runtime SHALL change
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -532,7 +532,7 @@ The scene SHALL draw its motes on one canvas, a fixed layer sized to the stage a
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -544,7 +544,7 @@ WHILE the motion mode is Normal, each frame the runtime SHALL step the field by 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -556,7 +556,7 @@ WHILE the motion mode is Reduced, the runtime SHALL draw the field once at its s
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -592,7 +592,7 @@ The particle drawer SHALL offer `begin`, `circle`, `seg`, `rect`, `haze`, `add` 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -604,7 +604,7 @@ Each particle layer SHALL be drawn on a canvas of its own.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -616,7 +616,7 @@ IF WebGL is not available for a particle layer, THEN the layer SHALL be drawn by
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -628,7 +628,7 @@ The fragment shader of the particle drawer SHALL declare high precision, and SHA
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -640,7 +640,7 @@ WHEN a graphics context is lost and then restored, the particle drawer SHALL dra
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -652,7 +652,7 @@ The same particles, drawn by the WebGL back-end and by the 2D back-end, SHALL di
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -664,7 +664,7 @@ WHILE the quality tier is Lite, the `haze` call SHALL draw nothing.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -676,7 +676,7 @@ The WebGL leaf SHALL be drawn as one mesh bent along 16 hinges, with each face o
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -688,7 +688,7 @@ Each face of the leaf SHALL be a snapshot of the sheet's own markup and styles, 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -700,7 +700,7 @@ WHEN the leaf has come to rest, it SHALL stay on screen for three frames before 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -712,7 +712,7 @@ The leaf renderer SHALL draw the progress that the shell gives it and SHALL NOT 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -724,7 +724,7 @@ IF a face's snapshot is refused or WebGL is missing, THEN the shell SHALL turn i
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -768,7 +768,7 @@ WHEN a visit begins and no start value is set, the tier SHALL be Full.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -780,7 +780,7 @@ WHILE the tier is Full, the runtime SHALL sample each mounted sheet from the end
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -792,7 +792,7 @@ IF the median gap between frames in a sample is more than 25 ms, THEN the tier S
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -804,7 +804,7 @@ IF the median gap between frames in a sample is 25 ms or less, THEN the tier SHA
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -816,7 +816,7 @@ IF the tab is hidden while a sample is being taken, THEN the sample SHALL be thr
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -828,7 +828,7 @@ WHEN the tier is Lite, it SHALL stay Lite for the rest of the visit, and later s
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -840,7 +840,7 @@ At the end of a visit that stepped down, the page SHALL have written no cookie, 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -852,7 +852,7 @@ WHILE the tier is Lite, the scene SHALL draw light cards as plain gradients, the
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -864,7 +864,7 @@ The motion mode SHALL NOT change the tier, and the tier SHALL NOT change the mot
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -876,7 +876,7 @@ IF `globalThis.__sceneTier` is `'full'` or `'lite'` when the scene starts, THEN 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -914,7 +914,7 @@ WHEN the bench runs, it SHALL move the pointer along the path `x = 0.5 + 0.45 si
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -926,7 +926,7 @@ For each phase, the report SHALL hold the frame rate, the median and 95th-percen
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -938,7 +938,7 @@ Each report SHALL hold the browser and its version, the device pixel ratio, the 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -950,7 +950,7 @@ WHEN `globalThis.__sceneBench` lists `particles`, `blends` or `webgl`, the scene
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -962,7 +962,7 @@ The bench SHALL exit with success whatever frame times it measures, until a base
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -974,7 +974,7 @@ On every pull request that changes a ported sheet or `src/scene`, CI SHALL run t
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -986,7 +986,7 @@ The on-device kit SHALL open each sheet full-screen in a fresh browser profile, 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 

@@ -65,7 +65,7 @@ The motion token set SHALL give every token a value in both Normal and Reduced.
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -77,7 +77,7 @@ The motion token set SHALL hold the tokens and values in the table above, in bot
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -89,7 +89,7 @@ IF a turn, lift, attempt, depth or bend token has a value above zero in Reduced,
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -101,7 +101,7 @@ The repo SHALL hold one DTCG JSON snapshot of the motion tokens per mode, and th
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -113,7 +113,7 @@ WHEN the build runs, it SHALL write `tokens.css` with the Normal values on `:roo
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -166,7 +166,7 @@ The repo SHALL hold one DTCG JSON snapshot each of the colour, type and space to
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -178,7 +178,7 @@ Each snapshot SHALL record the file and content hash of the sealed demo it was e
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -190,7 +190,7 @@ WHEN the build runs, it SHALL write `tokens.css`, holding each sheet's mode as a
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -202,7 +202,7 @@ The colour tokens SHALL give every role that a built layer of the sheet asks for
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -214,7 +214,7 @@ IF any colour token has the value `#ff00ff`, which the Library uses for "not in 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -226,7 +226,7 @@ WHEN a sheet is mounted, its root SHALL carry its mode name, and every colour ro
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -238,7 +238,7 @@ IF a hand-written source file outside the token snapshots contains a colour valu
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -250,7 +250,7 @@ IF a built art layer contains a reference to a CSS variable, THEN the build chec
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -262,7 +262,7 @@ Every text style SHALL state its family, cut, size, line height, tracking, case 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -274,7 +274,7 @@ The space tokens SHALL hold the values in the table above.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -286,7 +286,7 @@ IF a parallax reach token exceeds the overscan on its axis, THEN the token check
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -331,7 +331,7 @@ The built site SHALL make no request to any font host other than its own origin.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -343,7 +343,7 @@ The build SHALL ship a WOFF2 file for every family and cut the type tokens name,
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -355,7 +355,7 @@ Every font file in the build SHALL have its licence text beside it.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -367,7 +367,7 @@ A sheet's page SHALL preload the faces that sheet's text styles use, and SHALL p
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -379,7 +379,7 @@ WHEN a family's file has not arrived, the text SHALL be drawn in its fallback st
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -391,7 +391,7 @@ A sheet SHALL NOT report `ready` until its faces have loaded or 3 seconds have p
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 

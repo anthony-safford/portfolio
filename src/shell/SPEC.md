@@ -45,7 +45,7 @@ The shell SHALL NOT import from `src/scene` or from any sheet's own folder; it S
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -57,7 +57,7 @@ WHEN a visitor presses an edge that leads to a sheet, the shell SHALL NOT start 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -69,7 +69,7 @@ WHEN a turn has finished, the shell SHALL unmount the sheet that left, so that a
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -81,7 +81,7 @@ WHILE a visitor leans toward an edge, the shell SHALL pass the mounted sheet the
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -114,7 +114,7 @@ WHEN a visitor hovers over an edge, the shell SHALL lean the navigator toward it
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -126,7 +126,7 @@ WHILE a visitor drags from an edge, the shell SHALL report the drag's distance a
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -138,7 +138,7 @@ WHEN a visitor tabs through the page, the shell SHALL give focus to each edge la
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -150,7 +150,7 @@ IF an arrow key or a swipe would scroll the page, THEN the shell SHALL let it sc
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -182,7 +182,7 @@ WHEN a turn begins, the leaf SHALL turn in the direction of the edge that was pr
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -194,7 +194,7 @@ WHEN the leaf has come to rest, the shell SHALL tell the navigator once that the
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -206,7 +206,7 @@ WHERE the visitor has asked for reduced motion, the shell SHALL NOT lift a leani
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -218,7 +218,7 @@ WHERE the visitor has asked for reduced motion, the shell SHALL replace a turn w
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -250,8 +250,8 @@ WHEN the navigator enters its refusing state, the shell SHALL play the failed at
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -263,8 +263,8 @@ WHEN the navigator reports a refusal count, the shell SHALL show the note at tha
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -276,7 +276,7 @@ WHERE the visitor has asked for reduced motion, the shell SHALL replace the fail
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -288,8 +288,8 @@ IF the navigator reports a refusal count higher than the number of notes in the 
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -301,8 +301,8 @@ WHEN the navigator reports a refusal count of one, the shell SHALL choose one of
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -314,7 +314,7 @@ WHEN a note contains the direction marker, the shell SHALL replace it with "nort
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -326,7 +326,7 @@ WHEN a spin finishes, the shell SHALL show one of the row notes.
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -365,7 +365,7 @@ For each edge of the mounted sheet that leads to a sheet, the shell SHALL show e
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -377,7 +377,7 @@ The shell SHALL label an edge with the word set for the sheet it leads to: (WORK
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -389,7 +389,7 @@ The shell SHALL write every label inside parentheses.
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -401,7 +401,7 @@ The shell SHALL make each label reachable by keyboard focus and SHALL name the e
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -429,7 +429,7 @@ The router SHALL map `/` to Crossroads, `/workshop` to Workshop, `/guild-hall` t
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -441,7 +441,7 @@ The built site SHALL hold one prerendered page for each of the six sheets.
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -453,7 +453,7 @@ WHEN a visitor opens a sheet's address, the shell SHALL start the navigator rest
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -465,7 +465,7 @@ WHEN a turn begins, the router SHALL push the destination sheet's address onto t
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -477,7 +477,7 @@ WHEN the visitor uses the browser's Back or Forward, the shell SHALL ask the nav
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -489,7 +489,7 @@ WHEN the visitor uses the browser's Back while a turn is playing, the shell SHAL
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -501,7 +501,7 @@ WHEN a visitor begins to lean toward an edge that leads to a sheet, the shell SH
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -513,7 +513,7 @@ IF an address names no sheet, THEN the site SHALL answer with its not-found page
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -541,7 +541,7 @@ WHILE the window is landscape, the shell SHALL scale the stage to fit the window
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -553,7 +553,7 @@ WHILE the window is landscape, the shell SHALL keep the stage at a ratio of 16 t
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -565,7 +565,7 @@ WHILE the window is landscape, the shell SHALL show the surround image behind th
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -577,7 +577,7 @@ WHILE the window is taller than it is wide, the shell SHALL show the turn-your-d
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -589,7 +589,7 @@ WHILE the turn-your-device sheet is showing, it SHALL read "Please turn your dev
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -601,7 +601,7 @@ WHERE the visitor has asked for reduced motion, the turn-your-device sheet SHALL
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -613,7 +613,7 @@ WHEN the window changes from portrait to landscape, the shell SHALL show the she
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: itest
 
@@ -637,8 +637,8 @@ For every edge of every sheet, a test in a real browser SHALL press it and SHALL
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -650,7 +650,7 @@ Each placeholder sheet SHALL mount, report ready and unmount through the contrac
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 

@@ -55,7 +55,7 @@ The sheet module SHALL offer `mount`, `ready`, `unmount` and `lean`, SHALL draw 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -67,7 +67,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -79,7 +79,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -91,7 +91,7 @@ Every random choice the sheet makes while it runs (the waits between visits, and
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -103,8 +103,8 @@ The sheet SHALL hold no link, form field or button element, its only focusable e
 
 Covers:
 
-- feat~exhibition~1
-- feat~explored-not-processed~1
+- `feat~exhibition~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -116,7 +116,7 @@ The sheet's proof still SHALL differ from the sealed still of version 13 in no m
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -194,7 +194,7 @@ The sheet's description SHALL hold the layers of the table above in that order, 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -206,7 +206,7 @@ Each of `street`, `aisle`, `arcade`, `shade`, `glow` and `frame` SHALL state a `
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -218,7 +218,7 @@ At every position of the walk and at a pointer of 0.6 on each axis, each wide la
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -230,7 +230,7 @@ The box of `office-n` SHALL be `[1460 − 640n, 380, 580, 440]` and the box of `
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -242,7 +242,7 @@ IF any script served for the sheet contains its art source, THEN the build check
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -254,7 +254,7 @@ Every colour in the sheet's built art SHALL be a value that the Exhibition mode 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -266,7 +266,7 @@ Every word drawn into a built layer SHALL be outlined glyphs and none SHALL be t
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -278,7 +278,7 @@ IF the sheet's source holds a drawing of Anth0x, v.0, the duster or the grabber 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -290,7 +290,7 @@ IF the sheet's source defines a function, class, colour or art item that nothing
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -302,7 +302,7 @@ WHEN `globalThis.__exhibitionTest` is not set, the page SHALL offer no `globalTh
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -314,7 +314,7 @@ The sheet's shadows SHALL be the sealed ones: none for `street`, `shade`, `glow`
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -326,7 +326,7 @@ The sheet's art, shadows and script, with brotli, SHALL come within the size lim
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -377,7 +377,7 @@ WHEN the sheet is mounted, its east and west edges SHALL belong to the sheet, so
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -389,8 +389,8 @@ WHEN a visitor presses the west edge at a position below 8, the hall SHALL move 
 
 Covers:
 
-- feat~exhibition~1
-- feat~explored-not-processed~1
+- `feat~exhibition~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -402,7 +402,7 @@ A walk SHALL take 1350 ms on the curve 4q³ before the middle and 1 − (2 − 2
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -414,7 +414,7 @@ At position p the west label SHALL read `(NO. p+3)` and the east label `(NO. p)`
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -426,7 +426,7 @@ WHEN the west edge is pressed at position 8, or the east edge at position 0, the
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -438,7 +438,7 @@ WHILE a walk is moving the hall, presses on the east and west edges SHALL be ign
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -450,7 +450,7 @@ For a hall offset W, `street` SHALL be moved by 0.3 × W wrapped to 192, `aisle`
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -462,7 +462,7 @@ WHEN the hall is walked, every door SHALL keep its open or shut state, and the w
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -474,7 +474,7 @@ WHILE the motion mode is Reduced, a press on a walking edge SHALL put the hall a
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -486,7 +486,7 @@ With the hall at positions 1 and 8, the sheet's proof stills SHALL match the sea
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -561,7 +561,7 @@ The sheet SHALL hold ten numbered cases and no more, Case No. n standing in bay 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -573,7 +573,7 @@ Case No. 1 SHALL wear a Large plaque reading `NO. 1` at (1140, 306), 90 by 22 un
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -585,7 +585,7 @@ WHILE no entry in the exhibits file names a case, the case SHALL show empty glas
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -597,8 +597,8 @@ WHEN a visitor clicks a door, or presses Enter or Space on a focused door, its l
 
 Covers:
 
-- feat~exhibition~1
-- feat~explored-not-processed~1
+- `feat~exhibition~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -610,7 +610,7 @@ WHILE the motion mode is Reduced, a door SHALL reach its open or shut state in t
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -622,7 +622,7 @@ The sheet SHALL carry 21 glints, one on each leaf pane of its doors, each a sing
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -634,7 +634,7 @@ The shine's centre SHALL lie at c + 2 × h × x units, where x is the smoothed p
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -646,7 +646,7 @@ A pane SHALL draw the band at the shine's centre measured from its own left edge
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -658,7 +658,7 @@ WHILE the motion mode is Reduced or there is no pointer, x SHALL be 0, so that a
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -670,7 +670,7 @@ The card SHALL be 222 by 142 units at (996, 344), SHALL read `SPECIFICATION`, th
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -682,7 +682,7 @@ The words of every card SHALL come from `src/sheets/exhibition/exhibits.ts`, eac
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -694,7 +694,7 @@ IF a name is wider than 200 units in the card's name style, or an entry's proble
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -706,7 +706,7 @@ WHILE the exhibits file holds no entry for Case No. 1, the card SHALL read `[Pro
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -722,7 +722,7 @@ At a time t in seconds, the flywheel SHALL be turned by t × 0.45 revolutions, t
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -734,7 +734,7 @@ The working model and the flip sign SHALL be registered with the scene runtime a
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -746,7 +746,7 @@ The flip sign SHALL rest for 5.6 s of every 7 s and turn through half a turn in 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -758,7 +758,7 @@ The Office's cases SHALL hold the contents of the table above and the sealed pic
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -803,7 +803,7 @@ The `glow` layer SHALL hold, for each of the seven windows, the soft ellipse and
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -815,7 +815,7 @@ The built `glow` layer SHALL hold no filter and no blur, and its shafts' edges S
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -827,7 +827,7 @@ The `shade` layer SHALL hold the band at the top of the hall, a trapezoid at the
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -839,7 +839,7 @@ WHILE the quality tier is Lite, the glow and the shade SHALL each be plain trans
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -851,7 +851,7 @@ The sheet's mote field SHALL be 180 cream motes, 70 starting in each of the two 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -863,7 +863,7 @@ A mote inside a beam SHALL have a mask of up to 1, rising to 1 at 0.4545 of the 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -875,7 +875,7 @@ WHILE the motion mode is Reduced, the glow and the shade SHALL NOT drift, and th
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -943,7 +943,7 @@ WHEN the sheet is mounted, the first wait SHALL be a random time of 40 to 70 s, 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -955,7 +955,7 @@ WHEN a visit has ended at 24.6 s, the next wait SHALL be a random time of 150 to
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -967,7 +967,7 @@ A visit SHALL run the timeline above, with the grabber extended in the windows 5
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -979,7 +979,7 @@ Anth0x SHALL be placed by his foot at x between 654 and 1040 and y 794 at 1.3 ti
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -991,7 +991,7 @@ Anth0x SHALL be shown in the side view, facing left, from 0 to 5.0 s, in the bac
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1003,7 +1003,7 @@ The grabber SHALL be in Anth0x's right claws in every frame of the visit, collap
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1015,7 +1015,7 @@ Anth0x's drawing in the visit SHALL be the shared drawing, with his right arm a 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 
@@ -1027,7 +1027,7 @@ WHILE a visit runs, the Office's door SHALL be pulled open to 80° between 6.0 a
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -1039,7 +1039,7 @@ The grabber's tip SHALL be at the door's knob from 6.0 to 7.2 s and from 17.6 to
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1051,7 +1051,7 @@ From 11.8 to 16.6 s v.0 SHALL light its eye, turn its wheels and move to and fro
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1063,7 +1063,7 @@ At 4.4, 12.6 and 13.2 s the funnel SHALL send up seven puffs, each growing from 
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1075,7 +1075,7 @@ WHILE the state is waiting and no puff or dust is alive, a frame SHALL write not
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: utest
 
@@ -1087,7 +1087,7 @@ WHILE the motion mode is Reduced, no visit SHALL begin, no robot SHALL be shown,
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -1099,7 +1099,7 @@ WHILE the tab is hidden, the wait and any visit SHALL stand still, and WHEN it i
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -1111,7 +1111,7 @@ WHEN the sheet is unmounted, any visit SHALL be cut off and the robot, its puffs
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: itest
 
@@ -1123,7 +1123,7 @@ With `at` set to 4.2, 5, 6.6, 10, 14 and 18.2 s, the sheet's still SHALL match t
 
 Covers:
 
-- feat~exhibition~1
+- `feat~exhibition~1`
 
 Needs: vtest
 

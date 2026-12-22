@@ -42,7 +42,7 @@ IF any file in `src/shared` reads the pointer, the page's size, or the time from
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -54,7 +54,7 @@ IF any file in `src/shared` imports from an area other than `src/tokens`, THEN t
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -110,7 +110,7 @@ Anth0x SHALL be built from the separate parts in the table above, each with its 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -122,7 +122,7 @@ Anth0x SHALL have the eye states rest, looking, happy, blink and lit, and SHALL 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -134,7 +134,7 @@ The plate SHALL read `ANTH0X` with a zero and `v.2`, and the lettering SHALL be 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -146,7 +146,7 @@ WHEN Anth0x is shown on any sheet, every colour in his drawing SHALL be the same
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -158,7 +158,7 @@ The drawing SHALL put his foot at (40, 88) in an 80 by 90 box in every view, and
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -170,7 +170,7 @@ Each view, in each eye state, SHALL differ from the sealed model sheet's drawing
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -182,7 +182,7 @@ IF any sheet other than the Pumping Station and the Exhibition imports Anth0x, v
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -220,7 +220,7 @@ A plaque SHALL come in Large, with its label at 14 scene units, and Small, with 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -232,7 +232,7 @@ A plaque's label SHALL be text in the page, and not part of an image.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -244,7 +244,7 @@ IF a plaque's label is wider than its plate less a margin of one label height on
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -256,7 +256,7 @@ WHEN a plaque is mounted, every colour in it SHALL be the value that the sheet's
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -268,7 +268,7 @@ The Large and Small plaques on the Exhibition SHALL differ from the sealed demo'
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -313,7 +313,7 @@ Every glint SHALL be clipped to the shape of the metal or glass it lies on.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -325,7 +325,7 @@ IF a glint's drawing contains a filter, a blur or a blend mode, THEN the build c
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -337,7 +337,7 @@ WHEN the smoothed pointer is at horizontal position x, a glint on Crossroads, Gu
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -349,7 +349,7 @@ WHILE the motion mode is Reduced or there is no pointer, every glint SHALL have 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -361,7 +361,7 @@ Each sheet SHALL ship exactly the number of glints in the table above.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -412,7 +412,7 @@ Each sheet SHALL have a glow card, and each sheet except Crossroads SHALL have a
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -424,7 +424,7 @@ WHILE the quality tier is Full, a glow card SHALL be drawn with the screen blend
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -436,7 +436,7 @@ WHILE the quality tier is Lite, no light card SHALL be drawn with a blend mode, 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -448,7 +448,7 @@ IF a light card's drawing contains a filter or an animation, THEN the build chec
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -460,7 +460,7 @@ Each card's drift amplitude SHALL be the value in the table above.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -472,7 +472,7 @@ A light card SHALL cover its layer's span: 1600 by 900 units with the overscan o
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -484,7 +484,7 @@ Each card SHALL use the glow or shade colour that its sheet's mode gives, writte
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -496,7 +496,7 @@ Each sheet's cards, drawn alone over the same plain backing, SHALL differ from t
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -553,7 +553,7 @@ WHEN a field is started from a seed, it SHALL have the same motes in the same pl
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -565,7 +565,7 @@ Each sheet's mote field SHALL have the count, colours, radius range and alpha ra
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -577,7 +577,7 @@ WHEN a mote's position passes an edge of the drawing, it SHALL reappear at the o
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -589,7 +589,7 @@ A mote where the light mask is 1 SHALL have a higher alpha and up to 40 per cent
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -601,7 +601,7 @@ IF a mote's alpha is under 0.02, THEN it SHALL NOT be drawn.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -613,7 +613,7 @@ WHILE the motion mode is Reduced, the field SHALL NOT move, the depth shift SHAL
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -625,7 +625,7 @@ WHILE the quality tier is Lite, the field SHALL draw every other mote.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -637,7 +637,7 @@ The field's drawing SHALL use one filled circle per mote and SHALL NOT set a sha
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 

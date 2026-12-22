@@ -59,7 +59,7 @@ The sheet module SHALL offer `mount`, `ready`, `unmount` and `lean`, SHALL ignor
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -71,7 +71,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -83,7 +83,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -95,7 +95,7 @@ WHEN the sheet is unmounted, a lifted sheet and its veil SHALL be removed, a riv
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -107,7 +107,7 @@ The sheet SHALL hold no form, text field or button that sends anything, and WHIL
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -119,7 +119,7 @@ WHILE no sheet is lifted, the focusable elements of the sheet SHALL be the top e
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -131,7 +131,7 @@ Each of the sheet's three proof stills SHALL differ from its sealed still of ver
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: vtest
 
@@ -235,7 +235,7 @@ The sheet's description SHALL hold exactly the twenty-one layers of the table ab
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -247,7 +247,7 @@ The built art SHALL put the windows, the fireplace and its shelf, the five dishe
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -259,7 +259,7 @@ IF any script served for the sheet contains its art source, THEN the build check
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -271,7 +271,7 @@ The far bank's trees, the water's streaks and the moon's stars SHALL be drawn fr
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: vtest
 
@@ -283,7 +283,7 @@ Every colour in the sheet's built art and markup SHALL be a value that the Drawi
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -295,7 +295,7 @@ Every colour in the `river` layer SHALL be a named blend whose recipe includes t
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -307,7 +307,7 @@ No layer SHALL hold a text element, the clock's numerals and signature SHALL be 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -319,7 +319,7 @@ IF the sheet's source defines a function, class, gradient or art item that nothi
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -331,7 +331,7 @@ The sheet's shadows SHALL be the sealed ones of the table above, for each layer 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -343,7 +343,7 @@ WHEN `globalThis.__drawingRoomTest` is not set, the page SHALL offer no `globalT
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -355,7 +355,7 @@ The sheet's art, shadows and script, with brotli, SHALL come within the size lim
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -419,7 +419,7 @@ The hands SHALL stand at (h + m ÷ 60) × 30, m × 6 and s × 6 degrees from the
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -431,7 +431,7 @@ WHEN a new second begins, the second hand SHALL add sin(kπ) × (1 − k) × 1.4
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -443,7 +443,7 @@ The date window SHALL show the day of the month in UTC, and the moon disc SHALL 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -455,7 +455,7 @@ WHILE the second, minute and hour values have not changed and no tick is running
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -467,7 +467,7 @@ The river SHALL show at most one event at a time, in the order barge going up, s
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -479,7 +479,7 @@ The first event SHALL begin 10 000 to 15 000 ms after the sheet is mounted, and 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -491,7 +491,7 @@ Each event SHALL run the height, start, end, speed and size of the table above, 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -503,7 +503,7 @@ The Boat Race SHALL hold two eights of eight oarsmen and a cox each, rowing 0.62
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -515,7 +515,7 @@ WHEN a test shows an event frozen at a time into it, the sheet's still SHALL dif
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: vtest
 
@@ -527,7 +527,7 @@ WHILE the motion mode is Reduced, no event SHALL begin and none SHALL be shown, 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -539,7 +539,7 @@ WHILE the tab is hidden, the river SHALL stand still, and WHEN it is shown again
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -602,7 +602,7 @@ The grate SHALL hold five flames at x 766, 786, 806, 824 and 840, of the heights
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -614,7 +614,7 @@ The fire's glow and its coal bed SHALL breathe between 65 and 100 per cent of th
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -626,7 +626,7 @@ The `waterlight` layer SHALL hold the ten patches of the table above, each runni
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -638,7 +638,7 @@ WHILE the motion mode is Normal, the curtain SHALL turn about its pivot by 0.16 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -650,7 +650,7 @@ The sheet SHALL carry two glints, one clipped to the five dishes and one clipped
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -662,7 +662,7 @@ The sheet SHALL have one glow card with a drift of 8 and one shade card with a d
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -674,7 +674,7 @@ The sheet's mote field SHALL be 160 motes of the shared table's recipe for this 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -686,7 +686,7 @@ The sheet's light mask SHALL give 0.7 at (532, 400), 1 at (532, 644), 0.6 at (57
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -698,7 +698,7 @@ Every repeating motion of the sheet (the flames and the bed, the water light, th
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -710,7 +710,7 @@ WHILE the motion mode is Reduced, the flames and the coal bed SHALL be at full o
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -722,7 +722,7 @@ WHILE the quality tier is Lite, the glow and shade SHALL be plain gradients and 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -797,7 +797,7 @@ The desk SHALL hold three envelopes of 120 by 76, turned −9, 4 and −2 degree
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: vtest
 
@@ -809,7 +809,7 @@ WHEN the pointer is over the top envelope or it has focus, it SHALL rise by 7 un
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -821,7 +821,7 @@ WHEN the visitor presses the top envelope, the letter SHALL fly from the envelop
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -833,7 +833,7 @@ WHILE a sheet is lifted, the shell's edge labels SHALL stay above it and SHALL s
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -845,7 +845,7 @@ The lifted letter SHALL carry, as real text, the name `Anthony Safford`, the tit
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -857,7 +857,7 @@ The letter's date SHALL read as the day with its ordinal, the month in full and 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -869,7 +869,7 @@ A press on the letter's paper or its address line SHALL open a new message to th
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -881,7 +881,7 @@ The LinkedIn and GitHub lines SHALL open in a new tab with `noopener`, and WHILE
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -893,8 +893,8 @@ The prerendered page and every file the site serves apart from the résumé PDF 
 
 Covers:
 
-- feat~drawing-room~1
-- feat~explored-not-processed~1
+- `feat~drawing-room~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -906,7 +906,7 @@ The letter, its mail link and the résumé PDF SHALL take their address from `da
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -918,7 +918,7 @@ WHEN the visitor presses the veil outside the lifted sheet or presses Escape, th
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -930,7 +930,7 @@ WHILE a sheet is flying up or down, and for 20 ms after a lift, a press on the p
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -942,7 +942,7 @@ WHEN the visitor tabs through the sheet, focus SHALL reach the envelope and then
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -954,7 +954,7 @@ WHEN the envelope or the pile has focus, it SHALL rise as under the pointer with
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -966,7 +966,7 @@ WHILE the motion mode is Reduced, the lift, the putting down and the veil SHALL 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -1026,7 +1026,7 @@ The desk SHALL hold a pile of fourteen sheets with a top sheet headed `Record of
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: vtest
 
@@ -1038,7 +1038,7 @@ WHEN the pointer is over the pile or it has focus, its top sheet SHALL rise 17 u
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -1050,7 +1050,7 @@ WHEN the visitor presses the pile, the top sheet SHALL fly to the box (1204, 78,
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -1062,7 +1062,7 @@ The lifted record SHALL carry its title, its name line, and the four sections Ed
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -1074,7 +1074,7 @@ The record's rows and the PDF SHALL be written from `data/resume.ts` and `data/c
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -1086,7 +1086,7 @@ The page's years SHALL be written from each entry's start and end by the rule ab
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -1098,7 +1098,7 @@ The built PDF SHALL be one US Letter page with selectable text and working links
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -1110,7 +1110,7 @@ No telephone number SHALL appear in the data files, the page, the lifted sheets 
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: utest
 
@@ -1122,7 +1122,7 @@ WHEN the visitor lifts the record by pressing the pile or by the keyboard, the b
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 
@@ -1134,7 +1134,7 @@ WHEN the sheet is shown, the browser SHALL NOT request the PDF until the pile or
 
 Covers:
 
-- feat~drawing-room~1
+- `feat~drawing-room~1`
 
 Needs: itest
 

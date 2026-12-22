@@ -55,7 +55,7 @@ The map SHALL hold exactly six sheets at these coordinates: Crossroads (0,0), Wo
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -67,7 +67,7 @@ The map SHALL NOT hold two sheets at the same coordinate.
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -79,7 +79,7 @@ WHEN a visitor moves north or south from a sheet and a sheet exists in the neigh
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -91,7 +91,7 @@ IF no sheet exists in the neighbouring grid cell, THEN the map SHALL report the 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -103,7 +103,7 @@ WHEN a visitor moves east or west from a sheet that shares its row with other sh
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -115,7 +115,7 @@ IF a sheet is alone in its row and has not claimed its east and west edges, THEN
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -127,8 +127,8 @@ The map SHALL offer only north, east, south and west as directions of travel.
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -140,7 +140,7 @@ WHEN a navigator is created with a sheet from the map, it SHALL be resting on th
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -152,7 +152,7 @@ IF a navigator is created with a sheet that is not on the map, THEN it SHALL fai
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -164,7 +164,7 @@ WHEN a visitor presses an edge that leads to a sheet and the navigator is restin
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -176,7 +176,7 @@ WHEN the shell reports that a turn has finished, the navigator SHALL rest on the
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -188,7 +188,7 @@ WHILE the visitor leans toward an edge, the navigator SHALL report that edge and
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -200,7 +200,7 @@ IF a visitor leans toward an edge that is a dead end, THEN the navigator SHALL s
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -212,7 +212,7 @@ WHEN a lean is released at no more than halfway, the navigator SHALL return to r
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -224,7 +224,7 @@ WHEN a lean toward an edge that leads to a sheet is released at more than halfwa
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -236,7 +236,7 @@ WHEN a visitor presses an edge that is a dead end, the navigator SHALL enter the
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -248,7 +248,7 @@ WHEN a visitor is refused at the same dead end again without having left the she
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -260,7 +260,7 @@ WHEN a visitor has left a sheet and is refused at one of its dead ends again, th
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -272,7 +272,7 @@ WHEN a visitor presses a spin edge, the navigator SHALL turn, and on finishing S
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -284,7 +284,7 @@ WHEN the shell asks the navigator to arrive at a sheet on the map, the navigator
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -296,7 +296,7 @@ IF the shell asks the navigator to arrive at a sheet that is not on the map, THE
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -308,8 +308,8 @@ WHILE a turn or a refusal is playing, the navigator SHALL ignore every press and
 
 Covers:
 
-- feat~navigation~1
-- feat~explored-not-processed~1
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -321,7 +321,7 @@ The navigator SHALL change state only when it is given an event, and SHALL NOT r
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -357,7 +357,7 @@ The core SHALL hold exactly one motion mode, Normal or Reduced, and SHALL take i
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -369,7 +369,7 @@ WHEN the motion mode changes while a sheet is showing, the core SHALL use the ne
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -381,7 +381,7 @@ The code base SHALL read the visitor's reduced-motion system setting in exactly 
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -393,7 +393,7 @@ WHILE any number of subscribers are running, the ticker SHALL ask its frame sour
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -405,7 +405,7 @@ WHEN the last subscriber leaves, the ticker SHALL stop asking for frames, and WH
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -417,7 +417,7 @@ No file other than the adapter's binding in the shell SHALL import the animation
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -429,7 +429,7 @@ WHEN a frame arrives more than 100 milliseconds after the previous one, the tick
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
@@ -441,7 +441,7 @@ WHEN an animation started through the adapter completes, the adapter SHALL repor
 
 Covers:
 
-- feat~navigation~1
+- `feat~navigation~1`
 
 Needs: utest
 
