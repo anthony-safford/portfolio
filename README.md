@@ -8,7 +8,7 @@ The source of Anthony Safford's portfolio site: a folded map of six sheets that 
 
 - Astro and strict TypeScript, with every sheet's spec kept next to its code.
 - Every decision is written down in [`docs/decisions/`](docs/decisions/) with the reasons and the alternatives rejected.
-- Every object on the site is tied to a real historical reference, catalogued in [`docs/references/`](docs/references/).
+- Every object on the site is tied to a real historical reference, catalogued in [`docs/references.yml`](docs/references.yml).
 
 ## Working on it
 
