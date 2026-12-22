@@ -56,8 +56,8 @@ The sheet SHALL hold no link and no form field, and apart from the shell's edge 
 
 Covers:
 
-- feat~workshop~1
-- feat~explored-not-processed~1
+- `feat~workshop~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -69,8 +69,8 @@ The sheet SHALL show no caption, note, tooltip or label that explains the Wander
 
 Covers:
 
-- feat~workshop~1
-- feat~explored-not-processed~1
+- `feat~workshop~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -82,7 +82,7 @@ The sheet module SHALL offer `mount`, `ready` and `unmount`, and SHALL import no
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -94,7 +94,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -106,7 +106,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -118,7 +118,7 @@ The sheet's proof still at rest SHALL differ from the sealed still of version 33
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -130,7 +130,7 @@ The proof still of the lifted book at each of its five spreads SHALL differ from
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -233,7 +233,7 @@ The sheet's description SHALL hold exactly the twelve layers of the table above,
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -245,7 +245,7 @@ At a pointer of 0.6 on each axis, the shift of every layer plus its shake SHALL 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -257,7 +257,7 @@ IF any script served for the sheet contains its art source or any of its generat
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -269,7 +269,7 @@ The art source SHALL draw the ridges, rubble, planks, floor marks, calfskin patc
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -281,7 +281,7 @@ Every colour in the sheet's built art and in its book SHALL be a value that the 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -293,7 +293,7 @@ IF the sheet's source defines a function, class, symbol or art item that nothing
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -305,7 +305,7 @@ WHEN `globalThis.__workshopTest` is not set, the page SHALL offer no `globalThis
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -317,7 +317,7 @@ WHEN the frame bench runs on the sheet, it SHALL press L at 5.2 s, `[` and `]` a
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -329,7 +329,7 @@ The sheet's art, shadows and script, with brotli, SHALL come within the size lim
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -341,7 +341,7 @@ The sheet's shadows SHALL be the sealed ones of the table above: a hard shadow o
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -353,7 +353,7 @@ The description SHALL list each moving part of the table above with its id and t
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -365,7 +365,7 @@ With the hammers, cam, bellows, tongs and wheel at their rest poses, each layer 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -426,7 +426,7 @@ The sheet SHALL show three tilt hammers with the head positions, scales, pivots,
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -438,7 +438,7 @@ A hammer's lift SHALL be the lift times `3u² − 2u³` over the phase 0 to 0.7,
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -450,7 +450,7 @@ WHEN a hammer's phase passes 0.86 within the same cycle, the hammer SHALL land a
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -462,7 +462,7 @@ The hammers and the cam SHALL begin 1.5 seconds after the arrival begins, and th
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -474,7 +474,7 @@ The cam ring SHALL turn about (1690, 500) by `((t ÷ 1.6) × 90 + 40) mod 360` d
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -486,7 +486,7 @@ The water wheel SHALL turn once in 16 seconds, against the clock, about (1400, 5
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -498,7 +498,7 @@ The bellows SHALL stroke in 3.4 seconds, the top board rising to 15° over 0.58 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -510,7 +510,7 @@ WHEN a hammer lands a blow, each of the four tongs SHALL be kicked by `(r − 0.
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -522,7 +522,7 @@ WHEN a hammer lands a blow, the shake SHALL be struck by 26 times the blow weigh
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -534,7 +534,7 @@ The valley's slide, the wheel's turn, the water streams, the fire's and hearth g
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -546,7 +546,7 @@ WHILE the motion mode is Reduced, the hammers, cam and tongs SHALL rest at 0°, 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -558,7 +558,7 @@ WHILE the tab is hidden, the hammers, cam, bellows, tongs and shake SHALL stand 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -618,7 +618,7 @@ The sheet SHALL carry exactly three glints, one clipped to each hammer head, eac
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -630,7 +630,7 @@ WHEN the smoothed pointer is at horizontal position x, each glint SHALL be at `1
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -642,7 +642,7 @@ The `glow` layer SHALL hold the door's two shafts and floor wash, the wheel open
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -654,7 +654,7 @@ WHEN a hammer lands a blow, its flash ellipse SHALL open to 0.9 times the blow w
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -666,7 +666,7 @@ The sheet's mote field SHALL be 120 motes of the shared recipe for this sheet, 9
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -678,7 +678,7 @@ The sheet's light mask SHALL be 0 above 196 units down and, below it, `min(1, 2.
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -690,7 +690,7 @@ WHEN a hammer lands a blow, each mote SHALL gain a velocity of `(r − 0.5) × g
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -702,7 +702,7 @@ WHEN a hammer lands a blow, it SHALL throw the sparks, chips, dust and floor puf
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -714,7 +714,7 @@ The hearth SHALL let off an ember every 0.16 s divided by `1 + 2.5 × blast`, an
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -726,7 +726,7 @@ Each particle's drawn place SHALL shift against the smoothed pointer by its dept
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -738,7 +738,7 @@ WHILE the motion mode is Reduced, no spark, chip, dust, puff, ember or spray SHA
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -750,7 +750,7 @@ WHILE the quality tier is Lite, the glow and shade SHALL be plain gradients, the
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -818,7 +818,7 @@ The small book SHALL lie in the `book` layer at 580 by 318 units at (304, 424), 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -830,8 +830,8 @@ WHILE the book rests, every word of an entry's right page SHALL be a squiggle of
 
 Covers:
 
-- feat~workshop~1
-- feat~explored-not-processed~1
+- `feat~workshop~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -843,7 +843,7 @@ WHEN a visitor clicks the resting book, presses Enter or Space on it, or presses
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -855,7 +855,7 @@ The lifted book SHALL stand 15.5 per cent from the left of the stage and 7 per c
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -867,7 +867,7 @@ The book SHALL hold five spreads, a title and four entries numbered 1 to 4 in th
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -879,7 +879,7 @@ Each entry's right page SHALL hold a header, the rows Shop (except entry 4, whos
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -891,7 +891,7 @@ Each entry's left page SHALL hold its seal or seals, large, each a double ring w
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -903,7 +903,7 @@ An entry's dates SHALL appear in its Worked row and nowhere else on its pages, e
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -915,7 +915,7 @@ The book SHALL draw exactly fifteen tool symbols, each a hand-drawn pen line in 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -927,7 +927,7 @@ The book SHALL hold one pencil note, on entry 1's page under its Made list, and 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -939,7 +939,7 @@ The words of every entry SHALL be held in `src/sheets/workshop/wanderbuch.ts` as
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -951,7 +951,7 @@ The copy SHALL give each Asked as an order given to the maker, each Made as a no
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -963,7 +963,7 @@ At the lifted book's size at 1600 by 900, no page's text SHALL be clipped or cut
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -975,7 +975,7 @@ Every word on a page of the lifted book, the seal arcs included, SHALL be text i
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -987,7 +987,7 @@ Every colour of the book SHALL be a sheet-local token `workshop/book/*` or a col
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -999,7 +999,7 @@ The book's leaf outlines SHALL be written at build from the seed 41 and the seal
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1011,7 +1011,7 @@ WHEN the book is lifted, steam of 26 puffs SHALL burst off the quench tub, 10 pu
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1061,8 +1061,8 @@ WHILE the book rests, no key or click SHALL turn a page; WHILE it is lifted, `]`
 
 Covers:
 
-- feat~workshop~1
-- feat~explored-not-processed~1
+- `feat~workshop~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -1074,7 +1074,7 @@ A turn SHALL take 2300 ms, the first hinge SHALL stand at `180° × e^1.35` with
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1086,7 +1086,7 @@ The turning leaf SHALL be drawn by the scene's leaf renderer as one mesh bent al
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1098,7 +1098,7 @@ The leaf SHALL rise `30 × sin(π × a₀ ÷ 180)` units, skew `1.4° × sin(π 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1110,7 +1110,7 @@ WHEN a turn begins, the flat leaf SHALL be drawn over the unchanged page for 6 f
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1122,7 +1122,7 @@ WHEN a turn is running and a click or key asks for another, the request SHALL be
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1134,7 +1134,7 @@ IF a turn has not ended 2.5 seconds after its own length, THEN it SHALL end at o
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1146,7 +1146,7 @@ The turn between the third and fourth spreads SHALL take 3200 ms, curl 0.22, ris
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: vtest
 
@@ -1158,7 +1158,7 @@ IF a face's picture is refused or WebGL is missing, THEN the page SHALL change a
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1170,7 +1170,7 @@ WHEN the pointer rests on a dog-ear or it takes focus in the lifted book, it SHA
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1186,8 +1186,8 @@ WHEN the packet is opened in the lifted book, the sheet of 26 by 48 type units S
 
 Covers:
 
-- feat~workshop~1
-- feat~explored-not-processed~1
+- `feat~workshop~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -1199,7 +1199,7 @@ WHEN a visitor clicks outside the open sheet or presses Esc or C, the lower pane
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: utest
 
@@ -1211,7 +1211,7 @@ WHILE the book rests, the packet SHALL answer no click or key; WHILE the packet 
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1223,7 +1223,7 @@ WHILE the motion mode is Reduced, a page turn SHALL change the spread at once wi
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1235,7 +1235,7 @@ WHILE the tab is hidden, a turn in progress SHALL stand still, and WHEN it is sh
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 
@@ -1247,7 +1247,7 @@ WHEN the sheet is unmounted with the book lifted, a turn running or the packet o
 
 Covers:
 
-- feat~workshop~1
+- `feat~workshop~1`
 
 Needs: itest
 

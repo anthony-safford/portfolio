@@ -75,7 +75,7 @@ The pipeline SHALL build every Scene from Layers and every Layer from Parts or f
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -87,7 +87,7 @@ The description SHALL give every layer its `id`, `kind`, `amp`, `order`, `hinge`
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -99,7 +99,7 @@ IF two layers of one Scene share an id, or two parts of one layer do, THEN the b
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -111,7 +111,7 @@ A Part made as the mirror of another SHALL be the same geometry reflected, so th
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -123,7 +123,7 @@ A Layer whose art is a committed SVG file SHALL pass every check and every step 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -135,7 +135,7 @@ IF any source file in this area or in a sheet's art source calls `Math.random`, 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -147,7 +147,7 @@ WHEN the build runs twice on the same source and tokens, every file it writes SH
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -159,7 +159,7 @@ Every colour in a built layer SHALL be a value that the Scene's sheet mode holds
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -171,7 +171,7 @@ WHEN one colour token changes, the build SHALL write new files for exactly the l
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -183,7 +183,7 @@ IF a built layer contains a text element, THEN the build SHALL fail, and words d
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -195,7 +195,7 @@ IF a built layer contains a script, or a reference to anything outside the file 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -207,7 +207,7 @@ Every built layer SHALL have passed through the committed SVGO configuration, so
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -219,7 +219,7 @@ The copy of a layer that the shadow bake reads SHALL have every non-scaling stro
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -231,7 +231,7 @@ For every Part marked `moving`, the description SHALL list its id and the point 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -243,7 +243,7 @@ Every art file the build writes SHALL have the hash of its content in its name, 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -255,7 +255,7 @@ IF any script in the built site contains the pipeline's classes or any sheet's a
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -267,7 +267,7 @@ The prerendered page of each sheet SHALL hold one wrapper for each layer of its 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -279,7 +279,7 @@ WHEN the build runs, it SHALL write a report with each layer's art and shadow fi
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -322,7 +322,7 @@ The build SHALL write a shadow image for every layer of kind `depth` whose recip
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -334,7 +334,7 @@ The shadow of a layer SHALL be drawn with the card-shadow numbers of its sheet's
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -346,7 +346,7 @@ A layer's shadow SHALL be the silhouette of its still parts, and SHALL NOT inclu
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -358,7 +358,7 @@ A layer's baked shadow, placed under its art, SHALL differ from the same layer d
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: vtest
 
@@ -370,7 +370,7 @@ IF a layer's wrapper, its art or its shadow in the built site carries a CSS filt
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -382,7 +382,7 @@ Within a layer's wrapper, the shadow image SHALL come before the art in drawing 
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -394,7 +394,7 @@ Every shadow file SHALL be an AVIF image with an alpha channel, and the site SHA
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -406,7 +406,7 @@ Every shadow SHALL be written at 1600 and at 3200 pixels wide, and the page SHAL
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -418,7 +418,7 @@ WHEN a sheet is shown, the browser SHALL request one size of each of its shadows
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -430,7 +430,7 @@ WHEN a sheet is visited, the browser SHALL NOT request any art or shadow file of
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -442,7 +442,7 @@ WHILE the quality tier is Lite or the motion mode is Reduced, every shadow image
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: itest
 
@@ -454,7 +454,7 @@ Every shadow file SHALL have the hash of its content in its name, with its size.
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
@@ -466,7 +466,7 @@ The size report SHALL give each sheet's total shadow bytes for the 1600 size and
 
 Covers:
 
-- feat~site-purpose~1
+- `feat~site-purpose~1`
 
 Needs: utest
 
