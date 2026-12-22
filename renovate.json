@@ -37,11 +37,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The OpenFastTrace version used by the traceability gate.",
+      "description": "The OpenFastTrace version used by the traceability gate, read from GitHub releases because Maven Central rate-limits the hosted bot.",
       "managerFilePatterns": ["/^tools/trace/oft\\.version$/"],
       "matchStrings": ["^(?<currentValue>\\S+)\\s*$"],
-      "depNameTemplate": "org.itsallcode.openfasttrace:openfasttrace",
-      "datasourceTemplate": "maven"
+      "depNameTemplate": "openfasttrace",
+      "packageNameTemplate": "itsallcode/openfasttrace",
+      "datasourceTemplate": "github-releases"
     }
   ]
 }
