@@ -88,9 +88,9 @@ Needs: req
 
 ### Drawing Room
 
-`feat~drawing-room~1`
+`feat~drawing-room~2`
 
-This sheet turns interest into a conversation. A visitor who has seen what Anthony makes can write to him here about working together.
+This sheet turns interest into a conversation. A visitor who has seen what Anthony makes can write to him here about working together, and take away a record of his work.
 
 Covers:
 
