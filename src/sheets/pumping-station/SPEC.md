@@ -59,8 +59,8 @@ The sheet SHALL hold no caption, label, tooltip, pop-up or other text that expla
 
 Covers:
 
-- feat~pumping-station~1
-- feat~explored-not-processed~1
+- `feat~pumping-station~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -72,7 +72,7 @@ The sheet module SHALL offer `mount`, `ready`, `unmount` and `lean`, SHALL chang
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -84,7 +84,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -96,7 +96,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -108,7 +108,7 @@ The sheet's proof still SHALL differ from the sealed still of version 11 in no m
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -215,7 +215,7 @@ The sheet's description SHALL hold exactly the fifteen layers of the table above
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -227,7 +227,7 @@ The right half of the `back`, `arches`, `face`, `mesh`, `gates` and `near` layer
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -239,7 +239,7 @@ IF any script served for the sheet contains its art source or its generators, TH
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -251,7 +251,7 @@ Every colour in the sheet's built art SHALL be a value that the Pumping Station 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -263,7 +263,7 @@ The Pumping Station mode SHALL give `sky`, `depth` 0 to 4, `cut`, `accent` and `
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -275,7 +275,7 @@ Every primitive in the Pumping Station's palette table SHALL be an alias of a pr
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -287,7 +287,7 @@ The sheet's built art SHALL hold the letters `MBW` as outlined paths in nine pla
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -299,7 +299,7 @@ IF the sheet's source defines a function, class, constant or art item that nothi
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -311,7 +311,7 @@ WHEN `globalThis.__pumpingTest` is not set, the page SHALL offer no `globalThis.
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -323,7 +323,7 @@ Every random choice of the sheet SHALL come from one function given to the sheet
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -335,7 +335,7 @@ The shadows of the layers of kind `depth` SHALL be the sealed ones: a hard shado
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -347,7 +347,7 @@ The description SHALL list as moving parts the two wheels and their pivots (508,
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -359,7 +359,7 @@ WHILE the quality tier is Full, the only blend modes the sheet SHALL use are the
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -371,7 +371,7 @@ The sheet's art, shadows and script, with brotli, SHALL come within the size lim
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -421,7 +421,7 @@ The room SHALL hold two great columns, each with a bell, a banded drum, 24 leave
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -433,7 +433,7 @@ In each great capital the parts SHALL be drawn in the order bell, drum, leaves, 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -445,7 +445,7 @@ Each gilt fan SHALL grow from the angle where a slender column's side meets the 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -457,7 +457,7 @@ Each gate SHALL carry three roundels across, and the centre roundel of each SHAL
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -469,7 +469,7 @@ The front of each of the five swinging panels SHALL fill its round-ended opening
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -481,7 +481,7 @@ In each sunk panel of four lilies, every lily SHALL lie wholly inside the gilt b
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -493,7 +493,7 @@ The opening under the central arch SHALL show the brick wall of the next buildin
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -505,7 +505,7 @@ The `shade` layer SHALL hold the vignette, the fade under the roof and one soft 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -517,7 +517,7 @@ In the proof still, no hairline SHALL show at x = 800 in the frieze, the panel r
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -567,7 +567,7 @@ The beams SHALL rock about their centres, at (470, 66) and (1130, 66), by 7° ×
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -579,7 +579,7 @@ Each rod SHALL move up or down by 236 × sin of its beam's angle in units, the t
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -591,7 +591,7 @@ The left flywheel SHALL turn by φ and the right by −φ about hubs at (508, 74
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -603,7 +603,7 @@ WHILE the motion mode is Reduced, the beams SHALL rest at 6.876°, the left flyw
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -615,7 +615,7 @@ The sheet SHALL carry one glint, clipped to the 24 spear tips and the 4 candle f
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -627,7 +627,7 @@ The sheet's mote field SHALL be 190 cream motes of radius 0.7 to 2.8 and alpha 0
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -639,7 +639,7 @@ WHILE the motion mode is Normal and the quality tier is Full, the sheet SHALL ma
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -651,7 +651,7 @@ Every repeating motion of the sheet's art (the wheels, the beams and rods, the b
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -663,7 +663,7 @@ WHILE the motion mode is Reduced, no animation of the engines SHALL be running, 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -675,7 +675,7 @@ WHILE the quality tier is Lite, the sheet SHALL draw the glow and the shade as p
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -743,7 +743,7 @@ The sheet SHALL hold exactly three objects that lead anywhere: the two gate roun
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -755,7 +755,7 @@ The backs of the plates SHALL carry `THE CODE` over `GITHUB`, `THE RESEARCH` ove
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -767,8 +767,8 @@ WHILE the pointer is over an object or it has focus, its plates SHALL turn throu
 
 Covers:
 
-- feat~pumping-station~1
-- feat~explored-not-processed~1
+- `feat~pumping-station~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -780,7 +780,7 @@ The code SHALL turn the panels at x = 530 and 1070, the research the panel at x 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -792,8 +792,8 @@ WHEN no object is pointed at or focused, every panel SHALL show its front, and n
 
 Covers:
 
-- feat~pumping-station~1
-- feat~explored-not-processed~1
+- `feat~pumping-station~1`
+- `feat~explored-not-processed~1`
 
 Needs: vtest
 
@@ -805,7 +805,7 @@ A click on either gate's centre roundel SHALL open the repository's address from
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -817,8 +817,8 @@ A click on the far door SHALL open the Context FigJam's address from the site's 
 
 Covers:
 
-- feat~pumping-station~1
-- feat~explored-not-processed~1
+- `feat~pumping-station~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -830,7 +830,7 @@ The lunette's crown SHALL carry no address, a click on it SHALL open nothing, an
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -842,7 +842,7 @@ Tab SHALL reach the far door, then the lunette's crown, then the left and the ri
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -854,7 +854,7 @@ The repository's address and the Context FigJam's SHALL each be written in one p
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -866,7 +866,7 @@ WHILE the motion mode is Reduced, the plates and the door SHALL change at once w
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -878,7 +878,7 @@ Each object's plates, shown with `pin`, SHALL differ from the sealed demo's pinn
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -966,7 +966,7 @@ WHEN the sheet is shown, the first wait SHALL be a random time of 120 to 180 s, 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -978,7 +978,7 @@ WHEN an event begins it SHALL be in the left or the right bay, chosen from the s
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -990,7 +990,7 @@ From 0 to 5 s of an event the gauge needle SHALL climb from −120° to −8°, 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1002,7 +1002,7 @@ At 5 s the needle SHALL fall to −200° in 0.5 s, the flange SHALL tilt by 9° 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1014,7 +1014,7 @@ At 19.0 s the jet and the spray SHALL stop, the flange SHALL be set straight, an
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1026,7 +1026,7 @@ From 5.5 to 12 s the water SHALL rise by 18 units, and from 27.2 to 31.6 s it SH
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1038,7 +1038,7 @@ The far doors SHALL open at 6.4 s of an event and close at 35.8 s.
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -1050,7 +1050,7 @@ Anth0x SHALL appear at the far doors at 7.2 s at a scale of 0.55, roll forward t
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1062,7 +1062,7 @@ Anth0x's foot, scale, tilt, view and facing SHALL follow the waypoints of the ta
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1074,7 +1074,7 @@ From 17.0 to 20.3 s Anth0x SHALL stand at (574, 529) with his arm at the joint a
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1086,7 +1086,7 @@ From 26.0 s his left arm SHALL reach out and by 27.2 s lift the bath plug on its
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1098,7 +1098,7 @@ His eye SHALL be _looking_ from 9.2 to 10.2 s, _happy_ from 27.4 to 32 s, _blink
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1110,7 +1110,7 @@ Anth0x SHALL wave with his right arm from 29.2 to 31.6 s, and toot at 9.6 s, 32.
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1122,7 +1122,7 @@ From 32.1 s Anth0x SHALL show his back, with the plate that reads `ANTH0X` and `
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -1134,7 +1134,7 @@ The sheet SHALL draw Anth0x with the drawing, plate and kit of `src/shared` and 
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1146,7 +1146,7 @@ The `event` layer SHALL lie above the `arches` layer and below the `face`, `gate
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: vtest
 
@@ -1158,7 +1158,7 @@ WHILE the motion mode is Reduced, no wait SHALL run and no event SHALL begin, no
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -1170,7 +1170,7 @@ WHILE the quality tier is Lite, an event SHALL run as in Full with no steam puff
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -1182,7 +1182,7 @@ WHILE the state is waiting and no steam is living, a frame SHALL write nothing t
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: utest
 
@@ -1194,7 +1194,7 @@ WHILE the tab is hidden, the event SHALL stand still, and WHEN it is shown again
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 
@@ -1206,7 +1206,7 @@ WHEN the sheet is unmounted, any event SHALL be cut off and Anth0x, the steam, t
 
 Covers:
 
-- feat~pumping-station~1
+- `feat~pumping-station~1`
 
 Needs: itest
 

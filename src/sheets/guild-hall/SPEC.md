@@ -51,8 +51,8 @@ The sheet SHALL hold no link, no mail address and no control that sends anything
 
 Covers:
 
-- feat~guild-hall~1
-- feat~explored-not-processed~1
+- `feat~guild-hall~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -64,8 +64,8 @@ The page SHALL show no word, caption, label or arrow that tells a visitor to lif
 
 Covers:
 
-- feat~guild-hall~1
-- feat~explored-not-processed~1
+- `feat~guild-hall~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -77,7 +77,7 @@ The sheet module SHALL offer `mount`, `ready` and `unmount`, and SHALL import no
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -89,7 +89,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -101,7 +101,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -113,7 +113,7 @@ Every random choice of the sheet SHALL come from one function given to it, and W
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -125,7 +125,7 @@ The sheet's proof still at rest SHALL differ from the sealed still of version 16
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: vtest
 
@@ -137,7 +137,7 @@ The sheet's proof stills with the deed lifted, with it turned over, and with the
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: vtest
 
@@ -212,7 +212,7 @@ The sheet's description SHALL hold exactly the fourteen layers of the table abov
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -224,7 +224,7 @@ IF any script served for the sheet contains its art source, THEN the build check
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -236,7 +236,7 @@ The sheet's prerendered page SHALL hold a wrapper for each of the fourteen layer
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -248,7 +248,7 @@ Every colour in the sheet's built art and markup SHALL be a value that the Guild
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -260,7 +260,7 @@ IF the sheet's source defines a function, class, style or art item that nothing 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -272,7 +272,7 @@ WHEN `globalThis.__guildHallTest` is not set, the page SHALL offer no `globalThi
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -284,7 +284,7 @@ The sheet's shadows SHALL be the sealed ones: for a layer of shadow row r, a har
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -296,7 +296,7 @@ The sheet's art, shadows, seal images and script, with brotli, SHALL come within
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -347,7 +347,7 @@ The `hero` layer SHALL hold two granite columns at x 96 and 1006, and from each 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -359,7 +359,7 @@ The `back` layer SHALL have two pointed openings at x 206 to 450 and x 1112 to 1
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -371,7 +371,7 @@ The `far` layer SHALL hold the sky, two clouds, eleven house fronts and one foun
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -383,7 +383,7 @@ The portal at x 778 SHALL have a door of two leaves, a pilaster either side, a h
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -395,7 +395,7 @@ The panelling SHALL run from y 588 to the floor at y 790 across the whole width 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -407,7 +407,7 @@ The `shields` layer SHALL hold three shields at x 586, 727 and 866 bearing, from
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -419,7 +419,7 @@ The `shine` layer SHALL hold exactly three glints, one clipped to each shield, o
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -431,7 +431,7 @@ The `table` layer SHALL hold a table under a carpet, with a front drape in folds
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -443,7 +443,7 @@ The sheet SHALL have one glow card with a drift of 8 and one shade card with a d
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -495,7 +495,7 @@ The `ship` layer SHALL hold a three-masted ship with its bow to the right at (34
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -507,7 +507,7 @@ Each model SHALL swing as one image about its pivot, the large ship about (340, 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -519,7 +519,7 @@ The large ship SHALL carry three pennants of 96, 78 and 62 units, an ensign of 4
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -531,7 +531,7 @@ The flags' sheet on each model SHALL carry a hard shadow of 1.5 and 2.5 units wi
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -543,7 +543,7 @@ The two clouds SHALL drift from −14 to 18 units across and back, over 60 s eac
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -555,7 +555,7 @@ The sheet's mote field SHALL be 190 motes of radius 0.83 to 3.3 and alpha 0.04 t
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -567,7 +567,7 @@ The light mask SHALL be 0 above y 180 and outside both beams, and WHERE a point 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -579,7 +579,7 @@ The first salute SHALL come 9 s after the sheet is ready, and each later one 60 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -591,7 +591,7 @@ WHEN a salute fires, it SHALL come from one of seven guns at x = 302 + 26 × k +
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -603,7 +603,7 @@ The flash and the smoke SHALL be drawn through the scene's particle drawer as so
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -615,7 +615,7 @@ WHILE the motion mode is Reduced, no salute SHALL fire and no smoke SHALL be sho
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -627,7 +627,7 @@ Every repeating motion of the sheet (the ships' sway, the flags, the seals' sway
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -639,7 +639,7 @@ WHILE the motion mode is Reduced, the models SHALL hang straight, the flags SHAL
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -651,7 +651,7 @@ WHILE the tab is hidden, the sway, the flags, the seals and the salute's timer S
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -663,7 +663,7 @@ WHEN the sheet is unmounted, its ticker subscription, loops, smoke, flags, timer
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -727,7 +727,7 @@ The `desk` layer SHALL hold one open deed and a stack of four blank sheets turne
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -739,7 +739,7 @@ WHEN the deed is pressed, or Enter or Space is pressed on it, it SHALL fly to 45
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -751,7 +751,7 @@ WHEN Escape is pressed or the veil is pressed while the deed is lifted, the deed
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -763,7 +763,7 @@ The veil SHALL lie above the sheet's layers and below the shell's edge labels, a
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -775,7 +775,7 @@ The lifted sheet SHALL be 450 by 708 units in three panels of 236 units with cre
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -787,7 +787,7 @@ The front SHALL show, from the top, the header `CHIROGRAPHUM`, the title `This I
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -799,7 +799,7 @@ The back SHALL show, in the bottom panel, what was delivered with its month and 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -811,7 +811,7 @@ The deed's wording SHALL be held in `src/sheets/guild-hall/commissions.ts` as a 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -823,7 +823,7 @@ WHEN the sheet is measured with its fonts at the stage's size, no line of the de
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -835,7 +835,7 @@ Each of the four seal faces (the client's front and back, Anthony's front and ba
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -847,7 +847,7 @@ The client's seal front SHALL bear the IR mark under a star between two wheat ea
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -859,7 +859,7 @@ Each tag SHALL hang from the foot at 27 or 73 per cent of the sheet's width and 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -871,7 +871,7 @@ The ribbon SHALL be seven units wide and run through eight slits in a running st
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: utest
 
@@ -883,8 +883,8 @@ WHEN the corner at the foot of the sheet is pressed, the sheet SHALL turn over a
 
 Covers:
 
-- feat~guild-hall~1
-- feat~explored-not-processed~1
+- `feat~guild-hall~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -896,7 +896,7 @@ WHILE the motion mode is Reduced, the lift, the put-back and the turn-over SHALL
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -908,7 +908,7 @@ WHEN the deed is put back, it SHALL be at its front with its slip folded, and th
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -967,8 +967,8 @@ On the top panel of the deed's back the slip SHALL be 354 units wide at (48, 30)
 
 Covers:
 
-- feat~guild-hall~1
-- feat~explored-not-processed~1
+- `feat~guild-hall~1`
+- `feat~explored-not-processed~1`
 
 Needs: utest
 
@@ -980,8 +980,8 @@ WHILE the pointer is over the slip's foot or the foot has focus, the three paper
 
 Covers:
 
-- feat~guild-hall~1
-- feat~explored-not-processed~1
+- `feat~guild-hall~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -993,7 +993,7 @@ WHEN the foot is pressed, the slip SHALL unfold in 1750 ms on four leaves of 178
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1005,7 +1005,7 @@ WHEN the lip of the open slip is pressed, the slip SHALL fold up in 1750 ms, and
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1017,7 +1017,7 @@ The open slip SHALL hold the pages `Fields`, `Smart Plots`, `Help` and `Design s
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1029,7 +1029,7 @@ The Fields page SHALL show a map of two fields with the layers `Soil zones`, `N 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1041,7 +1041,7 @@ On the Smart Plots page the generating button SHALL place three plots, one for e
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1053,7 +1053,7 @@ The Help page SHALL hold six questions, each opening to its answer, with one ope
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1065,7 +1065,7 @@ The Design system page SHALL hold thirteen swatches (five, four and four) and a 
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1077,7 +1077,7 @@ The Design system page SHALL show three buttons, one disabled, a text field with
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1089,7 +1089,7 @@ WHILE the slip is used, the page SHALL make no network request, and WHEN the dee
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1101,7 +1101,7 @@ The slip's markup and its app SHALL be made when the deed is lifted, and not bef
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 
@@ -1113,7 +1113,7 @@ WHILE the motion mode is Reduced, the slip SHALL open and close at once, with no
 
 Covers:
 
-- feat~guild-hall~1
+- `feat~guild-hall~1`
 
 Needs: itest
 

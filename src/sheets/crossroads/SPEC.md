@@ -56,8 +56,8 @@ The sheet SHALL hold no link, button, form field or other focusable element of i
 
 Covers:
 
-- feat~crossroads~1
-- feat~explored-not-processed~1
+- `feat~crossroads~1`
+- `feat~explored-not-processed~1`
 
 Needs: itest
 
@@ -69,7 +69,7 @@ The sheet module SHALL offer `mount`, `ready`, `unmount` and `lean`, and SHALL i
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -81,7 +81,7 @@ WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the pa
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -93,7 +93,7 @@ The sheet SHALL hold exactly one subscription to the shared ticker besides the s
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -105,7 +105,7 @@ The sheet's proof still SHALL differ from the sealed still of version 16c in no 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -165,7 +165,7 @@ The sheet's description SHALL hold exactly the seven layers of the table above, 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -177,7 +177,7 @@ The art source SHALL project every perspective object through one camera with a 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -189,7 +189,7 @@ IF any script served for the sheet contains its art source or its camera, THEN t
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -201,7 +201,7 @@ Every colour in the sheet's built art SHALL be a value that the Crossroads mode 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -213,7 +213,7 @@ IF the sheet's source defines a function, class or art item that nothing uses, o
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -225,7 +225,7 @@ WHEN `globalThis.__crossroadsTest` is not set, the page SHALL offer no `globalTh
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -237,7 +237,7 @@ The sheet's art, shadows and script, with brotli, SHALL come within the size lim
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -249,7 +249,7 @@ The sheet's shadows SHALL be the sealed ones: none for `ground`; for `village`, 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -298,7 +298,7 @@ The roundel SHALL carry the words `SAFFORDS CORNER` on its band, `DORSET` arched
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -310,7 +310,7 @@ The north arm SHALL read `EXHIBITION`, the east arm `WORKSHOP`, the west arm `GU
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -322,7 +322,7 @@ The north arm SHALL be drawn pointing up the north lane, the east arm along the 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -334,7 +334,7 @@ Each arm's glyphs SHALL lie on its board's plane, each glyph in its own perspect
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -346,7 +346,7 @@ Each arm's lines SHALL fill 0.88 of the board's face, with a single line's capit
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -362,7 +362,7 @@ The sheet SHALL carry one glint, clipped to the roundel's ring, offset by the sm
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -374,7 +374,7 @@ WHILE Anth0x is on the east lane, the fingerpost SHALL be drawn in front of him.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -420,7 +420,7 @@ Every colour in the sheet's built art, its markup and its light card SHALL have 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -432,7 +432,7 @@ The sheet SHALL have one glow card and no shade card.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -444,7 +444,7 @@ WHILE the shell reports a lean toward an edge with a progress p, the aim of that
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -456,7 +456,7 @@ An amount SHALL close half of its gap to its aim every `seep.fillHalfLifeMs` whi
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -468,7 +468,7 @@ For an amount a, the overlay SHALL hold six radial blots for the edge, each with
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -480,7 +480,7 @@ The north blots SHALL be `crossroads/seep-n`, the east `crossroads/seep-e`, the 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -492,7 +492,7 @@ The overlay SHALL lie above every layer and below the shell's labels, SHALL be d
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -504,7 +504,7 @@ WHEN every amount is below 0.004, the overlay SHALL be cleared once and SHALL be
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -516,7 +516,7 @@ WHILE the motion mode is Reduced, the seep SHALL still follow the lean with the 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -528,7 +528,7 @@ WHEN the sheet is unmounted, the overlay SHALL be removed with it, and the sheet
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -578,7 +578,7 @@ The sheet SHALL show every perched robin of the sealed sheet, each in one of the
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -590,7 +590,7 @@ WHILE the pointer is over a robin, the robin SHALL show no change.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -602,7 +602,7 @@ The pond SHALL hold exactly two loons, facing opposite ways.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -614,7 +614,7 @@ WHILE the pointer is over a loon, its eye SHALL be red, 1.7 times its size and g
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -626,7 +626,7 @@ The red of the loons' eyes SHALL be drawn only while the pointer is over a loon,
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -638,7 +638,7 @@ The `seeds` layer SHALL hold thirteen seeds, each with seven filaments, each rep
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -650,7 +650,7 @@ WHILE the motion mode is Reduced, no seed SHALL be shown.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -662,7 +662,7 @@ The glow's two bands SHALL breathe between 55 and 90 per cent of their opacity o
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -674,7 +674,7 @@ The sheet's mote field SHALL be 22 white motes of radius 1.2 to 2.5 and alpha 0.
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -686,7 +686,7 @@ Every repeating motion of the sheet's art (the robins' dips and pecks, the sway 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -698,7 +698,7 @@ WHILE the motion mode is Reduced, no animation of the sheet SHALL be running, no
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -772,7 +772,7 @@ The market SHALL hold a cross at its centre, three stalls on its far arc in the 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -784,7 +784,7 @@ On the vegetable stall and the parts-and-oil stall, no good SHALL hide another, 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -796,7 +796,7 @@ WHEN the sheet has popped, the first wait SHALL be a random time of 12 to 20 s, 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -808,7 +808,7 @@ WHEN a wait ends, the pig SHALL begin if any dessert is on the table, and Anth0x
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -820,7 +820,7 @@ WHEN the pig has left, the next wait SHALL be 30 to 60 s if any dessert remains 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -832,7 +832,7 @@ Every random choice of the actors SHALL come from one function given to the shee
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -844,7 +844,7 @@ The pig SHALL take a dessert from the front row, and from the back row only when
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -856,7 +856,7 @@ The pig's routine SHALL run the phases of the table above in order, each for its
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -868,7 +868,7 @@ In the `rear` phase the pig SHALL reach −54° with his front trotters on the t
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -880,7 +880,7 @@ The pig SHALL keep one size for the whole routine, and the dessert SHALL keep th
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -892,7 +892,7 @@ The pig SHALL walk in from the left edge of the frame and out through it, over t
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -904,7 +904,7 @@ WHEN the pig gets up, he SHALL rise from lying on his side with a squash and an 
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -916,7 +916,7 @@ WHILE the pig is on the north of the cross, the cross SHALL be drawn in front of
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -928,7 +928,7 @@ WHILE the pig picks the dessert up from the ground, the dessert SHALL be drawn i
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -940,7 +940,7 @@ Anth0x SHALL enter from the right edge of the frame along the east lane at 105 u
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -952,7 +952,7 @@ For each missing dessert, rightmost slot first, Anth0x SHALL run the six steps o
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -964,7 +964,7 @@ WHEN Anth0x has tooted, he SHALL roll left along the boards, step off, and go by
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -976,7 +976,7 @@ Anth0x SHALL keep one size for the whole routine, and the dessert SHALL keep the
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -988,7 +988,7 @@ Anth0x's drawing on this sheet SHALL use only the sheet's grey ramp, and SHALL h
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -1000,7 +1000,7 @@ The pig and Anth0x SHALL have no ground shadow ellipse or ring beneath them, and
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: vtest
 
@@ -1012,7 +1012,7 @@ WHEN the pig thumps, the village layer SHALL shiver vertically by up to 2.2 unit
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -1024,7 +1024,7 @@ WHEN the pig's fall passes −62°, the three stall robins SHALL fly off the top
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -1036,7 +1036,7 @@ The robins SHALL fly back 13 s after the pig's fall, one after another in flight
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -1048,7 +1048,7 @@ The three spare eyes SHALL lie closed, and WHEN any one is clicked, all three SH
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -1060,7 +1060,7 @@ WHILE the pointer is over a spare eye and has not clicked it, the eye SHALL stay
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -1072,7 +1072,7 @@ WHILE the motion mode is Reduced, no routine SHALL begin, the table SHALL be sto
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -1084,7 +1084,7 @@ WHILE the state is waiting and no flight, shake or dust is running, a frame SHAL
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: utest
 
@@ -1096,7 +1096,7 @@ WHILE the tab is hidden, every routine SHALL stand still, and WHEN it is shown a
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
@@ -1108,7 +1108,7 @@ WHEN the sheet is unmounted, every routine SHALL be cut off and the actors, thei
 
 Covers:
 
-- feat~crossroads~1
+- `feat~crossroads~1`
 
 Needs: itest
 
