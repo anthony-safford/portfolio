@@ -39,7 +39,7 @@ The shell does not pass the visitor's reduced-motion setting. A sheet reads the 
 
 **The registry.** `src/sheets/registry.ts` holds the sheets' lazy imports and nothing else. The page's startup script passes it to the shell, so the shell loads sheets without importing anything under `src/sheets`.
 
-**Mounting.** At rest one sheet is mounted. During a turn to another sheet two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. An arrival, by Back, Forward or a link, has no leaf: the current sheet stays showing until the destination is ready, and is then released. A turn or arrival that is cut short releases its destination, ready or not, and the sheet being returned to is not mounted again. A spin lands on the sheet it left, so that sheet stays mounted and no second copy is made.
+**Mounting.** At rest one sheet is mounted. During a turn to another sheet two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. An arrival, by Back, Forward or a link, has no leaf: the current sheet stays showing until the destination is ready, and is then released. Input is locked while an arrival waits, which is the navigator's rule. A turn or arrival that is cut short releases its destination, ready or not, and the sheet being returned to is not mounted again. A spin lands on the sheet it left, so that sheet stays mounted and no second copy is made.
 
 **A sheet that fails.** A sheet fails when its module does not load, or `mount` or `ready` fails. If it is the destination of a turn or an arrival, the shell loads that sheet's own prerendered page in place of the current history entry, so input is not left locked and no entry is added. After a turn, Back still returns to the sheet being left. The shell never does this for the first sheet of a visit, which could reload the same page without end.
 
@@ -121,7 +121,7 @@ Needs: utest
 
 `req~shell-claimed-edge-press~1`
 
-WHEN a visitor presses a claimed edge and no turn or refusal is playing, the shell SHALL hand the press to the mounted sheet and SHALL begin no turn.
+WHEN a visitor presses a claimed edge and no turn, refusal or arrival is under way, the shell SHALL hand the press to the mounted sheet and SHALL begin no turn.
 
 Covers:
 
@@ -497,7 +497,7 @@ In: the History API router built on the navigator, one prerendered page per shee
 
 ### Behaviour
 
-Each sheet has its own address and its own prerendered page: `/` for Crossroads, then `/workshop`, `/guild-hall`, `/exhibition`, `/drawing-room` and `/pumping-station`. A visitor who opens an address starts resting on that sheet with no turn. When a turn begins the address changes to the destination, so Back in the middle of a turn returns to the sheet being left. Back and Forward arrive at once on the sheet they name. A sheet's module is loaded on demand, and leaning toward an edge starts loading the sheet beyond it, so a press is usually ready when it comes. An address that names no sheet gets the site's not-found page.
+Each sheet has its own address and its own prerendered page: `/` for Crossroads, then `/workshop`, `/guild-hall`, `/exhibition`, `/drawing-room` and `/pumping-station`. A visitor who opens an address starts resting on that sheet with no turn. When a turn begins the address changes to the destination, so Back in the middle of a turn returns to the sheet being left. Back and Forward arrive, with no turn, on the sheet they name, as soon as it is ready. A sheet's module is loaded on demand, and leaning toward an edge starts loading the sheet beyond it, so a press is usually ready when it comes. An address that names no sheet gets the site's not-found page.
 
 ### Criteria
 

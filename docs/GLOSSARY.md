@@ -4,7 +4,7 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 
 ## The map and the visitor's journey
 
-**Arrive.** To rest on a sheet at once, with no turn. A link or the browser's Back arrives; it never turns through the sheets between. (`src/core`)
+**Arrive.** To go to a sheet with no turn: the sheet showing stays until the destination is ready, and the visitor then rests on it. A link or the browser's Back arrives; it never turns through the sheets between. (`src/core`)
 
 **Dead end.** An edge with no sheet beyond it: north of the Exhibition and south of the Pumping Station. It cannot be leaned toward. A press on it is refused with a note. (`src/core`, `src/shell`)
 
@@ -18,7 +18,7 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 
 **Map.** The six sheets and their places on a grid. The Crossroads is at (0,0), the Workshop east, the Guild Hall west, the Exhibition north, the Drawing Room south and the Pumping Station two turns south. The map is plain data. (`src/core`)
 
-**Navigator.** The small state machine that is fed events and reports its state: resting, leaning, turning or refusing. It never measures time. (`src/core`)
+**Navigator.** The small state machine that is fed events and reports its state: resting, leaning, turning, refusing or arriving. It never measures time. (`src/core`)
 
 **Refusal.** The failed attempt at a dead end. It carries a count of tries on that edge of that sheet, which starts again whenever the visitor has left the sheet and come back. The shell escalates its notes with the count. (`src/core`, `src/shell`)
 
@@ -30,7 +30,7 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 
 **Surround.** The washed-out old-map picture around the stage. (`src/shell`)
 
-**Turn.** A move from one sheet to the next, played as a page turning. While a turn, a spin or a refusal plays, input is locked. (`src/core`, `src/shell`)
+**Turn.** A move from one sheet to the next, played as a page turning. While a turn, a spin, a refusal or an arrival is under way, input is locked. (`src/core`, `src/shell`)
 
 ## The shell, the scene and the sheets
 

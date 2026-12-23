@@ -17,7 +17,7 @@ import {
   type SheetMap,
 } from './map.ts';
 
-/** What the navigator is doing: resting, leaning, turning or refusing. */
+/** What the navigator is doing: resting, leaning, turning, refusing or arriving. */
 export type NavigatorState =
   /** Still on one sheet, and open to input. */
   | { readonly kind: 'resting'; readonly sheet: SheetId }
@@ -58,7 +58,15 @@ export type NavigatorState =
       readonly sheet: SheetId;
       readonly direction: Direction;
       readonly count: number;
-    };
+    }
+  /**
+   * Waiting to arrive at a sheet, for a link or the Back button.
+   *
+   * @remarks
+   * The first sheet is still the one showing, and input is locked until the
+   * shell says the destination is ready.
+   */
+  | { readonly kind: 'arriving'; readonly showing: SheetId; readonly destination: SheetId };
 
 /** The events a navigator accepts, and the state they leave it in. */
 export interface Navigator {
@@ -86,17 +94,21 @@ export interface Navigator {
    */
   press: (direction: Direction) => void;
   /**
-   * Returns to resting once the shell has played the turn or refusal.
+   * Rests once the shell has played the turn or refusal, or readied the sheet
+   * being arrived at.
    *
    * @remarks
-   * Does nothing when neither is under way.
+   * Does nothing when none of these is under way. It cannot tell one move's
+   * report from another's, so the shell must never pass on a report from a move
+   * that was cut short.
    */
   finish: () => void;
   /**
-   * Rests on a sheet at once, without turning, for a link or the Back button.
+   * Starts an arrival at a sheet, with no turn, for a link or the Back button.
    *
    * @remarks
-   * Works even mid-turn. Throws if the sheet is not on the map.
+   * Cuts short whatever is under way; a turn cut short leaves the sheet it was
+   * leaving showing. Throws if the sheet is not on the map.
    */
   arrive: (sheet: SheetId) => void;
 }
@@ -122,12 +134,21 @@ export function createNavigator(map: SheetMap, start: SheetId): Navigator {
   // navigator is back to resting between one try and the next.
   const refusals = new Map<Direction, number>();
 
-  const currentSheet = (): SheetId => (state.kind === 'turning' ? state.from : state.sheet);
-  const isLocked = (): boolean => state.kind === 'turning' || state.kind === 'refusing';
+  const sheetShowing = (): SheetId => {
+    if (state.kind === 'turning') return state.from;
+    if (state.kind === 'arriving') return state.showing;
+    return state.sheet;
+  };
+  const isLocked = (): boolean => state.kind !== 'resting' && state.kind !== 'leaning';
+
+  // Refusals are forgotten here and not when a move begins, because a move cut
+  // short never takes the visitor anywhere.
+  const rest = (sheet: SheetId): void => {
+    if (sheet !== sheetShowing()) refusals.clear();
+    state = { kind: 'resting', sheet };
+  };
 
   const beginTurn = (from: SheetId, to: SheetId, direction: Direction): void => {
-    // A spin lands on the same sheet, so the visitor has not left it.
-    if (to !== from) refusals.clear();
     state = { kind: 'turning', from, to, direction };
   };
 
@@ -138,7 +159,7 @@ export function createNavigator(map: SheetMap, start: SheetId): Navigator {
 
     lean(direction, progress) {
       if (isLocked()) return;
-      const sheet = currentSheet();
+      const sheet = sheetShowing();
       const edge = describeEdge(map, sheet, direction);
       state = hasDestination(edge)
         ? {
@@ -162,7 +183,7 @@ export function createNavigator(map: SheetMap, start: SheetId): Navigator {
 
     press(direction) {
       if (isLocked()) return;
-      const sheet = currentSheet();
+      const sheet = sheetShowing();
       const edge = describeEdge(map, sheet, direction);
       if (hasDestination(edge)) {
         beginTurn(sheet, edge.destination, direction);
@@ -175,14 +196,14 @@ export function createNavigator(map: SheetMap, start: SheetId): Navigator {
     },
 
     finish() {
-      if (state.kind === 'turning') state = { kind: 'resting', sheet: state.to };
-      else if (state.kind === 'refusing') state = { kind: 'resting', sheet: state.sheet };
+      if (state.kind === 'turning') rest(state.to);
+      else if (state.kind === 'arriving') rest(state.destination);
+      else if (state.kind === 'refusing') rest(state.sheet);
     },
 
     arrive(sheet) {
       assertOnMap(map, sheet);
-      if (sheet !== currentSheet()) refusals.clear();
-      state = { kind: 'resting', sheet };
+      state = { kind: 'arriving', showing: sheetShowing(), destination: sheet };
     },
   };
 }
