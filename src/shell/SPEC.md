@@ -39,7 +39,7 @@ The shell does not pass the visitor's reduced-motion setting. A sheet reads the 
 
 **The registry.** `src/sheets/registry.ts` holds the sheets' lazy imports and nothing else. The page's startup script passes it to the shell, so the shell loads sheets without importing anything under `src/sheets`.
 
-**Mounting.** At rest one sheet is mounted. During a turn to another sheet two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. An arrival, by Back, Forward or a link, has no leaf: the current sheet stays showing until the destination is ready, and is then released. Input is locked while an arrival waits, which is the navigator's rule. A turn or arrival that is cut short releases its destination, ready or not, and the sheet being returned to is not mounted again. A spin lands on the sheet it left, so that sheet stays mounted and no second copy is made.
+**Mounting.** At rest one sheet is mounted. During a turn to another sheet two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. An arrival, by Back, Forward or a link, has no leaf: the current sheet stays showing until the destination is ready, and is then released. Input is locked while an arrival waits, which is the navigator's rule. A turn or arrival that is cut short releases its destination, ready or not, and the sheet being returned to is not mounted again. The shell cancels the completion of whatever it cuts short, so a late report cannot finish the move that replaced it. A spin lands on the sheet it left, so that sheet stays mounted and no second copy is made.
 
 **A sheet that fails.** A sheet fails when its module does not load, or `mount` or `ready` fails. If it is the destination of a turn or an arrival, the shell loads that sheet's own prerendered page in place of the current history entry, so input is not left locked and no entry is added. After a turn, Back still returns to the sheet being left. The shell never does this for the first sheet of a visit, which could reload the same page without end.
 
@@ -134,6 +134,18 @@ Needs: utest
 `req~shell-abandoned-sheet-released~1`
 
 IF a turn or an arrival is cut short, THEN the shell SHALL unmount its destination, if that is another sheet, whether or not it had reported `ready`, and SHALL NOT mount again the sheet being returned to.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A cut-short move never finishes another
+
+`req~shell-cut-move-never-finishes~1`
+
+IF a turn, a refusal or an arrival is cut short, THEN the shell SHALL cancel its completion, so that a late report cannot finish the move that replaced it.
 
 Covers:
 

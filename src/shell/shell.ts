@@ -1,0 +1,280 @@
+/**
+ * The persistent frame: it mounts, shows and unmounts sheets as the navigator
+ * moves between them.
+ *
+ * @remarks
+ * Everything that touches the page or takes time is handed in, so the order of
+ * events can be tested without a browser. It knows sheets only through the
+ * contract.
+ *
+ * @packageDocumentation
+ */
+import type { Lean, MountedSheet, SheetRegistry, SideDirection } from '../core/contract.ts';
+import { describeEdge, type Direction, type SheetId, type SheetMap } from '../core/map.ts';
+import { createNavigator, type NavigatorState } from '../core/navigator.ts';
+
+/** A place on the page for one mounted sheet, hidden until shown. */
+export interface SheetBox {
+  readonly element: HTMLElement;
+  show: () => void;
+  remove: () => void;
+}
+
+/** Stops a performance from reporting that it has finished. */
+export type Cancel = () => void;
+
+/** Plays the moves that take time, and reports when each one is over. */
+export interface Performer {
+  /** Turns the leaf; for a spin, `leaving` and `arriving` are the same element. */
+  turn: (
+    turn: {
+      readonly direction: Direction;
+      readonly leaving: HTMLElement;
+      readonly arriving: HTMLElement;
+    },
+    done: () => void,
+  ) => Cancel;
+  /** Plays the failed attempt at a dead end. */
+  refuse: (
+    refusal: {
+      readonly direction: Direction;
+      readonly count: number;
+      readonly element: HTMLElement;
+    },
+    done: () => void,
+  ) => Cancel;
+}
+
+/** Everything the shell is handed when the page starts. */
+export interface ShellOptions {
+  readonly map: SheetMap;
+  readonly registry: SheetRegistry;
+  /** The sheet whose address the visitor opened. */
+  readonly start: SheetId;
+  readonly createBox: () => SheetBox;
+  readonly performer: Performer;
+  /**
+   * Loads a sheet's own page in place of the current history entry.
+   *
+   * @remarks
+   * The way out when a destination fails, so it must add no history entry.
+   */
+  readonly replaceWithPage: (sheet: SheetId) => void;
+  readonly reportFailure: (error: unknown) => void;
+}
+
+/** What input and routing tell the shell. */
+export interface Shell {
+  readonly state: NavigatorState;
+  lean: (direction: Direction, progress: number) => void;
+  release: () => void;
+  press: (direction: Direction) => void;
+  /** Goes to a sheet with no turn; throws if it is not on the map. */
+  arrive: (sheet: SheetId) => void;
+}
+
+/** One mounted sheet, from the start of its loading until its release. */
+interface HeldSheet {
+  readonly sheet: SheetId;
+  readonly box: SheetBox;
+  lean: (lean: Lean | undefined) => void;
+  pressClaimedEdge: (direction: SideDirection) => void;
+  release: () => void;
+}
+
+/** A turn, refusal or arrival that has not finished yet. */
+interface Move {
+  destination?: HeldSheet;
+  cancel?: Cancel;
+}
+
+/**
+ * Starts the shell resting on the sheet the visitor opened.
+ *
+ * @remarks
+ * That first sheet is shown as it loads, and if it fails nothing is loaded in
+ * its place, since reloading the same page could repeat without end.
+ */
+export function createShell(options: ShellOptions): Shell {
+  const { map, registry, createBox, performer, replaceWithPage, reportFailure } = options;
+  const navigator = createNavigator(map, options.start);
+
+  const holdSheet = (sheet: SheetId, onReady: () => void, onFailure: () => void): HeldSheet => {
+    const box = createBox();
+    let mounted: MountedSheet | undefined;
+    let isReleased = false;
+
+    const load = async (): Promise<void> => {
+      const loader = registry[sheet];
+      if (loader === undefined) throw new Error(`No module is registered for "${sheet}".`);
+      const sheetModule = await loader();
+      // A sheet released while its module was on the way is never mounted.
+      if (isReleased) return;
+      mounted = sheetModule.mount(box.element);
+      await mounted.ready;
+    };
+
+    // Neither outcome of a released sheet is heard, so one that was cut short
+    // can never finish, or fail, the move that replaced it.
+    void load().then(
+      () => {
+        if (!isReleased) onReady();
+      },
+      (error: unknown) => {
+        if (isReleased) return;
+        reportFailure(error);
+        onFailure();
+      },
+    );
+
+    return {
+      sheet,
+      box,
+      lean: (lean) => mounted?.lean?.(lean),
+      pressClaimedEdge: (direction) => mounted?.pressClaimedEdge?.(direction),
+      release() {
+        isReleased = true;
+        mounted?.unmount();
+        box.remove();
+      },
+    };
+  };
+
+  const ignore = (): void => {
+    // The first sheet is already showing, and has no fallback.
+  };
+  let showing = holdSheet(options.start, ignore, ignore);
+  showing.box.show();
+
+  let underWay: Move | undefined;
+  let isLeaning = false;
+
+  const complete = (move: Move): void => {
+    // The navigator cannot tell one move's report from another's.
+    if (move !== underWay) return;
+    underWay = undefined;
+    navigator.finish();
+    if (move.destination === undefined) return;
+    const leaving = showing;
+    showing = move.destination;
+    showing.box.show();
+    leaving.release();
+  };
+
+  const cutShort = (): void => {
+    underWay?.cancel?.();
+    underWay?.destination?.release();
+    underWay = undefined;
+  };
+
+  const loadDestination = (
+    sheet: SheetId,
+    onReady: (destination: HeldSheet) => void,
+  ): HeldSheet => {
+    const destination: HeldSheet = holdSheet(
+      sheet,
+      () => {
+        onReady(destination);
+      },
+      () => {
+        destination.release();
+        // The navigator stays locked, because this page is being replaced.
+        replaceWithPage(sheet);
+      },
+    );
+    return destination;
+  };
+
+  const startTurn = ({ from, to, direction }: NavigatorState & { kind: 'turning' }): void => {
+    const move: Move = {};
+    underWay = move;
+    const playLeaf = (arriving: HeldSheet): void => {
+      move.cancel = performer.turn(
+        { direction, leaving: showing.box.element, arriving: arriving.box.element },
+        () => {
+          complete(move);
+        },
+      );
+    };
+    // A spin lands on the sheet already mounted.
+    if (to === from) playLeaf(showing);
+    else move.destination = loadDestination(to, playLeaf);
+  };
+
+  const startRefusal = ({ direction, count }: NavigatorState & { kind: 'refusing' }): void => {
+    const move: Move = {};
+    underWay = move;
+    move.cancel = performer.refuse({ direction, count, element: showing.box.element }, () => {
+      complete(move);
+    });
+  };
+
+  const tellLean = (): void => {
+    const { state } = navigator;
+    if (state.kind === 'leaning') {
+      isLeaning = true;
+      showing.lean({ direction: state.direction, progress: state.progress });
+    } else if (isLeaning) {
+      isLeaning = false;
+      showing.lean(undefined);
+    }
+  };
+
+  const follow = (): void => {
+    tellLean();
+    // Input during a move changes nothing, so there is nothing new to play.
+    if (underWay !== undefined) return;
+    const { state } = navigator;
+    if (state.kind === 'turning') startTurn(state);
+    else if (state.kind === 'refusing') startRefusal(state);
+  };
+
+  return {
+    get state() {
+      return navigator.state;
+    },
+
+    lean(direction, progress) {
+      navigator.lean(direction, progress);
+      follow();
+    },
+
+    release() {
+      navigator.release();
+      follow();
+    },
+
+    press(direction) {
+      const { state } = navigator;
+      if (
+        (direction === 'east' || direction === 'west') &&
+        (state.kind === 'resting' || state.kind === 'leaning') &&
+        describeEdge(map, state.sheet, direction).kind === 'claimed'
+      ) {
+        showing.pressClaimedEdge(direction);
+        return;
+      }
+      navigator.press(direction);
+      follow();
+    },
+
+    arrive(sheet) {
+      const awaited = navigator.state.kind === 'arriving' ? navigator.state.destination : undefined;
+      // First, so that an unknown sheet throws before anything is cut short.
+      navigator.arrive(sheet);
+      // Asked for again, an arrival carries on loading.
+      if (sheet === awaited) return;
+      tellLean();
+      cutShort();
+      if (sheet === showing.sheet) {
+        navigator.finish();
+        return;
+      }
+      const move: Move = {};
+      underWay = move;
+      move.destination = loadDestination(sheet, () => {
+        complete(move);
+      });
+    },
+  };
+}

@@ -1,0 +1,57 @@
+/**
+ * The contract between the shell and a sheet: types only, and no code.
+ *
+ * @remarks
+ * It lives in the core so that a sheet can offer it without importing the shell.
+ *
+ * @packageDocumentation
+ */
+import type { Direction, SheetId } from './map.ts';
+
+/** The edge a visitor is leaning toward, and how far, from 0 to 1. */
+export interface Lean {
+  readonly direction: Direction;
+  readonly progress: number;
+}
+
+/** The two edges a sheet may claim for its own use. */
+export type SideDirection = Extract<Direction, 'east' | 'west'>;
+
+/** The words for the labels on claimed edges, where an edge left out shows none. */
+export type ClaimedLabels = Readonly<Partial<Record<SideDirection, string>>>;
+
+/**
+ * One mounted copy of a sheet, as the shell holds it.
+ *
+ * @remarks
+ * The last three members may be left out by a sheet with no use for them.
+ */
+export interface MountedSheet {
+  /** Settles once the sheet can be seen at its best, and rejects if it never can. */
+  readonly ready: Promise<void>;
+  /**
+   * Gives back every timer, loop, listener and piece of memory the sheet took.
+   *
+   * @remarks
+   * May be called before `ready` settles.
+   */
+  unmount: () => void;
+  /** Hears each lean, and `undefined` when the leaning stops. */
+  lean?: (lean: Lean | undefined) => void;
+  /** Takes a press on a claimed edge. */
+  pressClaimedEdge?: (direction: SideDirection) => void;
+  /** Calls `show` with the labels' words at once and again after every change. */
+  watchClaimedLabels?: (show: (labels: ClaimedLabels) => void) => void;
+}
+
+/** What a sheet's module exports to the shell. */
+export interface SheetModule {
+  /** Draws a fresh copy of the sheet into an element the shell owns. */
+  mount: (element: HTMLElement) => MountedSheet;
+}
+
+/** Fetches one sheet's module when it is first needed. */
+export type SheetLoader = () => Promise<SheetModule>;
+
+/** How to load each sheet, by its name on the map. */
+export type SheetRegistry = Readonly<Record<SheetId, SheetLoader>>;
