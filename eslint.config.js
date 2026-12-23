@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import vitest from '@vitest/eslint-plugin';
 import astro from 'eslint-plugin-astro';
+import jsdoc from 'eslint-plugin-jsdoc';
 import unicorn from 'eslint-plugin-unicorn';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -14,6 +15,9 @@ const bannedAbbreviations =
   '^(err|cb|btn|val|vals|idx|msg|ctx|evt|tmp|arr|str|num|obj|fn|el|elem|cfg|conf|param|params|attr|attrs|dest|src|prev|curr|cnt|len|ret|res|req|resp|dir|pos|img|doc|docs|impl)$';
 
 const notAbbreviated = { regex: bannedAbbreviations, match: false };
+
+// Comments follow TSDoc (https://tsdoc.org).
+const tsdoc = jsdoc.configs['flat/recommended-tsdoc-error'];
 
 const namingConvention = [
   'error',
@@ -87,6 +91,40 @@ export default defineConfig(
       // Whole words: no one-letter names (coordinates excepted).
       'id-length': ['error', { min: 2, exceptions: ['x', 'y'] }],
       'unicorn/filename-case': ['error', { case: 'kebabCase' }],
+    },
+  },
+  {
+    ...tsdoc,
+    files: ['src/**/*.{ts,astro}'],
+    rules: {
+      ...tsdoc.rules,
+      'jsdoc/require-jsdoc': [
+        'error',
+        {
+          publicOnly: true,
+          enableFixer: false,
+          require: {
+            ArrowFunctionExpression: true,
+            ClassDeclaration: true,
+            FunctionDeclaration: true,
+            FunctionExpression: true,
+            MethodDefinition: true,
+          },
+          contexts: [
+            'ExportNamedDeclaration > VariableDeclaration',
+            'TSDeclareFunction',
+            'TSEnumDeclaration',
+            'TSInterfaceDeclaration',
+            'TSTypeAliasDeclaration',
+          ],
+        },
+      ],
+      // A block with only tags, or nothing, is not a comment.
+      'jsdoc/require-description': ['error', { contexts: ['any'] }],
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-returns': 'off',
+      // TSDoc sets a blank line between the summary and the first tag.
+      'jsdoc/tag-lines': ['error', 'any', { startLines: 1 }],
     },
   },
   {
