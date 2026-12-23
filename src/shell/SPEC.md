@@ -27,21 +27,41 @@ One place that mounts, shows and unmounts sheets, so each sheet can be built and
 
 ### Scope
 
-In: the contract a sheet implements, and what the shell does with it. Out: what a sheet draws (the sheets and `src/scene`), the map and the navigator's rules (`src/core`).
+In: the contract a sheet implements, the registry that loads sheets, and what the shell does with both. Out: what a sheet draws (the sheets and `src/scene`), the map and the navigator's rules (`src/core`).
 
 ### Behaviour
 
-A sheet is a module that offers three things. The shell hands it an element to draw into and calls `mount`. The sheet reports `ready` once it can be seen at its best, with its art in place. The shell calls `unmount` when the sheet is no longer needed, and the sheet must give back everything it took: timers, frame loops, listeners, memory. The shell passes a leaning sheet its lean (edge and progress) so a sheet like Crossroads can seep colour, and it passes the visitor's reduced-motion setting.
+**The contract.** A sheet is a module that keeps one contract with the shell. The contract is types only and lives in `src/core`, so a sheet can offer it without importing the shell. Every sheet offers three things. The shell hands it an element to draw into and calls `mount`. The sheet reports `ready` once it can be seen at its best, with its art in place. The shell calls `unmount` when the sheet is no longer needed, and the sheet must give back everything it took: timers, frame loops, listeners, memory. The shell may call `unmount` before `ready`, since a move can be cut short while its destination loads.
 
-At rest one sheet is mounted. During a turn two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. A sheet may claim its east and west edges. The shell then hands presses on a claimed edge to the sheet, begins no turn or spin, does not lean toward it, and draws its label in the words the sheet gives, or none.
+**Optional members.** A sheet may leave these out. Through `lean` the shell passes it the edge and progress of a lean, so a sheet like Crossroads can seep colour, and tells it whenever the leaning stops: on a release, a press or an arrival. A sheet that claims its east and west edges (the map data marks them) takes their presses and gives the words for their labels, which it may change while mounted. The shell hands presses on a claimed edge to the sheet, begins no turn or spin, and does not lean toward it. Drawing the labels belongs to Edge Labels.
+
+The shell does not pass the visitor's reduced-motion setting. A sheet reads the motion mode from `src/core`, as everything that moves does.
+
+**The registry.** `src/sheets/registry.ts` holds the sheets' lazy imports and nothing else. The page's startup script passes it to the shell, so the shell loads sheets without importing anything under `src/sheets`.
+
+**Mounting.** At rest one sheet is mounted. During a turn to another sheet two are: the one leaving and the one arriving. The arriving sheet is mounted and ready before the leaf starts to move, so a visitor never sees a half-drawn sheet appear. A press made before the destination is ready still counts as the turn: the leaf waits for `ready`, and input stays locked meanwhile. An arrival, by Back, Forward or a link, has no leaf: the current sheet stays showing until the destination is ready, and is then released. A turn or arrival that is cut short releases its destination, ready or not, and the sheet being returned to is not mounted again. A spin lands on the sheet it left, so that sheet stays mounted and no second copy is made.
+
+**A sheet that fails.** A sheet fails when its module does not load, or `mount` or `ready` fails. If it is the destination of a turn or an arrival, the shell loads that sheet's own prerendered page in place of the current history entry, so input is not left locked and no entry is added. After a turn, Back still returns to the sheet being left. The shell never does this for the first sheet of a visit, which could reload the same page without end.
 
 ### Criteria
 
 #### The shell knows no sheet's insides
 
-`req~shell-no-scene-imports~1`
+`req~shell-no-scene-imports~2`
 
-The shell SHALL NOT import from `src/scene` or from any sheet's own folder; it SHALL reach sheets only through the contract.
+IF any file in `src/shell` imports from `src/scene` or from anything under `src/sheets`, THEN the lint check SHALL fail.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### The registry loads lazily
+
+`req~shell-registry-lazy~1`
+
+IF `src/sheets/registry.ts` statically imports anything but types, THEN the lint check SHALL fail.
 
 Covers:
 
@@ -51,33 +71,93 @@ Needs: utest
 
 #### A sheet is mounted before it is shown
 
-`req~shell-mount-before-turn~1`
+`req~shell-mount-before-turn~2`
 
-WHEN a visitor presses an edge that leads to a sheet, the shell SHALL NOT start the leaf until the destination sheet is mounted and has reported `ready`, and SHALL keep input locked while it waits.
+WHEN a turn to another sheet begins, the shell SHALL NOT start the leaf until the destination sheet is mounted and has reported `ready`, and SHALL keep input locked while it waits. WHEN an arrival at another sheet is asked for, the shell SHALL keep the current sheet showing until the destination is mounted and has reported `ready`.
 
 Covers:
 
 - `feat~navigation~1`
 
-Needs: itest
+Needs: utest
 
 #### A sheet is released when it leaves
 
-`req~shell-unmount-after-turn~1`
+`req~shell-unmount-after-turn~2`
 
-WHEN a turn has finished, the shell SHALL unmount the sheet that left, so that at rest exactly one sheet is mounted.
+WHEN a turn to another sheet has finished, or an arrival has shown another sheet, the shell SHALL unmount the sheet that left, so that at rest exactly one sheet is mounted.
 
 Covers:
 
 - `feat~navigation~1`
 
-Needs: itest
+Needs: utest
+
+#### A spin keeps its sheet
+
+`req~shell-spin-stays-mounted~1`
+
+WHEN a spin is played, the shell SHALL keep the sheet mounted, and SHALL NOT mount a second copy or unmount it.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
 
 #### A leaning sheet hears the lean
 
-`req~shell-passes-lean~1`
+`req~shell-passes-lean~2`
 
-WHILE a visitor leans toward an edge, the shell SHALL pass the mounted sheet the edge and the progress that the navigator reports.
+WHILE a visitor leans toward an edge, the shell SHALL pass a mounted sheet that takes a lean the edge and the progress that the navigator reports, and WHEN the leaning stops, by a release, a press or an arrival, SHALL tell it that there is no lean.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A claimed edge belongs to its sheet
+
+`req~shell-claimed-edge-press~1`
+
+WHEN a visitor presses a claimed edge and no turn or refusal is playing, the shell SHALL hand the press to the mounted sheet and SHALL begin no turn.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A move cut short releases its destination
+
+`req~shell-abandoned-sheet-released~1`
+
+IF a turn or an arrival is cut short, THEN the shell SHALL unmount its destination, if that is another sheet, whether or not it had reported `ready`, and SHALL NOT mount again the sheet being returned to.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A failed turn or arrival loads the page
+
+`req~shell-failed-turn-loads-page~1`
+
+IF the destination of a turn or an arrival fails and is not the first sheet of a visit, THEN the shell SHALL load that sheet's own page in place of the current history entry, and SHALL add no history entry.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A first load never falls back
+
+`req~shell-first-load-no-fallback~1`
+
+IF the first sheet of a visit fails, THEN the shell SHALL NOT load any page in its place.
 
 Covers:
 
@@ -631,9 +711,9 @@ In: the placeholder sheets (they implement the contract and draw nothing but the
 
 #### Every edge of the map is walked
 
-`req~traversal-every-edge~1`
+`req~traversal-every-edge~2`
 
-For every edge of every sheet, a test in a real browser SHALL press it and SHALL end resting where the map says that edge leads, or on the same sheet after a refusal or a spin.
+For every edge of every sheet, a test in a real browser SHALL press it and SHALL end resting where the map says that edge leads, or on the same sheet after a refusal, a spin or a press on a claimed edge. It SHALL check that a destination had reported `ready` before it was shown, and that exactly one sheet is mounted at rest.
 
 Covers:
 

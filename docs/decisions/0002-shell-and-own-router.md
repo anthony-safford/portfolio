@@ -32,8 +32,9 @@ Chosen option: "One persistent shell with its own History API router", because o
 
 The parts:
 
-- `src/core` holds the map and the navigator as pure TypeScript. The navigator takes events and no time, and touches no page, so it runs in unit tests alone.
+- `src/core` holds the map and the navigator as pure TypeScript, and the types of the sheet contract. The navigator takes events and no time, and touches no page, so it runs in unit tests alone.
 - `src/shell` is the one persistent frame. It reads input, drives the turn, keeps the address in step, and owns the router. It reaches every sheet only through one contract: a sheet is handed an element and mounted, reports `ready`, and is unmounted, giving back every timer, loop and listener it took.
+- `src/sheets/registry.ts` holds the sheets' lazy imports and nothing else. The page's startup script passes it to the shell.
 - Each sheet is a lazy module and also a prerendered page. Leaning toward an edge starts loading the sheet beyond it.
 - The address changes when a turn begins. Back and Forward arrive at once on the sheet they name; a travel animation for them is version 2.
 
@@ -41,13 +42,13 @@ The parts:
 
 Code depends in one direction, from the outside in:
 
-- `src/core` imports nothing from the site. It does not import the animation library, which is bound in the shell behind an interface that core defines.
-- `src/shell` imports `src/core`. It never imports `src/scene` or any sheet's own folder.
+- `src/core` imports nothing from the site. It does not import the animation library, which is bound in the shell behind an interface that core defines. It also holds the types of the sheet contract, and no code for it.
+- `src/shell` imports `src/core`. It never imports `src/scene` or anything under `src/sheets`, so the registry is handed to it.
 - `src/scene` imports only `src/core`, `src/tokens` and `src/shared`.
 - `src/shared` imports only `src/tokens`.
 - Each sheet imports `src/core`, `src/tokens`, `src/shared` and `src/scene`, and nothing from the shell or from another sheet.
 
-The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a part has one reason to change, and the inner rules (the navigator) do not depend on the outer detail (the page). One seam, the sheet contract, is an inversion: the shell depends on an interface and each sheet supplies it. The full doctrine of layers and abstractions for every class is not adopted. The specs reached these rules area by area; this record names the pattern.
+The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a part has one reason to change, and the inner rules (the navigator) do not depend on the outer detail (the page). One seam, the sheet contract, is an inversion: the shell and the sheets both depend on an interface in core, and each sheet supplies it. The full doctrine of layers and abstractions for every class is not adopted. The specs reached these rules area by area; this record names the pattern.
 
 ### Consequences
 
@@ -59,7 +60,7 @@ The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a
 
 ### Confirmation
 
-- Lint fails on an import that breaks the direction above (`req~shell-no-scene-imports~1`, `req~shared-imports~1`, the sheets' own import criteria and the animation-library criterion in `src/core/SPEC.md`).
+- Lint fails on an import that breaks the direction above (`req~shell-no-scene-imports~2`, `req~shell-registry-lazy~1`, `req~shared-imports~1`, the sheets' own import criteria and the animation-library criterion in `src/core/SPEC.md`).
 - `req~route-addresses~1`, `req~route-prerendered-page~1`, `req~route-back-arrives~1` and `req~route-lean-prefetch~1` in `src/shell/SPEC.md` prove the router in a browser and on the built site.
 
 ## Pros and Cons of the Options
@@ -84,4 +85,5 @@ The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a
 
 - Agreed 18 Dec 2026 (shell, own router, lazy modules plus prerender, lean prefetch, ClientRouter rejected). The dependency direction and the partial SOLID stance come from the 20 Dec spec work and were accepted on 21 Dec 2026. A "core imports nothing" criterion is the open companion decision.
 - Related: `src/core/SPEC.md` (Map and Navigator Core, Motion Core), `src/shell/SPEC.md` (Shell and Sheet Contract, Routing, URLs and Per-Sheet Prerender).
+- Amended 22 Dec 2026: the contract's types are placed in `src/core`, and the registry is added.
 - Supersedes nothing. ADR 0001 holds the tool that prerenders the pages.

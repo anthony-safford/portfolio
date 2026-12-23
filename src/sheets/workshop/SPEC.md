@@ -18,7 +18,7 @@ The sheet holds six features, proposed for epic 6 (the board has not decided the
 
 The boundary with its neighbours:
 
-- `src/shell` mounts and unmounts the sheet, draws its two edge labels, (CROSSROADS) on the west and (GUILD HALL) on the east, turns the leaf between sheets, and passes the sheet the motion mode. North and south are dead ends, and the shell draws their notes. The sheet draws no label, no note and no turn between sheets.
+- `src/shell` mounts and unmounts the sheet, draws its two edge labels, (CROSSROADS) on the west and (GUILD HALL) on the east, and turns the leaf between sheets. The sheet reads the motion mode from `src/core`. North and south are dead ends, and the shell draws their notes. The sheet draws no label, no note and no turn between sheets.
 - `src/scene` stacks the layers, drifts them, folds them up on arrival, runs the fixed light and the motes, draws particles on the graphics card, and steps quality down. This sheet hands it a description and takes what it gives. The page turns of the sheet's own book use the scene's leaf.
 - `tools/pipeline` builds the sheet's layers, shadows and description from the art source in this folder.
 - `src/shared` holds the glint, the light cards and the mote field that the sheet uses. It does not hold the hammers, the book, the seals or the certificate: this sheet draws those itself. Anth0x does not appear here.

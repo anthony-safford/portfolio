@@ -5,7 +5,7 @@ refs: [behaim-erdapfel-1492]
 
 # Core
 
-The pure-TypeScript heart of the site: the map of sheets and the navigator that moves a visitor across it. Nothing here touches the page, measures time or uses the network, so everything in it can be tested without a browser. It holds two board features: Map and Navigator Core, and Motion Core and Motion Tokens (whose token values are specified in `src/tokens/SPEC.md`).
+The pure-TypeScript heart of the site: the map of sheets and the navigator that moves a visitor across it. Nothing here touches the page, measures time or uses the network, so everything in it can be tested without a browser. It holds two board features: Map and Navigator Core, and Motion Core and Motion Tokens (whose token values are specified in `src/tokens/SPEC.md`). It also holds the types of the sheet contract, whose behaviour is specified in `src/shell/SPEC.md`.
 
 ## Map and Navigator Core
 

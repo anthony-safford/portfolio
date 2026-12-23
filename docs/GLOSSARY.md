@@ -36,7 +36,7 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 
 **Ambient loop.** A repeating motion of a sheet's art (a sway, a drift, a breath of light) registered with the scene runtime, so that Reduced motion can pause all of them together. (`src/scene`)
 
-**Contract.** The small set of things a sheet module offers the shell: `mount`, `ready`, `unmount` and `lean`. The shell knows sheets only through it. (`src/shell`)
+**Contract.** What a sheet module offers the shell: `mount`, `ready` and `unmount`, which every sheet has, and `lean`, presses on its claimed edges and the words for their labels, which it may leave out. Its types are in `src/core`, and the shell knows sheets only through it. (`src/core`, `src/shell`)
 
 **Full and Lite.** The two quality tiers. Full draws everything. Lite draws the same scene with three costs removed: plain gradients in place of blends, every other mote, and no particle haze. The runtime steps down to Lite when a sheet's frames run slow, and never steps back up. (`src/scene`)
 
@@ -45,6 +45,8 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 **Pop.** The arrival effect: a sheet's layers fold up one after another from their hinges. (`src/scene`)
 
 **Reduced motion.** The motion mode that follows the visitor's system setting. It removes travel and lift, and keeps colour and opacity changes that nothing travels through, such as the seep. (`src/core`, `src/shell`)
+
+**Registry.** The file that holds each sheet's lazy import. The page's startup script passes it to the shell. (`src/sheets`)
 
 **Runtime.** Short for the scene runtime: the code in `src/scene` that stacks a sheet's layers, drifts them with the pointer, pops them up on arrival, runs the fixed light and the motes, and steps quality down. (`src/scene`)
 
