@@ -1,0 +1,504 @@
+import { describe, expect, it } from 'vitest';
+import type { Lean, MountedSheet, SheetRegistry, SideDirection } from '../core/contract.ts';
+import { portfolioMap, type SheetId } from '../core/map.ts';
+import { createShell, type Performer, type Shell, type SheetBox } from './shell.ts';
+
+interface FakeSheet {
+  readonly sheet: SheetId;
+  readonly box: FakeBox;
+  readonly leans: (Lean | undefined)[];
+  readonly claimedPresses: SideDirection[];
+  isUnmounted: boolean;
+  becomeReady: () => void;
+  fail: () => void;
+}
+
+interface FakeBox extends SheetBox {
+  isShown: boolean;
+  isRemoved: boolean;
+}
+
+interface Performance {
+  readonly kind: 'turn' | 'refuse';
+  readonly isSameElement: boolean;
+  isCancelled: boolean;
+  done: () => void;
+}
+
+// Lets every pending load and ready report run.
+const settle = (): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
+
+function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
+  const mounted: FakeSheet[] = [];
+  const boxes: FakeBox[] = [];
+  const performances: Performance[] = [];
+  const replaced: SheetId[] = [];
+  const failures: unknown[] = [];
+
+  const createBox = (): FakeBox => {
+    const box: FakeBox = {
+      element: {} as HTMLElement,
+      isShown: false,
+      isRemoved: false,
+      show() {
+        box.isShown = true;
+      },
+      remove() {
+        box.isRemoved = true;
+      },
+    };
+    boxes.push(box);
+    return box;
+  };
+
+  const mount = (sheet: SheetId, element: HTMLElement): MountedSheet => {
+    const box = boxes.find((candidate) => candidate.element === element);
+    if (box === undefined) throw new Error('Mounted outside a box.');
+    const { promise, resolve, reject } = Promise.withResolvers<undefined>();
+    const fake: FakeSheet = {
+      sheet,
+      box,
+      leans: [],
+      claimedPresses: [],
+      isUnmounted: false,
+      becomeReady: () => {
+        resolve(undefined);
+      },
+      fail: () => {
+        reject(new Error(`${sheet} could not draw`));
+      },
+    };
+    mounted.push(fake);
+    return {
+      ready: promise,
+      unmount() {
+        fake.isUnmounted = true;
+      },
+      lean(lean) {
+        fake.leans.push(lean);
+      },
+      pressClaimedEdge(direction) {
+        fake.claimedPresses.push(direction);
+      },
+    };
+  };
+
+  const registry: SheetRegistry = Object.fromEntries(
+    portfolioMap.sheets.map(({ id }) => [
+      id,
+      () =>
+        unloadable.includes(id)
+          ? Promise.reject(new Error(`${id} did not arrive`))
+          : Promise.resolve({ mount: (element: HTMLElement) => mount(id, element) }),
+    ]),
+  );
+
+  const perform = (kind: Performance['kind'], isSameElement: boolean, done: () => void) => {
+    const performance: Performance = { kind, isSameElement, isCancelled: false, done };
+    performances.push(performance);
+    return () => {
+      performance.isCancelled = true;
+    };
+  };
+
+  const performer: Performer = {
+    turn: ({ leaving, arriving }, done) => perform('turn', leaving === arriving, done),
+    refuse: (_refusal, done) => perform('refuse', true, done),
+  };
+
+  const shell = createShell({
+    map: portfolioMap,
+    registry,
+    start,
+    createBox,
+    performer,
+    replaceWithPage: (sheet) => replaced.push(sheet),
+    reportFailure: (error) => failures.push(error),
+  });
+
+  const latest = (sheet: SheetId): FakeSheet => {
+    const found = mounted.findLast((candidate) => candidate.sheet === sheet);
+    if (found === undefined) throw new Error(`${sheet} was never mounted.`);
+    return found;
+  };
+
+  return {
+    shell,
+    mounted,
+    performances,
+    replaced,
+    failures,
+    latest,
+    stillMounted: () => mounted.filter((fake) => !fake.isUnmounted).map((fake) => fake.sheet),
+    lastPerformance: (): Performance => {
+      const performance = performances.at(-1);
+      if (performance === undefined) throw new Error('Nothing was performed.');
+      return performance;
+    },
+    /** Marks a sheet ready and lets the shell hear of it. */
+    async ready(sheet: SheetId) {
+      latest(sheet).becomeReady();
+      await settle();
+    },
+  };
+}
+
+// A shell resting on a sheet that has loaded.
+async function createRestingWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
+  const world = createWorld(start, unloadable);
+  await settle();
+  await world.ready(start);
+  return world;
+}
+
+describe('the sheet a visitor opens', () => {
+  it('is mounted and shown, with no turn', async () => {
+    const world = await createRestingWorld('workshop');
+    expect(world.stillMounted()).toEqual(['workshop']);
+    expect(world.latest('workshop').box.isShown).toBe(true);
+    expect(world.performances).toEqual([]);
+  });
+});
+
+describe('a turn to another sheet', () => {
+  // [utest->req~shell-mount-before-turn~2]
+  it('starts the leaf only once the destination is mounted and ready', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    expect(world.stillMounted()).toEqual(['crossroads', 'exhibition']);
+    expect(world.performances).toEqual([]);
+
+    await world.ready('exhibition');
+    expect(world.performances).toHaveLength(1);
+  });
+
+  // [utest->req~shell-mount-before-turn~2]
+  it('keeps input locked while it waits', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    world.shell.press('east');
+    await settle();
+    expect(world.shell.state).toMatchObject({ kind: 'turning', to: 'exhibition' });
+    expect(world.stillMounted()).toEqual(['crossroads', 'exhibition']);
+  });
+
+  // [utest->req~shell-unmount-after-turn~2]
+  it('releases the sheet that left once the leaf is down', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    await world.ready('exhibition');
+    expect(world.latest('crossroads').isUnmounted).toBe(false);
+
+    world.lastPerformance().done();
+    expect(world.stillMounted()).toEqual(['exhibition']);
+    expect(world.latest('crossroads').box.isRemoved).toBe(true);
+    expect(world.latest('exhibition').box.isShown).toBe(true);
+    expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'exhibition' });
+  });
+
+  it('starts the same way when a long lean is released', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.8);
+    world.shell.release();
+    await settle();
+    await world.ready('workshop');
+    expect(world.lastPerformance().kind).toBe('turn');
+  });
+});
+
+describe('an arrival at another sheet', () => {
+  // [utest->req~shell-mount-before-turn~2]
+  it('keeps the current sheet showing until the destination is ready', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    expect(world.latest('crossroads').box.isRemoved).toBe(false);
+    expect(world.latest('workshop').box.isShown).toBe(false);
+
+    await world.ready('workshop');
+    expect(world.latest('workshop').box.isShown).toBe(true);
+    expect(world.performances).toEqual([]);
+  });
+
+  // [utest->req~shell-unmount-after-turn~2]
+  it('releases the sheet that left', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    await world.ready('workshop');
+    expect(world.stillMounted()).toEqual(['workshop']);
+    expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'workshop' });
+  });
+
+  it('carries on loading when it is asked for again', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    world.shell.arrive('workshop');
+    await settle();
+    expect(world.mounted).toHaveLength(2);
+    await world.ready('workshop');
+    expect(world.stillMounted()).toEqual(['workshop']);
+  });
+
+  it('changes nothing when the sheet is not on the map', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    expect(() => {
+      world.shell.arrive('attic');
+    }).toThrow(/no sheet "attic"/);
+    expect(world.stillMounted()).toEqual(['crossroads', 'exhibition']);
+  });
+});
+
+describe('a spin', () => {
+  // [utest->req~shell-spin-stays-mounted~1]
+  it('turns the sheet already mounted, mounting no copy and releasing nothing', async () => {
+    const world = await createRestingWorld('drawing-room');
+    world.shell.press('east');
+    await settle();
+    expect(world.lastPerformance()).toMatchObject({ kind: 'turn', isSameElement: true });
+
+    world.lastPerformance().done();
+    expect(world.mounted).toHaveLength(1);
+    expect(world.stillMounted()).toEqual(['drawing-room']);
+  });
+});
+
+describe('a refusal', () => {
+  it('plays on the sheet and opens input again when it is over', async () => {
+    const world = await createRestingWorld('exhibition');
+    world.shell.press('north');
+    world.shell.press('south');
+    expect(world.performances).toHaveLength(1);
+    expect(world.lastPerformance().kind).toBe('refuse');
+
+    world.lastPerformance().done();
+    expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'exhibition' });
+  });
+});
+
+describe('a leaning sheet', () => {
+  // [utest->req~shell-passes-lean~2]
+  it('hears the edge and the progress', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.3);
+    world.shell.lean('east', 0.4);
+    expect(world.latest('crossroads').leans).toEqual([
+      { direction: 'east', progress: 0.3 },
+      { direction: 'east', progress: 0.4 },
+    ]);
+  });
+
+  // [utest->req~shell-passes-lean~2]
+  it.each<[string, (shell: Shell) => void]>([
+    [
+      'a release',
+      (shell) => {
+        shell.release();
+      },
+    ],
+    [
+      'a press',
+      (shell) => {
+        shell.press('north');
+      },
+    ],
+    [
+      'an arrival',
+      (shell) => {
+        shell.arrive('workshop');
+      },
+    ],
+    [
+      'an arrival at itself',
+      (shell) => {
+        shell.arrive('crossroads');
+      },
+    ],
+  ])('is told once that the leaning stopped, after %s', async (_cause, stop) => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.3);
+    stop(world.shell);
+    stop(world.shell);
+    expect(world.latest('crossroads').leans).toEqual([
+      { direction: 'east', progress: 0.3 },
+      undefined,
+    ]);
+  });
+});
+
+describe('a claimed edge', () => {
+  // [utest->req~shell-claimed-edge-press~1]
+  it('hands its press to the sheet and begins no turn', async () => {
+    const world = await createRestingWorld('exhibition');
+    world.shell.press('east');
+    world.shell.press('west');
+    expect(world.latest('exhibition').claimedPresses).toEqual(['east', 'west']);
+    expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'exhibition' });
+    expect(world.performances).toEqual([]);
+  });
+
+  // [utest->req~shell-claimed-edge-press~1]
+  it('hands nothing over while a turn, a refusal or an arrival is under way', async () => {
+    const world = await createRestingWorld('exhibition');
+    world.shell.press('north');
+    world.shell.press('east');
+    world.lastPerformance().done();
+
+    world.shell.press('south');
+    world.shell.press('east');
+
+    world.shell.arrive('workshop');
+    world.shell.press('east');
+    expect(world.latest('exhibition').claimedPresses).toEqual([]);
+  });
+});
+
+describe('a move that is cut short', () => {
+  // [utest->req~shell-abandoned-sheet-released~1]
+  it('releases a destination that was not yet ready, and mounts nothing again', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    world.shell.arrive('crossroads');
+
+    expect(world.latest('exhibition').isUnmounted).toBe(true);
+    expect(world.latest('exhibition').box.isRemoved).toBe(true);
+    expect(world.mounted.map((fake) => fake.sheet)).toEqual(['crossroads', 'exhibition']);
+    expect(world.stillMounted()).toEqual(['crossroads']);
+    expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'crossroads' });
+  });
+
+  // [utest->req~shell-abandoned-sheet-released~1]
+  it('releases a destination that was ready', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    await world.ready('exhibition');
+    world.shell.arrive('crossroads');
+    expect(world.stillMounted()).toEqual(['crossroads']);
+  });
+
+  // [utest->req~shell-abandoned-sheet-released~1]
+  it('never mounts a destination whose module was still on the way', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    world.shell.arrive('guild-hall');
+    await settle();
+    expect(world.mounted.map((fake) => fake.sheet)).toEqual(['crossroads', 'guild-hall']);
+  });
+
+  // [utest->req~shell-cut-move-never-finishes~1]
+  it('cancels the leaf, whose late report does not complete the arrival', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    await world.ready('exhibition');
+    const leaf = world.lastPerformance();
+    world.shell.arrive('workshop');
+    expect(leaf.isCancelled).toBe(true);
+
+    leaf.done();
+    expect(world.shell.state).toEqual({
+      kind: 'arriving',
+      showing: 'crossroads',
+      destination: 'workshop',
+    });
+  });
+
+  // [utest->req~shell-cut-move-never-finishes~1]
+  it('cancels a refusal, whose late report does not complete the arrival', async () => {
+    const world = await createRestingWorld('exhibition');
+    world.shell.press('north');
+    const refusal = world.lastPerformance();
+    world.shell.arrive('workshop');
+    expect(refusal.isCancelled).toBe(true);
+
+    refusal.done();
+    expect(world.shell.state).toMatchObject({ kind: 'arriving', destination: 'workshop' });
+  });
+
+  // [utest->req~shell-cut-move-never-finishes~1]
+  it('ignores a replaced destination that reports ready late', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    world.shell.arrive('guild-hall');
+    await world.ready('workshop');
+    expect(world.shell.state).toMatchObject({ kind: 'arriving', destination: 'guild-hall' });
+    expect(world.latest('crossroads').box.isRemoved).toBe(false);
+  });
+});
+
+describe('a destination that fails', () => {
+  // [utest->req~shell-failed-turn-loads-page~1]
+  it('has its page loaded in place, when a turn was going to it', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    world.latest('exhibition').fail();
+    await settle();
+    expect(world.replaced).toEqual(['exhibition']);
+    expect(world.performances).toEqual([]);
+    expect(world.failures).toHaveLength(1);
+  });
+
+  // [utest->req~shell-failed-turn-loads-page~1]
+  it('has its page loaded in place, when an arrival was going to it', async () => {
+    const world = await createRestingWorld('crossroads', ['workshop']);
+    world.shell.arrive('workshop');
+    await settle();
+    expect(world.replaced).toEqual(['workshop']);
+  });
+
+  // [utest->req~shell-failed-turn-loads-page~1]
+  it('counts as a destination when it is the first sheet, visited again', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    await world.ready('workshop');
+    world.shell.arrive('crossroads');
+    await settle();
+    world.latest('crossroads').fail();
+    await settle();
+    expect(world.replaced).toEqual(['crossroads']);
+  });
+
+  // [utest->req~shell-cut-move-never-finishes~1]
+  it('loads nothing once its move has been cut short', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.arrive('workshop');
+    await settle();
+    world.shell.arrive('crossroads');
+    world.latest('workshop').fail();
+    await settle();
+    expect(world.replaced).toEqual([]);
+  });
+});
+
+describe('a first sheet that fails', () => {
+  // [utest->req~shell-first-load-no-fallback~1]
+  it('has no page loaded in its place', async () => {
+    const world = createWorld('crossroads');
+    await settle();
+    world.latest('crossroads').fail();
+    await settle();
+    expect(world.replaced).toEqual([]);
+    expect(world.failures).toHaveLength(1);
+  });
+
+  // [utest->req~shell-first-load-no-fallback~1]
+  it('has no page loaded in its place when its module never arrives', async () => {
+    const world = createWorld('crossroads', ['crossroads']);
+    await settle();
+    expect(world.replaced).toEqual([]);
+    expect(world.failures).toHaveLength(1);
+  });
+});
