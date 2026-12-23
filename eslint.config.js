@@ -16,6 +16,14 @@ const bannedAbbreviations =
 
 const notAbbreviated = { regex: bannedAbbreviations, match: false };
 
+// The shell is handed the sheets' registry and imports no sheet or scene code
+// (ADR 0002). Type imports count too.
+const shellReach = 'The shell reaches sheets only through the registry it is handed.';
+const sheetOrScene = String.raw`(^|\u002F)(scene|sheets)(\u002F|$)`;
+// A static import in the registry would put that sheet in the first script a
+// visitor downloads.
+const lazyOnly = 'The registry imports sheets lazily: import() for code, import type for types.';
+
 // Comments follow TSDoc (https://tsdoc.org).
 const tsdoc = jsdoc.configs['flat/recommended-tsdoc-error'];
 
@@ -125,6 +133,33 @@ export default defineConfig(
       'jsdoc/require-returns': 'off',
       // TSDoc sets a blank line between the summary and the first tag.
       'jsdoc/tag-lines': ['error', 'any', { startLines: 1 }],
+    },
+  },
+  {
+    files: ['src/shell/**/*.{ts,astro}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: sheetOrScene, message: shellReach }] },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        { selector: `ImportExpression[source.value=/${sheetOrScene}/]`, message: shellReach },
+        // A computed path could not be checked.
+        { selector: "ImportExpression[source.type!='Literal']", message: shellReach },
+        { selector: `TSImportType Literal[value=/${sheetOrScene}/]`, message: shellReach },
+      ],
+    },
+  },
+  {
+    files: ['src/sheets/registry.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: "ImportDeclaration[importKind!='type']", message: lazyOnly },
+        { selector: "ExportAllDeclaration[exportKind!='type']", message: lazyOnly },
+        { selector: "ExportNamedDeclaration[source][exportKind!='type']", message: lazyOnly },
+      ],
     },
   },
   {
