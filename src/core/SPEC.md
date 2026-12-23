@@ -28,20 +28,21 @@ Out: how any of it looks or sounds (the shell and the sheets), how long a turn t
 - _North and south_ lead to the sheet in the neighbouring grid cell, if one exists. If none exists, the edge is a **dead end**. The first dead ends are north of Exhibition and south of Pumping Station. There are no corner exits, only real neighbours.
 - _East and west_ travel along the sheet's row and wrap round like a globe (Behaim's Erdapfel, 1492): east of the last sheet in a row is the first, so east of Workshop is Guild Hall and west of Guild Hall is Workshop. A wrap is an ordinary turn. When a row holds one sheet, that sheet is both neighbours: the edge is a **spin**, and the sheet turns all the way round and lands on itself. A sheet may claim its east and west edges for its own use, as the Exhibition does to walk its hall: the map data marks them, the navigator treats a claimed edge as neither a turn nor a spin, and the shell hands presses on it to the sheet.
 
-**The navigator.** It is a small state machine that is fed events and reports its state. It is always in one of four states:
+**The navigator.** It is a small state machine that is fed events and reports its state. It is always in one of five states:
 
 - _Resting_ on a sheet.
 - _Leaning_ toward an edge that leads somewhere (a dead end or a claimed edge cannot be leaned toward, and stays flat; a dead end is refused when pressed, and a press on a claimed edge does nothing here, since the shell hands it to the sheet), with a progress from 0 to 1. This is the sheet's corner lifting as the visitor hovers or drags. Releasing a lean ends it with no move, unless it is released past halfway (a touch drag), which commits the turn.
 - _Turning_ from one sheet to the next, or round to the same sheet for a spin.
-- _Refusing_: the failed attempt at a dead end, which carries a count of how many times the visitor has tried this edge on this sheet, so the shell can escalate its notes. The count belongs to the sheet: it starts again at one whenever the visitor has left the sheet and come back. A spin does not count as leaving, since the sheet lands on itself, so the count carries on through it.
+- _Refusing_: the failed attempt at a dead end, which carries a count of how many times the visitor has tried this edge on this sheet, so the shell can escalate its notes. The count belongs to the sheet: it starts again at one whenever the visitor has left the sheet and come back. The visitor has left only once a turn or an arrival finishes on another sheet. A spin lands on the sheet it left, and a move cut short goes nowhere, so the count carries on through both.
+- _Arriving_ at a sheet, holding both the sheet still showing and the destination.
 
 The navigator never measures time, so it has no timers and never asks the computer what time it is. The shell tells it when a turn or refusal has finished, and the shell, not the navigator, knows how long that takes.
 
-While a turn, a spin or a refusal is playing, input is locked: presses and leans are ignored and not queued. An interrupt or speed-up was rejected, since a real page cannot be hurried.
+While a turn, a spin, a refusal or an arrival is under way, input is locked: presses and leans are ignored and not queued. An interrupt or speed-up was rejected, since a real page cannot be hurried.
 
-A link or the browser's Back can ask for a sheet that is not next door. In version 1 the navigator does not turn through the sheets between: it **arrives**, resting on the asked-for sheet at once.
+A link or the browser's Back can ask for a sheet that is not next door. In version 1 the navigator does not turn through the sheets between: it **arrives**. The sheet showing stays until the shell reports that the destination is ready, and then the navigator rests on it, with no turn.
 
-An arrival wins over a move in progress: if Back arrives mid-turn, the turn is cut short, since the page address must match the sheet.
+An arrival wins over a move in progress: if Back arrives mid-turn, the turn is cut short, since the page address must match the sheet, and the sheet showing is the one the turn was leaving. A new arrival replaces the destination of one still waiting. The navigator cannot tell one finish from another, so the shell must cancel the completion of any move it cuts short.
 
 A navigator starts at whichever sheet it is given, so a visitor who arrives by a link to Workshop starts resting on Workshop.
 
@@ -254,9 +255,9 @@ Needs: utest
 
 #### Leaving a sheet resets its refusals
 
-`req~navigator-refusals-reset~1`
+`req~navigator-refusals-reset~2`
 
-WHEN a visitor has left a sheet and is refused at one of its dead ends again, the navigator SHALL report a count of one.
+WHEN a turn or an arrival has finished on another sheet, the navigator SHALL count that sheet's refusals from one again; a move that is cut short, or that finishes on the sheet already showing, SHALL keep the count.
 
 Covers:
 
@@ -276,11 +277,35 @@ Covers:
 
 Needs: utest
 
-#### A link or Back arrives at once
+#### A link or Back starts an arrival
 
-`req~navigator-arrives~1`
+`req~navigator-arrives~2`
 
-WHEN the shell asks the navigator to arrive at a sheet on the map, the navigator SHALL rest on that sheet immediately, without turning, whatever sheet it was on and even while a turn is playing.
+WHEN the shell asks the navigator to arrive at a sheet on the map, the navigator SHALL enter the arriving state without turning, whatever it was doing, holding that sheet as the destination and the sheet showing; during a turn, the sheet showing is the one the turn was leaving.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### An arrival ends on its destination
+
+`req~navigator-arrival-ends~1`
+
+WHEN the shell reports that an arrival has finished, the navigator SHALL rest on its destination.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A new arrival replaces the last
+
+`req~navigator-arrival-replaced~1`
+
+WHEN the shell asks to arrive while an arrival is waiting, the navigator SHALL replace the destination and SHALL keep the sheet showing.
 
 Covers:
 
@@ -302,9 +327,9 @@ Needs: utest
 
 #### Input is locked while a move plays
 
-`req~navigator-input-locked~1`
+`req~navigator-input-locked~2`
 
-WHILE a turn or a refusal is playing, the navigator SHALL ignore every press and lean, and SHALL NOT queue them for later.
+WHILE a turn, a refusal or an arrival is under way, the navigator SHALL ignore every press and lean, and SHALL NOT queue them for later.
 
 Covers:
 

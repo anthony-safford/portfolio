@@ -206,7 +206,7 @@ describe('being refused at the same dead end again', () => {
 });
 
 describe('a visitor who has left a sheet and come back', () => {
-  // [utest->req~navigator-refusals-reset~1]
+  // [utest->req~navigator-refusals-reset~2]
   it('is counted from one again at its dead end', () => {
     const navigator = createOn('exhibition');
     navigator.press('north');
@@ -228,9 +228,33 @@ describe('a visitor who has left a sheet and come back', () => {
     navigator.press('north');
     navigator.finish();
     navigator.arrive('workshop');
+    navigator.finish();
     navigator.arrive('exhibition');
+    navigator.finish();
     navigator.press('north');
     expect(navigator.state).toMatchObject({ count: 1 });
+  });
+
+  it('keeps the count when an arrival cuts a turn short before it lands', () => {
+    const navigator = createOn('exhibition');
+    navigator.press('north');
+    navigator.finish();
+    navigator.press('south');
+    navigator.arrive('exhibition');
+    navigator.finish();
+    navigator.press('north');
+    expect(navigator.state).toMatchObject({ count: 2 });
+  });
+
+  it('keeps the count when an arrival elsewhere is replaced before it lands', () => {
+    const navigator = createOn('exhibition');
+    navigator.press('north');
+    navigator.finish();
+    navigator.arrive('workshop');
+    navigator.arrive('exhibition');
+    navigator.finish();
+    navigator.press('north');
+    expect(navigator.state).toMatchObject({ count: 2 });
   });
 
   it('keeps the count through a spin, which lands on the same sheet', () => {
@@ -248,6 +272,7 @@ describe('a visitor who has left a sheet and come back', () => {
     navigator.press('north');
     navigator.finish();
     navigator.arrive('exhibition');
+    navigator.finish();
     navigator.press('north');
     expect(navigator.state).toMatchObject({ count: 2 });
   });
@@ -270,26 +295,59 @@ describe('pressing a spin edge', () => {
 });
 
 describe('being asked to arrive at a sheet on the map', () => {
-  // [utest->req~navigator-arrives~1]
-  it('rests on it at once, whatever sheet it was on and even mid-turn', () => {
+  // [utest->req~navigator-arrives~2]
+  it('waits to arrive, holding the sheet showing and the destination', () => {
     const navigator = createOn('crossroads');
     navigator.arrive('pumping-station');
-    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'pumping-station' });
-
-    navigator.press('north');
-    expect(navigator.state).toMatchObject({ kind: 'turning' });
-    navigator.arrive('guild-hall');
-    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'guild-hall' });
+    expect(navigator.state).toEqual({
+      kind: 'arriving',
+      showing: 'crossroads',
+      destination: 'pumping-station',
+    });
   });
 
+  // [utest->req~navigator-arrives~2]
+  it('cuts a turn short, showing the sheet the turn was leaving', () => {
+    const navigator = createOn('crossroads');
+    navigator.press('north');
+    navigator.arrive('guild-hall');
+    expect(navigator.state).toEqual({
+      kind: 'arriving',
+      showing: 'crossroads',
+      destination: 'guild-hall',
+    });
+  });
+
+  // [utest->req~navigator-arrives~2]
   it('ends a lean and a refusal in progress', () => {
     const navigator = createOn('exhibition');
     navigator.press('north');
     navigator.arrive('crossroads');
-    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'crossroads' });
+    expect(navigator.state).toMatchObject({ kind: 'arriving', showing: 'exhibition' });
+    navigator.finish();
     navigator.lean('east', 0.4);
     navigator.arrive('workshop');
-    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'workshop' });
+    expect(navigator.state).toMatchObject({ kind: 'arriving', showing: 'crossroads' });
+  });
+
+  // [utest->req~navigator-arrival-ends~1]
+  it('rests on the destination once the shell says it is ready', () => {
+    const navigator = createOn('crossroads');
+    navigator.arrive('pumping-station');
+    navigator.finish();
+    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'pumping-station' });
+  });
+
+  // [utest->req~navigator-arrival-replaced~1]
+  it('replaces the destination of an arrival still waiting, keeping the sheet showing', () => {
+    const navigator = createOn('crossroads');
+    navigator.arrive('workshop');
+    navigator.arrive('guild-hall');
+    expect(navigator.state).toEqual({
+      kind: 'arriving',
+      showing: 'crossroads',
+      destination: 'guild-hall',
+    });
   });
 });
 
@@ -304,10 +362,21 @@ describe('being asked to arrive at a sheet that is not on the map', () => {
     }).toThrow(/no sheet "attic"/);
     expect(navigator.state).toEqual(before);
   });
+
+  // [utest->req~navigator-unknown-arrival~1]
+  it('leaves an arrival already waiting as it was', () => {
+    const navigator = createOn('crossroads');
+    navigator.arrive('workshop');
+    const before = navigator.state;
+    expect(() => {
+      navigator.arrive('attic');
+    }).toThrow(/no sheet "attic"/);
+    expect(navigator.state).toEqual(before);
+  });
 });
 
-describe('input while a turn or a refusal is playing', () => {
-  // [utest->req~navigator-input-locked~1]
+describe('input while a turn, a refusal or an arrival is under way', () => {
+  // [utest->req~navigator-input-locked~2]
   it('is ignored and not queued, during a turn', () => {
     const navigator = createOn('crossroads');
     navigator.press('north');
@@ -333,6 +402,21 @@ describe('input while a turn or a refusal is playing', () => {
 
     navigator.finish();
     expect(navigator.state).toEqual({ kind: 'resting', sheet: 'exhibition' });
+  });
+
+  // [utest->req~navigator-input-locked~2]
+  it('is ignored and not queued, during an arrival', () => {
+    const navigator = createOn('crossroads');
+    navigator.arrive('workshop');
+    const arriving = navigator.state;
+
+    navigator.press('north');
+    navigator.lean('west', 0.9);
+    navigator.release();
+    expect(navigator.state).toEqual(arriving);
+
+    navigator.finish();
+    expect(navigator.state).toEqual({ kind: 'resting', sheet: 'workshop' });
   });
 });
 

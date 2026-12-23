@@ -36,7 +36,7 @@ The parts:
 - `src/shell` is the one persistent frame. It reads input, drives the turn, keeps the address in step, and owns the router. It reaches every sheet only through one contract: a sheet is handed an element and mounted, reports `ready`, and is unmounted, giving back every timer, loop and listener it took.
 - `src/sheets/registry.ts` holds the sheets' lazy imports and nothing else. The page's startup script passes it to the shell.
 - Each sheet is a lazy module and also a prerendered page. Leaning toward an edge starts loading the sheet beyond it.
-- The address changes when a turn begins. Back and Forward arrive at once on the sheet they name; a travel animation for them is version 2.
+- The address changes when a turn begins. Back and Forward arrive, with no turn, on the sheet they name; a travel animation for them is version 2.
 
 ### Dependency direction
 
