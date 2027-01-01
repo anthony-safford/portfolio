@@ -78,6 +78,29 @@ jobs:
           path: .lighthouseci/
           if-no-files-found: ignore
 
+  behaviour:
+    name: Behaviour tests (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-latest
+    # The same pinned image as the visual tests, for its browsers.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      env:
+        HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm behaviour
+        env:
+          HOME: /root
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: behaviour-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
   visual:
     name: Visual tests (Chromium, Firefox, WebKit)
     runs-on: ubuntu-latest

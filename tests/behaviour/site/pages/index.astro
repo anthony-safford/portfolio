@@ -1,0 +1,31 @@
+---
+// A 16:9 stage for the shell, with stand-in sheets. Test only.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shell behaviour tests</title>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script>
+      import '../harness.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+  }
+
+  #stage {
+    position: relative;
+    overflow: hidden;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16 / 9;
+  }
+</style>

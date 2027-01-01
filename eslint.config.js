@@ -61,6 +61,7 @@ const namingConvention = [
 export default defineConfig(
   globalIgnores([
     'dist/',
+    'dist-behaviour/',
     '.astro/',
     'coverage/',
     'playwright-report/',
