@@ -44,7 +44,15 @@ export interface MountedSheet {
   watchClaimedLabels?: (show: (labels: ClaimedLabels) => void) => void;
 }
 
-/** What a sheet's module exports to the shell. */
+/**
+ * What a sheet's module exports to the shell.
+ *
+ * @remarks
+ * A link, button or form field of a sheet's is its own. It keeps any other press
+ * or key by preventing the default of the `pointerdown`, `click` or `keydown`,
+ * heard on its own elements or, for keys, on the document. A drag or swipe is
+ * kept at the `pointerdown`. While something is lifted, it keeps the arrow keys.
+ */
 export interface SheetModule {
   /** Draws a fresh copy of the sheet into an element the shell owns. */
   mount: (element: HTMLElement) => MountedSheet;
