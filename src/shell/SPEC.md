@@ -364,7 +364,7 @@ In: the leaf, the lean's lift, the ink-style colour seep handed to the sheet, an
 
 **Turn.** A turn swings the sheet over like a page, in the direction pressed. The sheet hinges on the edge opposite the one pressed and starts from wherever the lean left it, swings up through upright and lands flat beyond the hinge, its reverse blank paper. The leaf is clipped to the stage, so no part of it ever hangs over the surround. The destination is mounted underneath for the whole turn, in a shade that lifts as the leaf goes. East and west wraps are ordinary turns. A spin turns the sheet a full turn about the vertical line through its centre, in the direction pressed, showing blank paper on its reverse between a quarter and three quarters of the way round, and lands on itself. No second sheet is mounted for a spin. A turn cannot be hurried, and a turn cut short by an arrival (Back) is cancelled without finishing.
 
-**Reduced motion.** WHERE the visitor's system asks for reduced motion, the rule is to keep the meaning and remove the travel. The sheet's edge does not lift, and travel becomes a short fade with the sheet changing at once beneath it: the destination is already in place and the old sheet fades away over it. A spin has nothing beneath to reveal, so it becomes a brief dip of the sheet to 60% opacity and back. A refusal becomes a brief flash of the edge, with the note still pinned. The colour seep, which is ink soaking in rather than movement, stays as the lean's cue. The setting is read when a lean or turn begins; a change during one applies from the next.
+**Reduced motion.** WHERE the visitor's system asks for reduced motion, the rule is to keep the meaning and remove the travel. The sheet's edge does not lift, and travel becomes a short fade with the sheet changing at once beneath it: the destination is already in place and the old sheet fades away over it. A spin has nothing beneath to reveal, so it becomes a brief dip of the sheet to 60% opacity and back. A refusal becomes a brief flash of the edge, with the note still pinned. The note fades by opacity only, with no drift. The colour seep, which is ink soaking in rather than movement, stays as the lean's cue. The setting is read when a lean or turn begins; a change during one applies from the next.
 
 ### Criteria
 
@@ -492,7 +492,7 @@ In: the failed-attempt routine, the pinned notes and the one-sheet row's spin no
 
 ### Behaviour
 
-At a dead end the sheet makes a cheeky failed attempt to turn, shakes, and settles back. A pinned note, aged paper in a period voice, appears. Each further refusal at that dead end brings a new note, escalating, using the count from the navigator. The notes are global content held in one data file in `src/data`, not in the sheets: three sets of five, escalating, each in the voice of an imagined person (a scholar, a clerk, the sheet's keeper). A note names the direction of the dead end where it says so. The first refusal of a run picks a set at random, and each further refusal brings the next note of that set. After the fifth, the final note shows every time, as a hint that this is not working. A one-sheet row's east and west edges spin the sheet and pin a row note. The row notes are two lines held beside the dead-end notes, outside the fifteen.
+At a dead end the sheet makes a cheeky failed attempt to turn: it hinges on the edge opposite the one pressed, strains up toward the edge, falls back, strains again and flops with bounces, then shakes its head sideways and settles flat. The attempt takes about two seconds and input stays locked until it settles. The note is pinned as the attempt begins, beside the edge that was pressed (top for north, bottom for south, and the sides for a spin). Only one note shows at a time: a new note replaces the old at once, and any turn beginning or the visitor leaving the sheet removes it at once. The note stays about five seconds, then fades, and does not hold the lock. The notes are global content held in one data file in `src/data`, not in the sheets: three sets of five, escalating, each in the voice of an imagined person (a scholar, a clerk, the sheet's keeper). A note names the direction of the dead end where it says so. The first refusal at an edge picks a set at random for that edge, and each further refusal at that edge brings the next note of that set. After the fifth, the final note shows every time, as a hint that this is not working. A one-sheet row's east and west edges spin the sheet and pin a row note. The row notes are two lines shown by turns: the first spin of a visit to the sheet pins the first, the next pins the second, then the first again. The count starts again once the visitor has left the sheet. Only the Drawing Room and the Pumping Station spin; the Exhibition's east and west edges belong to the sheet.
 
 ### Criteria
 
@@ -500,7 +500,7 @@ At a dead end the sheet makes a cheeky failed attempt to turn, shakes, and settl
 
 `req~deadend-routine~1`
 
-WHEN the navigator enters its refusing state, the shell SHALL play the failed attempt on the current sheet and SHALL show that sheet resting afterwards.
+WHEN the navigator enters its refusing state, the shell SHALL play the failed attempt, hinged on the edge opposite the one pressed, on the current sheet and SHALL show that sheet resting afterwards.
 
 Covers:
 
@@ -513,7 +513,7 @@ Needs: itest
 
 `req~deadend-notes-escalate~1`
 
-WHEN the navigator reports a refusal count, the shell SHALL show the note at that position in the set chosen for this run of refusals.
+WHEN the navigator reports a refusal count, the shell SHALL show the note at that position in the set chosen for that edge.
 
 Covers:
 
@@ -547,11 +547,11 @@ Covers:
 
 Needs: utest
 
-#### A run of refusals keeps one set
+#### An edge keeps one set
 
-`req~deadend-set-chosen-once~1`
+`req~deadend-set-chosen-once~2`
 
-WHEN the navigator reports a refusal count of one, the shell SHALL choose one of the three sets at random, and SHALL keep that set until the count next returns to one.
+WHEN the navigator reports a refusal count of one for an edge, the shell SHALL choose one of the three sets at random for that edge, and SHALL keep that set for that edge until its count next returns to one.
 
 Covers:
 
@@ -564,7 +564,7 @@ Needs: utest
 
 `req~deadend-note-direction~1`
 
-WHEN a note contains the direction marker, the shell SHALL replace it with "north" or "south", according to the dead end that was pressed.
+WHEN a note contains `{direction}`, the shell SHALL replace it with "north" or "south", according to the dead end that was pressed.
 
 Covers:
 
@@ -576,13 +576,62 @@ Needs: utest
 
 `req~deadend-spin-note~1`
 
-WHEN a spin finishes, the shell SHALL show one of the row notes.
+WHEN a spin finishes, the shell SHALL pin the row note for that spin: the first on the first spin since the visitor arrived on the sheet, then the two in turn.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A refusal reports that it finished
+
+`req~deadend-reports-finished~1`
+
+WHEN the failed attempt has settled, the shell SHALL tell the navigator once that the refusal has finished, and SHALL NOT tell it earlier or twice.
+
+Covers:
+
+- `feat~navigation~1`
+- `feat~explored-not-processed~1`
+
+Needs: utest
+
+#### One note at a time
+
+`req~deadend-note-one-at-a-time~1`
+
+WHEN a note is pinned while another shows, or a turn begins, or the visitor leaves the sheet, the shell SHALL remove the earlier note at once.
 
 Covers:
 
 - `feat~navigation~1`
 
 Needs: itest
+
+#### A note sits beside its edge
+
+`req~deadend-note-beside-edge~1`
+
+WHEN a note is pinned for an edge, the shell SHALL place it on that edge's side of the stage.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### The notes are held as data
+
+`req~deadend-notes-data~1`
+
+`src/data/dead-end-notes.ts` SHALL hold three sets of five notes and two row notes, and the only marker in any note SHALL be `{direction}`.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
 
 ## Edge Labels
 

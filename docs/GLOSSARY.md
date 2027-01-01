@@ -6,7 +6,7 @@ The words this repo uses on purpose, each with one meaning. The specs and the co
 
 **Arrive.** To go to a sheet with no turn: the sheet showing stays until the destination is ready, and the visitor then rests on it. A link or the browser's Back arrives; it never turns through the sheets between. (`src/core`)
 
-**Dead end.** An edge with no sheet beyond it: north of the Exhibition and south of the Pumping Station. It cannot be leaned toward. A press on it is refused with a note. (`src/core`, `src/shell`)
+**Dead end.** An edge with no sheet beyond it: north of the Exhibition, south of the Pumping Station, and both north and south of the Workshop and the Guild Hall. It cannot be leaned toward. A press on it is refused with a note. (`src/core`, `src/shell`)
 
 **Edge.** One of a sheet's four sides (north, east, south, west). Each edge has exactly one outcome: a turn to a neighbour, a spin, or a dead end. The visitor's only way anywhere is through an edge. (`src/core`)
 
