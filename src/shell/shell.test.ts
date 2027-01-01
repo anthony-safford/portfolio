@@ -7,6 +7,7 @@ import type {
   SideDirection,
 } from '../core/contract.ts';
 import { portfolioMap, type Direction, type SheetId } from '../core/map.ts';
+import { deadEndNoteSets, rowSpinNotes } from '../data/dead-end-notes.ts';
 import {
   createShell,
   type Performer,
@@ -51,6 +52,9 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const replaced: SheetId[] = [];
   const failures: unknown[] = [];
   const shownEdges: ShownEdges[] = [];
+  const pinned: { edge: Direction; words: string }[] = [];
+  // The note on the stage, if any.
+  let note: string | undefined;
 
   const createBox = (): FakeBox => {
     const box: FakeBox = {
@@ -141,6 +145,17 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     start,
     createBox,
     performer,
+    notes: {
+      pin: (next) => {
+        pinned.push(next);
+        note = next.words;
+      },
+      clear: () => {
+        note = undefined;
+      },
+    },
+    // Always the first set.
+    random: () => 0,
     showEdges: (edges) => shownEdges.push(edges),
     replaceWithPage: (sheet) => replaced.push(sheet),
     reportFailure: (error) => failures.push(error),
@@ -160,6 +175,8 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     replaced,
     failures,
     shownEdges,
+    pinned,
+    note: () => note,
     latest,
     stillMounted: () => mounted.filter((fake) => !fake.isUnmounted).map((fake) => fake.sheet),
     lastPerformance: (): Performance => {
@@ -310,6 +327,99 @@ describe('a refusal', () => {
 
     world.lastPerformance().done();
     expect(world.shell.state).toEqual({ kind: 'resting', sheet: 'exhibition' });
+  });
+});
+
+describe('the pinned note', () => {
+  const first = (position: number, direction: Direction): string =>
+    (deadEndNoteSets[0]?.[position] ?? 'missing').replaceAll('{direction}', direction);
+
+  // [utest->req~deadend-notes-escalate~1]
+  it('is pinned as the attempt begins, and moves on with each refusal', async () => {
+    const world = await createRestingWorld('workshop');
+    world.shell.press('north');
+    expect(world.pinned).toEqual([{ edge: 'north', words: first(0, 'north') }]);
+    world.lastPerformance().done();
+    world.shell.press('north');
+    expect(world.note()).toBe(first(1, 'north'));
+  });
+
+  // [utest->req~deadend-reports-finished~1]
+  it('outlasts the attempt, whose second report finishes nothing else', async () => {
+    const world = await createRestingWorld('workshop');
+    world.shell.press('north');
+    const refusal = world.lastPerformance();
+    expect(world.shell.state.kind).toBe('refusing');
+    refusal.done();
+    expect(world.note()).toBe(first(0, 'north'));
+
+    world.shell.press('south');
+    refusal.done();
+    expect(world.shell.state).toMatchObject({ kind: 'refusing', direction: 'south' });
+  });
+
+  it('is taken away as a turn begins, before the destination is ready', async () => {
+    const world = await createRestingWorld('workshop');
+    world.shell.press('north');
+    world.lastPerformance().done();
+    world.shell.press('west');
+    expect(world.note()).toBeUndefined();
+  });
+
+  it('is taken away once an arrival has left the sheet, and not before', async () => {
+    const world = await createRestingWorld('workshop');
+    world.shell.press('north');
+    world.shell.arrive('crossroads');
+    await settle();
+    expect(world.note()).toBe(first(0, 'north'));
+    await world.ready('crossroads');
+    expect(world.note()).toBeUndefined();
+  });
+
+  // Spins the sheet and lets it land.
+  const spin = (world: ReturnType<typeof createWorld>): void => {
+    world.shell.press('east');
+    world.lastPerformance().done();
+  };
+
+  // [utest->req~deadend-spin-note~1]
+  it('is a row note once a spin has landed, the two in turn', async () => {
+    const world = await createRestingWorld('drawing-room');
+    world.shell.press('east');
+    expect(world.note()).toBeUndefined();
+    world.lastPerformance().done();
+    expect(world.pinned).toEqual([{ edge: 'east', words: rowSpinNotes[0] }]);
+    spin(world);
+    expect(world.note()).toBe(rowSpinNotes[1]);
+  });
+
+  // [utest->req~deadend-spin-note~1]
+  it('starts the row notes again after the visitor has left', async () => {
+    const world = await createRestingWorld('drawing-room');
+    spin(world);
+    world.shell.press('north');
+    await settle();
+    await world.ready('crossroads');
+    world.lastPerformance().done();
+    world.shell.press('south');
+    await settle();
+    await world.ready('drawing-room');
+    world.lastPerformance().done();
+
+    spin(world);
+    expect(world.note()).toBe(rowSpinNotes[0]);
+  });
+
+  // [utest->req~deadend-spin-note~1]
+  it('is not pinned by a spin that is cut short, which keeps its place', async () => {
+    const world = await createRestingWorld('drawing-room');
+    world.shell.press('east');
+    const cut = world.lastPerformance();
+    world.shell.arrive('drawing-room');
+    cut.done();
+    expect(world.pinned).toEqual([]);
+    spin(world);
+    expect(world.note()).toBe(rowSpinNotes[0]);
   });
 });
 

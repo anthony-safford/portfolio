@@ -24,6 +24,7 @@ import {
   type SheetMap,
 } from '../core/map.ts';
 import { createNavigator, type NavigatorState } from '../core/navigator.ts';
+import { createNoteChoice } from './note-choice.ts';
 
 /** A place on the page for one mounted sheet, hidden until shown. */
 export interface SheetBox {
@@ -56,15 +57,19 @@ export interface Performer {
     },
     done: () => void,
   ) => Cancel;
-  /** Plays the failed attempt at a dead end. */
+  /** Plays the failed attempt at a dead end, and reports when it has settled. */
   refuse: (
-    refusal: {
-      readonly direction: Direction;
-      readonly count: number;
-      readonly element: HTMLElement;
-    },
+    refusal: { readonly direction: Direction; readonly element: HTMLElement },
     done: () => void,
   ) => Cancel;
+}
+
+/** The one pinned note of the stage. */
+export interface Notes {
+  /** Pins a note beside an edge, in place of any other. */
+  pin: (note: { readonly edge: Direction; readonly words: string }) => void;
+  /** Takes the note away at once, if there is one. */
+  clear: () => void;
 }
 
 /** An edge of the showing sheet that has a label. */
@@ -84,6 +89,9 @@ export interface ShellOptions {
   readonly start: SheetId;
   readonly createBox: () => SheetBox;
   readonly performer: Performer;
+  readonly notes: Notes;
+  /** Picks among the sets of notes: a number from 0 up to but not including 1. */
+  readonly random: () => number;
   /** Draws the labels, at once and again whenever the showing sheet's edges change. */
   readonly showEdges: (edges: ShownEdges) => void;
   /**
@@ -120,6 +128,8 @@ interface HeldSheet {
 /** A turn, refusal or arrival that has not finished yet. */
 interface Move {
   destination?: HeldSheet;
+  /** The edge pressed, if this move is a spin. */
+  spun?: Direction;
   cancel?: Cancel;
 }
 
@@ -131,9 +141,10 @@ interface Move {
  * its place, since reloading the same page could repeat without end.
  */
 export function createShell(options: ShellOptions): Shell {
-  const { map, registry, createBox, performer, showEdges, replaceWithPage, reportFailure } =
+  const { map, registry, createBox, performer, notes, showEdges, replaceWithPage, reportFailure } =
     options;
   const navigator = createNavigator(map, options.start);
+  const noteChoice = createNoteChoice(options.random);
 
   const edgesOf = ({ sheet, claimedLabels }: HeldSheet): ShownEdges => {
     const edges: Partial<Record<Direction, ShownEdge>> = {};
@@ -212,7 +223,11 @@ export function createShell(options: ShellOptions): Shell {
     if (move !== underWay) return;
     underWay = undefined;
     navigator.finish();
+    if (move.spun !== undefined) notes.pin({ edge: move.spun, words: noteChoice.spin() });
     if (move.destination === undefined) return;
+    // The visitor has now left the sheet, and its notes stay behind.
+    notes.clear();
+    noteChoice.leave();
     const leaving = showing;
     showing = move.destination;
     showing.box.show();
@@ -249,6 +264,7 @@ export function createShell(options: ShellOptions): Shell {
   const startTurn = ({ from, to, direction }: NavigatorState & { kind: 'turning' }): void => {
     const move: Move = {};
     underWay = move;
+    notes.clear();
     const playLeaf = (arriving: HeldSheet): void => {
       move.cancel = performer.turn(
         { direction, leaving: showing.box.element, arriving: arriving.box.element },
@@ -258,14 +274,20 @@ export function createShell(options: ShellOptions): Shell {
       );
     };
     // A spin lands on the sheet already mounted.
-    if (to === from) playLeaf(showing);
-    else move.destination = loadDestination(to, playLeaf);
+    if (to === from) {
+      move.spun = direction;
+      playLeaf(showing);
+    } else {
+      move.destination = loadDestination(to, playLeaf);
+    }
   };
 
   const startRefusal = ({ direction, count }: NavigatorState & { kind: 'refusing' }): void => {
     const move: Move = {};
     underWay = move;
-    move.cancel = performer.refuse({ direction, count, element: showing.box.element }, () => {
+    // Pinned as the attempt begins.
+    notes.pin({ edge: direction, words: noteChoice.refusal(direction, count) });
+    move.cancel = performer.refuse({ direction, element: showing.box.element }, () => {
       complete(move);
     });
   };
