@@ -23,6 +23,7 @@
     "guard": "node tools/guard/boundary.ts",
     "size": "size-limit",
     "lhci": "lhci autorun --config=lighthouserc.json",
+    "behaviour": "playwright test --config playwright.behaviour.config.ts",
     "visual": "playwright test",
     "visual:update": "node tools/visual/update.ts",
     "deploy:check": "cf deploy dist --dry-run",

@@ -18,6 +18,7 @@ Node is pinned in [`.node-version`](.node-version) and pnpm in `package.json`; [
 pnpm install
 pnpm dev        # the site at http://localhost:4321
 pnpm check      # every gate that runs without a browser
+pnpm behaviour  # the shell in real browsers (needs Playwright's browsers)
 ```
 
 Every change passes these gates in CI before it merges:
@@ -31,6 +32,7 @@ Every change passes these gates in CI before it merges:
 | Pull request           | The description cites the criterion it serves (not needed for chore and deps work)                               |
 | Public boundary        | No secrets, stray email addresses, oversized files or private terms                                              |
 | Size and speed         | Size budget, then Lighthouse against Core Web Vitals on a throttled mobile profile                               |
+| Behaviour              | The shell in Chromium, Firefox and WebKit, over stand-in sheets                                                  |
 | Visual                 | Screenshots in Chromium, Firefox and WebKit against baselines made only in CI                                    |
 
 `pnpm red-proof` plants one deliberate violation per gate and checks that each gate fails.
