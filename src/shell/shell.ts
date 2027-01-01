@@ -9,8 +9,20 @@
  *
  * @packageDocumentation
  */
-import type { Lean, MountedSheet, SheetRegistry, SideDirection } from '../core/contract.ts';
-import { describeEdge, type Direction, type SheetId, type SheetMap } from '../core/map.ts';
+import type {
+  ClaimedLabels,
+  Lean,
+  MountedSheet,
+  SheetRegistry,
+  SideDirection,
+} from '../core/contract.ts';
+import {
+  describeEdge,
+  directions,
+  type Direction,
+  type SheetId,
+  type SheetMap,
+} from '../core/map.ts';
 import { createNavigator, type NavigatorState } from '../core/navigator.ts';
 
 /** A place on the page for one mounted sheet, hidden until shown. */
@@ -45,6 +57,15 @@ export interface Performer {
   ) => Cancel;
 }
 
+/** An edge of the showing sheet that has a label. */
+export type ShownEdge =
+  | { readonly kind: 'turn'; readonly destination: SheetId }
+  /** A claimed edge, with the words its sheet gives it. */
+  | { readonly kind: 'claimed'; readonly words: string };
+
+/** The labelled edges, where an edge left out shows no label. */
+export type ShownEdges = Readonly<Partial<Record<Direction, ShownEdge>>>;
+
 /** Everything the shell is handed when the page starts. */
 export interface ShellOptions {
   readonly map: SheetMap;
@@ -53,6 +74,8 @@ export interface ShellOptions {
   readonly start: SheetId;
   readonly createBox: () => SheetBox;
   readonly performer: Performer;
+  /** Draws the labels, at once and again whenever the showing sheet's edges change. */
+  readonly showEdges: (edges: ShownEdges) => void;
   /**
    * Loads a sheet's own page in place of the current history entry.
    *
@@ -77,6 +100,8 @@ export interface Shell {
 interface HeldSheet {
   readonly sheet: SheetId;
   readonly box: SheetBox;
+  /** The latest words the sheet has given for its claimed edges. */
+  claimedLabels: ClaimedLabels;
   lean: (lean: Lean | undefined) => void;
   pressClaimedEdge: (direction: SideDirection) => void;
   release: () => void;
@@ -96,8 +121,23 @@ interface Move {
  * its place, since reloading the same page could repeat without end.
  */
 export function createShell(options: ShellOptions): Shell {
-  const { map, registry, createBox, performer, replaceWithPage, reportFailure } = options;
+  const { map, registry, createBox, performer, showEdges, replaceWithPage, reportFailure } =
+    options;
   const navigator = createNavigator(map, options.start);
+
+  const edgesOf = ({ sheet, claimedLabels }: HeldSheet): ShownEdges => {
+    const edges: Partial<Record<Direction, ShownEdge>> = {};
+    for (const direction of directions) {
+      const edge = describeEdge(map, sheet, direction);
+      if (edge.kind === 'turn') {
+        edges[direction] = { kind: 'turn', destination: edge.destination };
+      } else if (edge.kind === 'claimed' && (direction === 'east' || direction === 'west')) {
+        const words = claimedLabels[direction];
+        if (words !== undefined) edges[direction] = { kind: 'claimed', words };
+      }
+    }
+    return edges;
+  };
 
   const holdSheet = (sheet: SheetId, onReady: () => void, onFailure: () => void): HeldSheet => {
     const box = createBox();
@@ -111,6 +151,11 @@ export function createShell(options: ShellOptions): Shell {
       // A sheet released while its module was on the way is never mounted.
       if (isReleased) return;
       mounted = sheetModule.mount(box.element);
+      mounted.watchClaimedLabels?.((labels) => {
+        held.claimedLabels = labels;
+        // A sheet that is not showing keeps its words until it is.
+        if (!isReleased && held === showing) showEdges(edgesOf(held));
+      });
       await mounted.ready;
     };
 
@@ -127,9 +172,10 @@ export function createShell(options: ShellOptions): Shell {
       },
     );
 
-    return {
+    const held: HeldSheet = {
       sheet,
       box,
+      claimedLabels: {},
       lean: (lean) => mounted?.lean?.(lean),
       pressClaimedEdge: (direction) => mounted?.pressClaimedEdge?.(direction),
       release() {
@@ -138,6 +184,7 @@ export function createShell(options: ShellOptions): Shell {
         box.remove();
       },
     };
+    return held;
   };
 
   const ignore = (): void => {
@@ -145,6 +192,7 @@ export function createShell(options: ShellOptions): Shell {
   };
   let showing = holdSheet(options.start, ignore, ignore);
   showing.box.show();
+  showEdges(edgesOf(showing));
 
   let underWay: Move | undefined;
   let isLeaning = false;
@@ -158,6 +206,7 @@ export function createShell(options: ShellOptions): Shell {
     const leaving = showing;
     showing = move.destination;
     showing.box.show();
+    showEdges(edgesOf(showing));
     leaving.release();
   };
 

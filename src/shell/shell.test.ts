@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import type { Lean, MountedSheet, SheetRegistry, SideDirection } from '../core/contract.ts';
+import type {
+  ClaimedLabels,
+  Lean,
+  MountedSheet,
+  SheetRegistry,
+  SideDirection,
+} from '../core/contract.ts';
 import { portfolioMap, type SheetId } from '../core/map.ts';
-import { createShell, type Performer, type Shell, type SheetBox } from './shell.ts';
+import {
+  createShell,
+  type Performer,
+  type Shell,
+  type SheetBox,
+  type ShownEdges,
+} from './shell.ts';
 
 interface FakeSheet {
   readonly sheet: SheetId;
@@ -9,6 +21,7 @@ interface FakeSheet {
   readonly leans: (Lean | undefined)[];
   readonly claimedPresses: SideDirection[];
   isUnmounted: boolean;
+  relabel?: (labels: ClaimedLabels) => void;
   becomeReady: () => void;
   fail: () => void;
 }
@@ -37,6 +50,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const performances: Performance[] = [];
   const replaced: SheetId[] = [];
   const failures: unknown[] = [];
+  const shownEdges: ShownEdges[] = [];
 
   const createBox = (): FakeBox => {
     const box: FakeBox = {
@@ -73,6 +87,12 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     };
     mounted.push(fake);
     return {
+      // Only the Exhibition claims edges, and only it gives words for them.
+      watchClaimedLabels(show) {
+        if (sheet !== 'exhibition') return;
+        fake.relabel = show;
+        show({ west: '(NO. 3)' });
+      },
       ready: promise,
       unmount() {
         fake.isUnmounted = true;
@@ -115,6 +135,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     start,
     createBox,
     performer,
+    showEdges: (edges) => shownEdges.push(edges),
     replaceWithPage: (sheet) => replaced.push(sheet),
     reportFailure: (error) => failures.push(error),
   });
@@ -131,6 +152,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     performances,
     replaced,
     failures,
+    shownEdges,
     latest,
     stillMounted: () => mounted.filter((fake) => !fake.isUnmounted).map((fake) => fake.sheet),
     lastPerformance: (): Performance => {
@@ -500,5 +522,39 @@ describe('a first sheet that fails', () => {
     await settle();
     expect(world.replaced).toEqual([]);
     expect(world.failures).toHaveLength(1);
+  });
+});
+
+describe('the edges that show a label', () => {
+  it('are the ones that turn, never a dead end or a spin', async () => {
+    const world = await createRestingWorld('drawing-room');
+    expect(world.shownEdges.at(-1)).toEqual({
+      north: { kind: 'turn', destination: 'crossroads' },
+      south: { kind: 'turn', destination: 'pumping-station' },
+    });
+  });
+
+  it('change to the destination only once the turn is over', async () => {
+    const world = await createRestingWorld('crossroads');
+    const before = world.shownEdges.length;
+    world.shell.press('north');
+    await settle();
+    await world.ready('exhibition');
+    expect(world.shownEdges).toHaveLength(before);
+
+    world.lastPerformance().done();
+    expect(world.shownEdges.at(-1)).toEqual({
+      south: { kind: 'turn', destination: 'crossroads' },
+      west: { kind: 'claimed', words: '(NO. 3)' },
+    });
+  });
+
+  it('follow a sheet that changes its words', async () => {
+    const world = await createRestingWorld('exhibition');
+    world.latest('exhibition').relabel?.({ east: '(NO. 3)' });
+    expect(world.shownEdges.at(-1)).toEqual({
+      south: { kind: 'turn', destination: 'crossroads' },
+      east: { kind: 'claimed', words: '(NO. 3)' },
+    });
   });
 });
