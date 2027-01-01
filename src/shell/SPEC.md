@@ -360,11 +360,11 @@ In: the leaf, the lean's lift, the ink-style colour seep handed to the sheet, an
 
 ### Behaviour
 
-**Lean.** Leaning toward an edge lifts that edge of the sheet, like lifting the flap of a real map sheet. Releasing lets it fall back.
+**Lean.** Leaning toward an edge lifts that edge of the sheet, like lifting the flap of a real map sheet. The sheet hinges on the opposite edge and lifts by the lift angle times the lean's progress, following the visitor without smoothing while the lean is held. Blank paper shows beneath the lifted edge, and the next sheet is not mounted. Releasing lets the edge fall back. An edge that leads nowhere cannot be leaned toward, so it never lifts.
 
-**Turn.** A turn turns the sheet like a page, in the direction pressed, and the destination lies underneath. East and west wraps are ordinary turns. A spin turns the sheet all the way round, like a globe, and lands on itself.
+**Turn.** A turn swings the sheet over like a page, in the direction pressed. The sheet hinges on the edge opposite the one pressed and starts from wherever the lean left it, swings up through upright and lands flat beyond the hinge, its reverse blank paper. The leaf is clipped to the stage, so no part of it ever hangs over the surround. The destination is mounted underneath for the whole turn, in a shade that lifts as the leaf goes. East and west wraps are ordinary turns. A spin turns the sheet a full turn about the vertical line through its centre, in the direction pressed, showing blank paper on its reverse between a quarter and three quarters of the way round, and lands on itself. No second sheet is mounted for a spin. A turn cannot be hurried, and a turn cut short by an arrival (Back) is cancelled without finishing.
 
-**Reduced motion.** WHERE the visitor's system asks for reduced motion, the rule is to keep the meaning and remove the travel. The sheet's edge does not lift, and travel becomes a short fade with the sheet changing at once beneath it. A refusal becomes a brief flash of the edge, with the note still pinned. The colour seep, which is ink soaking in rather than movement, stays as the lean's cue.
+**Reduced motion.** WHERE the visitor's system asks for reduced motion, the rule is to keep the meaning and remove the travel. The sheet's edge does not lift, and travel becomes a short fade with the sheet changing at once beneath it: the destination is already in place and the old sheet fades away over it. A spin has nothing beneath to reveal, so it becomes a brief dip of the sheet to 60% opacity and back. A refusal becomes a brief flash of the edge, with the note still pinned. The colour seep, which is ink soaking in rather than movement, stays as the lean's cue. The setting is read when a lean or turn begins; a change during one applies from the next.
 
 ### Criteria
 
@@ -372,7 +372,7 @@ In: the leaf, the lean's lift, the ink-style colour seep handed to the sheet, an
 
 `req~turn-direction~1`
 
-WHEN a turn begins, the leaf SHALL turn in the direction of the edge that was pressed.
+WHEN a turn to another sheet begins, the leaf SHALL turn in the direction of the edge that was pressed, hinged on the opposite edge.
 
 Covers:
 
@@ -384,7 +384,7 @@ Needs: itest
 
 `req~turn-reports-finished~1`
 
-WHEN the leaf has come to rest, the shell SHALL tell the navigator once that the turn has finished, and SHALL NOT tell it earlier or twice.
+WHEN the leaf has come to rest, the shell SHALL tell the navigator once that the turn has finished, and SHALL NOT tell it earlier or twice. IF the turn is cancelled by an arrival, THEN the shell SHALL NOT tell the navigator that it finished.
 
 Covers:
 
@@ -416,9 +416,69 @@ Covers:
 
 Needs: itest
 
+#### A lean lifts its edge
+
+`req~turn-lean-lift~1`
+
+WHILE a visitor leans toward an edge that leads to a sheet, the shell SHALL lift that edge about the opposite edge by the lift angle times the lean's progress.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### Blank paper lies beneath a lifted edge
+
+`req~turn-lean-blank~1`
+
+WHILE a sheet's edge is lifted, the shell SHALL show blank paper beneath it and SHALL NOT mount the next sheet.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### A spin goes all the way round
+
+`req~turn-spin~1`
+
+WHEN a visitor presses a spin edge, the shell SHALL turn the sheet a full turn about its vertical centre line in the direction pressed, and SHALL mount no second sheet.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### The leaf stays on the stage
+
+`req~turn-leaf-clipped~1`
+
+WHILE a leaf turns, the shell SHALL keep every part of it inside the stage.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### Reduced motion dips a spin
+
+`req~turn-reduced-spin~1`
+
+WHERE the visitor has asked for reduced motion, the shell SHALL replace a spin with a dip of the sheet to 60% opacity and back, and SHALL still tell the navigator when the dip is over.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
 #### The turn looks like a turned page
 
-By eye: a turn reads as a real page being turned, in all four directions, with the leaf's underside and shade believable and no seam showing as it lands. A `vtest` fixes a still of the leaf at mid-turn per browser once the look is sealed.
+By eye: a turn reads as a real page being turned, in all four directions, with the leaf's underside and shade believable, the shade under the leaf fading as it goes, and no seam showing as it lands. A `vtest` fixes a still of the leaf at mid-turn per browser once the look is sealed.
 
 ## Dead Ends
 
