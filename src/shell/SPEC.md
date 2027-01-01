@@ -185,24 +185,78 @@ Let visitors lean and press in whatever way they have: pointer, touch or keyboar
 
 ### Scope
 
-In: turning device input into the navigator's events. Out: what the navigator does with them (`src/core`), how the lean looks (The Turn).
+In: turning device input into the shell's lean, release and press. Out: what the navigator does with them (`src/core`), how the lean looks (The Turn).
 
 ### Behaviour
 
-- **Mouse.** Hovering an edge leans toward it, and clicking turns.
-- **Touch.** Dragging from an edge leans, and releasing past halfway turns.
-- **Keyboard.** The edge labels take focus in order. Enter on a focused label turns.
-- **Arrows and swipes.** Arrow keys and swipes also move, but only when they would not otherwise scroll.
+- **The press strip.** Along each edge of the stage lies a strip 8% of the stage's height deep. A click or tap in it presses that edge, as does one on the edge's label. The corners where two strips meet are inactive. Every edge has its strip, whether it turns, spins, refuses or is claimed, and on a dead end or a spin, which have no label, it is all there is to press.
+- **Mouse.** With a mouse the lean follows closeness, as on the sealed Crossroads. It starts at 20% of the stage's width from the nearest edge and rises from 0 to 1 at the edge itself, so this lean zone is wider than the press strip. In a corner the nearest edge counts, so a corner leans only if that edge leads to a sheet and is not claimed. Exactly on a diagonal, where two edges are equally near, the north or south edge wins. Clicking presses.
+- **A hover never turns.** Only a drag may commit a turn by being released. When a hover ends, the shell reports a progress of 0 and then releases.
+- **Touch and pen.** Dragging inward from a press strip leans by the distance travelled, where 1 is the whole width of the stage, or its whole height for north and south. Releasing past the middle of the stage turns. A touch that moves no more than 8 CSS pixels is a tap, and a tap is a click. A finished drag does not also click. A mouse does not drag, since its hover has already set the progress.
+- **Swipes.** A swipe is a touch or pen moving at least 10% of the stage's width within 300 ms, at least twice as far along one axis as across it. It presses the edge a drag that way would turn: leftward is east, rightward west, upward south and downward north. A quick flick that starts in a press strip is a swipe, not a short drag.
+- **Arrows.** An arrow key presses the edge it points to. It does nothing while a text field has focus, when the sheet has already handled the key, when it is held down and repeating, or with Alt, Ctrl, Meta or Shift.
+- **Keyboard.** The edge labels take focus in order. Enter on a focused label presses its edge.
+- **Scrolling.** Arrow keys and swipes move only when they would not otherwise scroll.
 
-Input is locked while a move plays. That is the navigator's rule, and the shell does nothing special beyond passing on what the navigator accepts.
+**A sheet's own controls win.** A link, a button or a form field belongs to its sheet, and so does anything whose press or key the sheet marks as handled by preventing its default, such as the veil behind something lifted. A click, tap, drag or swipe that starts there is the sheet's, even inside a press strip. An edge label is the shell's and always presses. The shell listens for presses on the stage and for keys on the window, so a sheet marks an event on its own elements, or a key on the document, where it hears it first. To keep a drag or a swipe it marks the `pointerdown`. A sheet with something lifted, such as a book, a letter or a deed, marks the arrow keys as handled, so that an arrow cannot turn the page from under it.
+
+Input goes to the shell and not straight to the navigator, so a press on a claimed edge reaches its sheet. Input is locked while a move plays, which is the navigator's rule.
 
 ### Criteria
 
 #### Hover leans and click turns
 
-`req~input-mouse~1`
+`req~input-mouse~2`
 
-WHEN a visitor hovers over an edge, the shell SHALL lean the navigator toward it; WHEN they click it, the shell SHALL press it.
+WHEN a visitor hovers near an edge, the shell SHALL lean toward it; WHEN they click in its press strip or on its label, the shell SHALL press it.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### A hover leans by closeness
+
+`req~input-hover-closeness~1`
+
+WHILE a mouse is within 20% of the stage's width of an edge, the shell SHALL lean toward the nearest edge, with a progress that rises evenly from 0 at that distance to 1 at the edge. Where two edges are equally near, the north or south edge SHALL count as nearest.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A hover never turns
+
+`req~input-hover-never-turns~1`
+
+WHEN a hover ends, the shell SHALL report a lean progress of 0 before it releases the lean, so that no turn begins.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### Each edge has a press strip
+
+`req~input-press-strip~1`
+
+WHEN a click or tap lands within 8% of the stage's height of one edge, and on no control of the sheet's, the shell SHALL press that edge; IF it lands within that distance of two edges and on no label, THEN the shell SHALL NOT press either.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A sheet's own controls win
+
+`req~input-sheet-control-wins~1`
+
+IF a click, tap, drag or swipe starts on a sheet's own control, THEN the shell SHALL neither lean nor press; a click or tap on an edge label SHALL always press its edge.
 
 Covers:
 
@@ -212,9 +266,9 @@ Needs: itest
 
 #### A drag leans in proportion
 
-`req~input-touch-drag~1`
+`req~input-touch-drag~2`
 
-WHILE a visitor drags from an edge, the shell SHALL report the drag's distance as a lean progress between 0 and 1, and WHEN they release it, SHALL release the lean.
+WHILE a touch or pen drags inward from a press strip, the shell SHALL report as lean progress the distance travelled divided by the stage's width for east and west, or by its height for north and south, held between 0 and 1; WHEN it is lifted and the movement is not a swipe, the shell SHALL release the lean. A mouse drag SHALL NOT change the progress in this way.
 
 Covers:
 
@@ -222,11 +276,59 @@ Covers:
 
 Needs: utest
 
-#### The keyboard reaches every edge
+#### A tap is a click
 
-`req~input-keyboard~1`
+`req~input-tap~1`
 
-WHEN a visitor tabs through the page, the shell SHALL give focus to each edge label that leads somewhere, and WHEN they press Enter on one, SHALL press that edge.
+WHEN a touch or pen is lifted having moved no more than 8 CSS pixels, the shell SHALL treat it as a click; a finished drag or swipe SHALL NOT also act as a click.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### A swipe presses
+
+`req~input-swipe~1`
+
+WHEN a touch or pen moves at least 10% of the stage's width within 300 ms, at least twice as far along one axis as across it, the shell SHALL press east for a leftward swipe, west for a rightward one, south for an upward one and north for a downward one, wherever on the stage it started.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### Arrow keys press
+
+`req~input-arrows~1`
+
+WHEN a visitor presses an arrow key, the shell SHALL press the edge the arrow points to.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### Arrow keys that are spoken for
+
+`req~input-arrows-ignored~1`
+
+IF a text field has focus, the sheet has already handled the key, the key is repeating, or Alt, Ctrl, Meta or Shift is held, THEN the shell SHALL NOT act on an arrow key.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### The keyboard reaches every label
+
+`req~input-keyboard~2`
+
+WHEN a visitor tabs through the page, the shell SHALL give focus to each edge label that is shown, and WHEN they press Enter on one, SHALL press that edge.
 
 Covers:
 
@@ -434,7 +536,7 @@ In: showing, placing and focusing the labels, and the words they carry.
 
 ### Behaviour
 
-Each edge that leads to a sheet shows a short label in parentheses. The label is a descriptive word for the sheet the edge leads to, the same wherever that sheet is reached from:
+Each edge that turns to another sheet shows a short label in parentheses. The label is a descriptive word for the sheet the edge leads to, the same wherever that sheet is reached from:
 
 | Sheet           | Label        |
 | --------------- | ------------ |
@@ -445,15 +547,15 @@ Each edge that leads to a sheet shows a short label in parentheses. The label is
 | Pumping Station | (SITE)       |
 | Crossroads      | (CROSSROADS) |
 
-A label is also the keyboard's way to an edge. A dead end shows no label. An edge a sheet has claimed shows the words the sheet gives it, and none when the sheet gives none.
+A label is also the keyboard's way to an edge. A dead end and a spin show no label. An edge a sheet has claimed shows the words the sheet gives it, and none when the sheet gives none.
 
 ### Criteria
 
-#### A label per edge that leads somewhere
+#### A label per edge that leads elsewhere
 
-`req~label-per-edge~1`
+`req~label-per-edge~2`
 
-For each edge of the mounted sheet that leads to a sheet, the shell SHALL show exactly one label, and SHALL show none on a dead end.
+For each edge of the mounted sheet that turns to another sheet, the shell SHALL show exactly one label, and SHALL show none on a dead end or a spin.
 
 Covers:
 
@@ -748,4 +850,4 @@ Needs: utest
 
 ### Open questions
 
-1. **Reference catalog.** `linnett-kineograph-1868`, `wellcome-flap-sheet-1683` and `usgs-adjoining-quadrangles` need entries in `docs/references.yml`, as does `behaim-erdapfel-1492` from the core spec.
+None.
