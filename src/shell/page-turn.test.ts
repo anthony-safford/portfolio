@@ -30,10 +30,11 @@ function createAnimation(): FakeAnimation {
   };
 }
 
-function createWorld(isReduced: boolean) {
+function createWorld(isReduced: boolean, move: 'turn' | 'refuse' = 'turn') {
   const animations: FakeAnimation[] = [];
   const createElement = (parentElement: unknown) => ({
     style: {} as Record<string, string>,
+    dataset: {} as Record<string, string>,
     parentElement,
     ownerDocument: { createElement: () => createElement(null) },
     remove: () => undefined,
@@ -52,12 +53,14 @@ function createWorld(isReduced: boolean) {
   const leaving = createElement(parent) as unknown as HTMLElement;
   const arriving = createElement(parent) as unknown as HTMLElement;
   let reports = 0;
-  const cancel = createPageTurn(() => isReduced).turn(
-    { direction: 'east', leaving, arriving },
-    () => {
-      reports += 1;
-    },
-  );
+  const report = (): void => {
+    reports += 1;
+  };
+  const performer = createPageTurn(() => isReduced);
+  const cancel =
+    move === 'turn'
+      ? performer.turn({ direction: 'east', leaving, arriving }, report)
+      : performer.refuse({ direction: 'north', element: leaving }, report);
   return {
     animations,
     cancel,
@@ -91,6 +94,33 @@ describe.each([
   // [utest->req~turn-reports-finished~1]
   it('says nothing when it is cancelled', async () => {
     const world = createWorld(isReduced);
+    world.cancel();
+    await world.finishAll();
+    expect(world.reports()).toBe(0);
+  });
+});
+
+describe.each([
+  ['a failed attempt', false],
+  ['a flash under reduced motion', true],
+])('%s', (_name, isReduced) => {
+  // [utest->req~deadend-reports-finished~1]
+  it('says nothing until it has settled', async () => {
+    const world = createWorld(isReduced, 'refuse');
+    await settle();
+    expect(world.reports()).toBe(0);
+  });
+
+  // [utest->req~deadend-reports-finished~1]
+  it('says once that it has finished', async () => {
+    const world = createWorld(isReduced, 'refuse');
+    await world.finishAll();
+    await world.finishAll();
+    expect(world.reports()).toBe(1);
+  });
+
+  it('says nothing when it is cancelled', async () => {
+    const world = createWorld(isReduced, 'refuse');
     world.cancel();
     await world.finishAll();
     expect(world.reports()).toBe(0);

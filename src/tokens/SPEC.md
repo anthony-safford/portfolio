@@ -34,9 +34,10 @@ The values are the sealed prototype's. The rule behind the Reduced column is to 
 | `label.barGrowPx`      | 120    | 120     | Bar still grows: small and in place                   |
 | `label.stretchPct`     | 55     | 0       | Type width stays still                                |
 | `name.stretchPct`      | 50     | 0       | Centre name stays still                               |
-| `edge.attemptMs`       | 1500   | 0       | No failed attempt                                     |
-| `edge.flashMs`         | 0      | 400     | The edge flashes instead                              |
-| `note.showMs`          | 5200   | 5200    | The note is still pinned                              |
+| `refuse.strainMs`      | 1500   | 0       | No failed attempt                                     |
+| `refuse.shakeMs`       | 460    | 0       | No head shake                                         |
+| `refuse.flashMs`       | 0      | 400     | The edge flashes instead                              |
+| `note.lifeMs`          | 5200   | 5200    | The note is still pinned                              |
 | `seep.fillHalfLifeMs`  | 380    | 380     | Seep unchanged                                        |
 | `seep.drainHalfLifeMs` | 250    | 250     | Seep unchanged                                        |
 | `arrival.popMs`        | 850    | 0       | Scene layers appear in place                          |
@@ -71,7 +72,7 @@ Needs: utest
 
 #### The values are the sealed ones
 
-`req~motion-token-values~1`
+`req~motion-token-values~2`
 
 The motion token set SHALL hold the tokens and values in the table above, in both modes.
 

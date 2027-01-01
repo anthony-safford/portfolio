@@ -1,20 +1,23 @@
-// Starts the real shell, input and page turn over stand-in sheets, and lets a
-// test see what they did. The stand-ins and the instant refusal give way to the
-// real ones as they are built.
+// Starts the real shell, input, page turn and notes over stand-in sheets, and
+// lets a test see what they did. The stand-ins give way to the real sheets as
+// they are built.
 import type { MountedSheet, SheetRegistry, SideDirection } from '../../../src/core/contract.ts';
 import { portfolioMap, type SheetId } from '../../../src/core/map.ts';
 import type { NavigatorState } from '../../../src/core/navigator.ts';
 import { createEdgeButtons } from '../../../src/shell/edge-buttons.ts';
 import { bindPageInput } from '../../../src/shell/page-input.ts';
 import { createPageTurn } from '../../../src/shell/page-turn.ts';
+import { createPinnedNote } from '../../../src/shell/pinned-note.ts';
 import { createSheetStage } from '../../../src/shell/sheet-stage.ts';
-import { createShell, type Performer } from '../../../src/shell/shell.ts';
+import { createShell } from '../../../src/shell/shell.ts';
 import { prefersReducedMotion } from '../../../src/shell/turn-motion.ts';
 
 /** What a test can read from the page. */
 export interface Harness {
   readonly state: () => NavigatorState;
   readonly claimedPresses: SideDirection[];
+  /** As a link or the Back button will. */
+  readonly arrive: (sheet: SheetId) => void;
 }
 
 declare global {
@@ -22,9 +25,6 @@ declare global {
     harness: Harness;
   }
 }
-
-// Long enough to be a move, short enough not to slow a test.
-const REFUSAL_MILLISECONDS = 30;
 
 const claimedPresses: SideDirection[] = [];
 
@@ -84,23 +84,15 @@ const registry: SheetRegistry = Object.fromEntries(
 const stage = document.querySelector<HTMLElement>('#stage');
 if (stage === null) throw new Error('There is no stage on the page.');
 
-const performer: Performer = {
-  ...createPageTurn(prefersReducedMotion),
-  refuse: (_refusal, done) => {
-    const timer = setTimeout(done, REFUSAL_MILLISECONDS);
-    return () => {
-      clearTimeout(timer);
-    };
-  },
-};
-
 const buttons = createEdgeButtons(stage);
 const shell = createShell({
   map: portfolioMap,
   registry,
   start: new URLSearchParams(location.search).get('start') ?? 'crossroads',
   createBox: createSheetStage(stage),
-  performer,
+  performer: createPageTurn(prefersReducedMotion),
+  notes: createPinnedNote(stage, prefersReducedMotion),
+  random: Math.random,
   showEdges: buttons.show,
   replaceWithPage: () => {
     // No stand-in can fail.
@@ -111,4 +103,10 @@ const shell = createShell({
 });
 bindPageInput({ shell, stage, labelAt: buttons.labelAt });
 
-window.harness = { state: () => shell.state, claimedPresses };
+window.harness = {
+  state: () => shell.state,
+  claimedPresses,
+  arrive: (sheet) => {
+    shell.arrive(sheet);
+  },
+};

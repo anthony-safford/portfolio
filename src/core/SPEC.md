@@ -25,7 +25,7 @@ Out: how any of it looks or sounds (the shell and the sheets), how long a turn t
 
 **What lies beyond an edge.** Every sheet has four edges (north, east, south, west) and each one has exactly one outcome:
 
-- _North and south_ lead to the sheet in the neighbouring grid cell, if one exists. If none exists, the edge is a **dead end**. The first dead ends are north of Exhibition and south of Pumping Station. There are no corner exits, only real neighbours.
+- _North and south_ lead to the sheet in the neighbouring grid cell, if one exists. If none exists, the edge is a **dead end**. The dead ends are north of Exhibition, south of Pumping Station, and both north and south of Workshop and Guild Hall. There are no corner exits, only real neighbours.
 - _East and west_ travel along the sheet's row and wrap round like a globe (Behaim's Erdapfel, 1492): east of the last sheet in a row is the first, so east of Workshop is Guild Hall and west of Guild Hall is Workshop. A wrap is an ordinary turn. When a row holds one sheet, that sheet is both neighbours: the edge is a **spin**, and the sheet turns all the way round and lands on itself. A sheet may claim its east and west edges for its own use, as the Exhibition does to walk its hall: the map data marks them, the navigator treats a claimed edge as neither a turn nor a spin, and the shell hands presses on it to the sheet.
 
 **The navigator.** It is a small state machine that is fed events and reports its state. It is always in one of five states:

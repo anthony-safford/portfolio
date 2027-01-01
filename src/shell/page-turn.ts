@@ -1,6 +1,6 @@
 /**
- * The leaf: the lift of a leaning sheet's edge, and the turn, spin or fade that
- * carries travel.
+ * The leaf: the lift of a leaning sheet's edge, the turn, spin or fade that
+ * carries travel, and the failed attempt at a dead end.
  *
  * @remarks
  * A sheet and what surrounds it must share a parent, which clips them and gives
@@ -12,9 +12,6 @@ import type { Direction } from '../core/map.ts';
 import { blankPaper, leafShadow, noShadow } from './sheet-stage.ts';
 import type { Performer } from './shell.ts';
 import { turnMotion } from './turn-motion.ts';
-
-/** The part of the performer that moves paper. */
-export type PageTurn = Pick<Performer, 'lift' | 'lower' | 'turn'>;
 
 /** The edge held up by a lean. */
 interface Lift {
@@ -43,6 +40,15 @@ const viewpoints: Readonly<Record<Direction, string>> = {
 };
 
 const centre = '50% 50%';
+
+// The red line shown inside the pressed edge. A stand-in until the motion tokens
+// bring the stage's accent.
+const flashLines: Readonly<Record<Direction, string>> = {
+  north: 'inset 0 3px 0 #a8392b',
+  east: 'inset -3px 0 0 #a8392b',
+  south: 'inset 0 -3px 0 #a8392b',
+  west: 'inset 3px 0 0 #a8392b',
+};
 
 function swing(direction: Direction, degrees: number): string {
   return {
@@ -85,7 +91,27 @@ function setViewpoint(parent: HTMLElement, viewpoint: string): void {
   parent.style.perspectiveOrigin = viewpoint;
 }
 
-// A layer the turn adds beside the sheets, and takes away again.
+// The sheet strains up toward the pressed edge a few times and gives up.
+function strainFrames(direction: Direction): Keyframe[] {
+  const { strain, fallAboveDeg, fallEasing, pushEasing } = turnMotion.refuse;
+  const transformOrigin = hinges[direction];
+  return strain.map(([offset, degrees]) => ({
+    offset,
+    transform: swing(direction, degrees),
+    transformOrigin,
+    easing: degrees > fallAboveDeg ? fallEasing : pushEasing,
+  }));
+}
+
+// Then shakes its head.
+function shakeFrames(): Keyframe[] {
+  return turnMotion.refuse.shake.map((pixels) => ({
+    transform: `translateX(${String(pixels)}px) rotate(${String(pixels / 8)}deg)`,
+    transformOrigin: centre,
+  }));
+}
+
+// A layer added beside the sheets, and takes away again.
 function createLayer(sheet: HTMLElement, styles: Partial<CSSStyleDeclaration>): HTMLElement {
   const layer = sheet.ownerDocument.createElement('div');
   Object.assign(layer.style, { position: 'absolute', inset: '0', pointerEvents: 'none' }, styles);
@@ -107,8 +133,28 @@ function restyle(element: HTMLElement, styles: TurnStyles): () => void {
   };
 }
 
-/** Starts a page turn that asks about reduced motion as each lean and turn begins. */
-export function createPageTurn(isReducedMotion: () => boolean): PageTurn {
+// Reports once when an animation has run its course, clearing up first, and
+// returns the way to clear up without reporting.
+function report(last: Animation, clear: () => void, done: () => void): () => void {
+  let isCancelled = false;
+  void last.finished.then(
+    () => {
+      if (isCancelled) return;
+      clear();
+      done();
+    },
+    () => {
+      // Cancelling rejects this, and a move cut short has nothing to report.
+    },
+  );
+  return () => {
+    isCancelled = true;
+    clear();
+  };
+}
+
+/** Starts a performer that asks about reduced motion as each lean, turn and refusal begins. */
+export function createPageTurn(isReducedMotion: () => boolean): Performer {
   let lifted: Lift | undefined;
   let falling: Animation | undefined;
 
@@ -255,26 +301,57 @@ export function createPageTurn(isReducedMotion: () => boolean): PageTurn {
       }
       animations.push(leaf);
 
-      let isCancelled = false;
-      const clear = (): void => {
-        for (const animation of animations) animation.cancel();
-        for (const restore of undo) restore();
-      };
-      void leaf.finished.then(
+      return report(
+        leaf,
         () => {
-          if (isCancelled) return;
-          clear();
-          done();
+          for (const animation of animations) animation.cancel();
+          for (const restore of undo) restore();
         },
-        () => {
-          // Cancelling rejects this, and a turn cut short has nothing to report.
-        },
+        done,
       );
+    },
 
-      return () => {
-        isCancelled = true;
-        clear();
-      };
+    refuse({ direction, element }, done) {
+      // A lean toward another edge may still be falling back.
+      lifted = undefined;
+      falling?.cancel();
+      falling = undefined;
+      element.style.transform = '';
+
+      if (isReducedMotion()) {
+        const line = createLayer(element, { zIndex: '1', boxShadow: flashLines[direction] });
+        line.dataset['flash'] = direction;
+        const flash = line.animate([{ opacity: 1 }, { opacity: 1 }], {
+          duration: turnMotion.refuse.flashMs,
+        });
+        return report(
+          flash,
+          () => {
+            flash.cancel();
+            line.remove();
+          },
+          done,
+        );
+      }
+
+      if (element.parentElement !== null) {
+        setViewpoint(element.parentElement, viewpoints[direction]);
+      }
+      const { strainMs, shakeMs, shakeEasing } = turnMotion.refuse;
+      const strain = element.animate(strainFrames(direction), { duration: strainMs });
+      const shake = element.animate(shakeFrames(), {
+        delay: strainMs,
+        duration: shakeMs,
+        easing: shakeEasing,
+      });
+      return report(
+        shake,
+        () => {
+          strain.cancel();
+          shake.cancel();
+        },
+        done,
+      );
     },
   };
 }
