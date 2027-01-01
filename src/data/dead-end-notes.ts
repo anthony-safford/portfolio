@@ -1,11 +1,12 @@
 /**
  * Dead-end notes: the pinned notes shown when a visitor presses a north or
- * south edge that leads nowhere (north of Exhibition, south of Pumping Station).
+ * south edge that leads nowhere (north of Exhibition, south of Pumping Station,
+ * and both north and south of Workshop and Guild Hall).
  *
- * Three sets of five. The first refusal of a run picks one set at random; each
- * further refusal shows the next note of that set. After the fifth, the fifth
- * shows every time. The set and the count belong to the visitor's run on one
- * sheet, and start again once the visitor has left the sheet and come back.
+ * Three sets of five. The first refusal at an edge picks one set at random for
+ * that edge; each further refusal there shows the next note of that set. After
+ * the fifth, the fifth shows every time. The sets and the counts start again
+ * once the visitor has left the sheet and come back.
  *
  * {direction} is replaced with "north" or "south" by the shell.
  *
@@ -39,8 +40,8 @@ export const deadEndNoteSets: readonly (readonly string[])[] = [
 ];
 
 /**
- * Row notes: pinned when a one-sheet row spins (Exhibition, Drawing Room,
- * Pumping Station). Outside the fifteen. These two are the prototype's
+ * Row notes: pinned when a one-sheet row spins (Drawing Room and Pumping
+ * Station). Outside the fifteen. These two are the prototype's
  * wording, kept as placeholders until the question is settled.
  */
 export const rowSpinNotes: readonly string[] = [
