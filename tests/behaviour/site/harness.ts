@@ -1,12 +1,15 @@
-// Starts the real shell and input over stand-in sheets, and lets a test see what
-// they did. The stand-ins and the instant page turn give way to the real ones as
-// they are built.
+// Starts the real shell, input and page turn over stand-in sheets, and lets a
+// test see what they did. The stand-ins and the instant refusal give way to the
+// real ones as they are built.
 import type { MountedSheet, SheetRegistry, SideDirection } from '../../../src/core/contract.ts';
 import { portfolioMap, type SheetId } from '../../../src/core/map.ts';
 import type { NavigatorState } from '../../../src/core/navigator.ts';
 import { createEdgeButtons } from '../../../src/shell/edge-buttons.ts';
 import { bindPageInput } from '../../../src/shell/page-input.ts';
-import { createShell, type Performer, type SheetBox } from '../../../src/shell/shell.ts';
+import { createPageTurn } from '../../../src/shell/page-turn.ts';
+import { createSheetStage } from '../../../src/shell/sheet-stage.ts';
+import { createShell, type Performer } from '../../../src/shell/shell.ts';
+import { prefersReducedMotion } from '../../../src/shell/turn-motion.ts';
 
 /** What a test can read from the page. */
 export interface Harness {
@@ -21,7 +24,7 @@ declare global {
 }
 
 // Long enough to be a move, short enough not to slow a test.
-const MOVE_MILLISECONDS = 30;
+const REFUSAL_MILLISECONDS = 30;
 
 const claimedPresses: SideDirection[] = [];
 
@@ -30,7 +33,7 @@ const claimedPresses: SideDirection[] = [];
 function mountStandIn(sheet: SheetId, element: HTMLElement): MountedSheet {
   element.innerHTML = `
     <h1 data-testid="name">${sheet}</h1>
-    <button type="button" data-testid="control" style="position: absolute; left: 0; top: 20%">
+    <button type="button" data-testid="control" style="position: absolute; left: 0; top: 20%; width: 120px; height: 120px">
       control
     </button>
     <div data-testid="veil" style="position: absolute; right: 0; top: 70%; width: 30%; height: 20%"></div>
@@ -58,6 +61,9 @@ function mountStandIn(sheet: SheetId, element: HTMLElement): MountedSheet {
     unmount() {
       listening.abort();
     },
+    lean(lean) {
+      element.dataset['lean'] = lean === undefined ? '' : lean.direction;
+    },
     pressClaimedEdge(direction) {
       claimedPresses.push(direction);
     },
@@ -78,35 +84,14 @@ const registry: SheetRegistry = Object.fromEntries(
 const stage = document.querySelector<HTMLElement>('#stage');
 if (stage === null) throw new Error('There is no stage on the page.');
 
-const createBox = (): SheetBox => {
-  const element = document.createElement('div');
-  Object.assign(element.style, {
-    position: 'absolute',
-    inset: '0',
-    isolation: 'isolate',
-    visibility: 'hidden',
-  });
-  stage.append(element);
-  return {
-    element,
-    show() {
-      element.style.visibility = 'visible';
-    },
-    remove() {
-      element.remove();
-    },
-  };
-};
-
-const after = (done: () => void): (() => void) => {
-  const timer = setTimeout(done, MOVE_MILLISECONDS);
-  return () => {
-    clearTimeout(timer);
-  };
-};
 const performer: Performer = {
-  turn: (_turn, done) => after(done),
-  refuse: (_refusal, done) => after(done),
+  ...createPageTurn(prefersReducedMotion),
+  refuse: (_refusal, done) => {
+    const timer = setTimeout(done, REFUSAL_MILLISECONDS);
+    return () => {
+      clearTimeout(timer);
+    };
+  },
 };
 
 const buttons = createEdgeButtons(stage);
@@ -114,7 +99,7 @@ const shell = createShell({
   map: portfolioMap,
   registry,
   start: new URLSearchParams(location.search).get('start') ?? 'crossroads',
-  createBox,
+  createBox: createSheetStage(stage),
   performer,
   showEdges: buttons.show,
   replaceWithPage: () => {

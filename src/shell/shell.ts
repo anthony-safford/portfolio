@@ -35,9 +35,19 @@ export interface SheetBox {
 /** Stops a performance from reporting that it has finished. */
 export type Cancel = () => void;
 
-/** Plays the moves that take time, and reports when each one is over. */
+/** Moves the paper: it follows a lean, and plays the moves that take time. */
 export interface Performer {
-  /** Turns the leaf; for a spin, `leaving` and `arriving` are the same element. */
+  /** Holds an edge of the showing sheet up as far as the lean has come. */
+  lift: (lean: Lean & { readonly element: HTMLElement }) => void;
+  /** Lets a lifted edge fall back, and does nothing if the sheet has none. */
+  lower: (element: HTMLElement) => void;
+  /**
+   * Turns the leaf, starting from any lift toward the same edge, and reports when
+   * it has come to rest.
+   *
+   * @remarks
+   * For a spin, `leaving` and `arriving` are the same element.
+   */
   turn: (
     turn: {
       readonly direction: Direction;
@@ -214,6 +224,8 @@ export function createShell(options: ShellOptions): Shell {
     underWay?.cancel?.();
     underWay?.destination?.release();
     underWay = undefined;
+    // A turn still waiting for its destination has left the edge lifted.
+    performer.lower(showing.box.element);
   };
 
   const loadDestination = (
@@ -262,10 +274,14 @@ export function createShell(options: ShellOptions): Shell {
     const { state } = navigator;
     if (state.kind === 'leaning') {
       isLeaning = true;
-      showing.lean({ direction: state.direction, progress: state.progress });
+      const lean = { direction: state.direction, progress: state.progress };
+      showing.lean(lean);
+      performer.lift({ ...lean, element: showing.box.element });
     } else if (isLeaning) {
       isLeaning = false;
       showing.lean(undefined);
+      // A turn starts from wherever the lean left the edge.
+      if (state.kind !== 'turning') performer.lower(showing.box.element);
     }
   };
 

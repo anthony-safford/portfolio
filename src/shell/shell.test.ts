@@ -6,7 +6,7 @@ import type {
   SheetRegistry,
   SideDirection,
 } from '../core/contract.ts';
-import { portfolioMap, type SheetId } from '../core/map.ts';
+import { portfolioMap, type Direction, type SheetId } from '../core/map.ts';
 import {
   createShell,
   type Performer,
@@ -124,7 +124,13 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     };
   };
 
+  const lifts: ({ direction: Direction; progress: number } | 'lowered')[] = [];
   const performer: Performer = {
+    lift: ({ direction, progress }) => lifts.push({ direction, progress }),
+    lower: () => {
+      // Only a lifted edge has anywhere to fall.
+      if (lifts.length > 0 && lifts.at(-1) !== 'lowered') lifts.push('lowered');
+    },
     turn: ({ leaving, arriving }, done) => perform('turn', leaving === arriving, done),
     refuse: (_refusal, done) => perform('refuse', true, done),
   };
@@ -150,6 +156,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     shell,
     mounted,
     performances,
+    lifts,
     replaced,
     failures,
     shownEdges,
@@ -353,6 +360,31 @@ describe('a leaning sheet', () => {
       { direction: 'east', progress: 0.3 },
       undefined,
     ]);
+  });
+});
+
+describe('a lifted edge', () => {
+  it('follows the lean, and falls back when it is let go', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.3);
+    world.shell.release();
+    expect(world.lifts).toEqual([{ direction: 'east', progress: 0.3 }, 'lowered']);
+  });
+
+  it('stays up for the turn to start from', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.8);
+    world.shell.release();
+    await settle();
+    expect(world.lifts).toEqual([{ direction: 'east', progress: 0.8 }]);
+  });
+
+  it('falls back when its turn is cut short before the leaf moves', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.8);
+    world.shell.release();
+    world.shell.arrive('crossroads');
+    expect(world.lifts.at(-1)).toBe('lowered');
   });
 });
 
