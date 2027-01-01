@@ -10,8 +10,9 @@ const strip = {
 const middle = { x: 800, y: 600 };
 // Outside every lean zone.
 const centre = { x: 800, y: 450 };
-// Where the stand-in's veil lies over the east strip.
-const veiled = { x: 1580, y: 720 };
+// Where the stand-in's veil lies over the east strip, clear of the paper that a
+// lifted edge leaves bare.
+const veiled = { x: 1545, y: 720 };
 
 type Place = (typeof strip)['east'];
 
@@ -103,7 +104,7 @@ test.describe('what is the sheet’s own', () => {
   test('keeps its click inside a press strip', async ({ page }) => {
     await open(page);
     // The mouse still leans on its way there; only the press is the sheet's.
-    await page.getByTestId('control').click({ position: { x: 5, y: 5 } });
+    await page.getByTestId('control').click({ position: { x: 50, y: 20 } });
     expect(await stateOf(page)).toMatchObject({ kind: 'leaning', sheet: 'crossroads' });
 
     await page.mouse.click(veiled.x, veiled.y);
