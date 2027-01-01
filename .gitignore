@@ -27,3 +27,6 @@ playwright-report/
 .idea/
 .vscode/
 *.log
+
+# handoff notes for building the project, never committed
+docs/handoffs/
