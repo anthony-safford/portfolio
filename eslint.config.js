@@ -85,6 +85,8 @@ export default defineConfig(
     'dist/',
     'dist-behaviour/',
     '.astro/',
+    // The deploy build's output, there after `pnpm deploy:check`.
+    '.cloudflare/',
     'coverage/',
     'playwright-report/',
     'test-results/',
