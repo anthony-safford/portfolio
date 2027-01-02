@@ -90,7 +90,7 @@ export function createMap(sheets: readonly Sheet[]): SheetMap {
  * @remarks
  * Adding a sheet means adding an entry here; the rules do not change.
  */
-export const portfolioMap: SheetMap = createMap([
+export const portfolioMap = createMap([
   { id: 'crossroads', x: 0, y: 0 },
   { id: 'workshop', x: 1, y: 0 },
   { id: 'guild-hall', x: -1, y: 0 },
