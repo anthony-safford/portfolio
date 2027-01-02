@@ -1,0 +1,174 @@
+{
+  "turn": {
+    "durationMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": [0.45, 0.05, 0.3, 1]
+    },
+    "shadeEasing": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.58, 1]
+    }
+  },
+  "travel": {
+    "fadeMs": {
+      "$type": "number",
+      "$value": 200
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 1, 1]
+    }
+  },
+  "lean": {
+    "liftDeg": {
+      "$type": "number",
+      "$value": 0
+    },
+    "releaseMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "releaseEasing": {
+      "$type": "cubicBezier",
+      "$value": [0.3, 0.6, 0.3, 1.25]
+    }
+  },
+  "refuse": {
+    "strainMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "shakeMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "flashMs": {
+      "$type": "number",
+      "$value": 400
+    },
+    "fallEasing": {
+      "$type": "cubicBezier",
+      "$value": [0.5, 0, 0.9, 0.4]
+    },
+    "pushEasing": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.6, 0.4, 1]
+    },
+    "shakeEasing": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.58, 1]
+    }
+  },
+  "note": {
+    "lifeMs": {
+      "$type": "number",
+      "$value": 5200
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.58, 1]
+    },
+    "enterRiseUnits": {
+      "$type": "number",
+      "$value": 0
+    },
+    "enterScale": {
+      "$type": "number",
+      "$value": 1
+    },
+    "exitDropUnits": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "seep": {
+    "fillHalfLifeMs": {
+      "$type": "number",
+      "$value": 380
+    },
+    "drainHalfLifeMs": {
+      "$type": "number",
+      "$value": 250
+    }
+  },
+  "arrival": {
+    "popMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "staggerMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "firstDelayMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "foldDeg": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "depth": {
+    "travelScale": {
+      "$type": "number",
+      "$value": 0
+    },
+    "driftScale": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "pointer": {
+    "halfLifeMs": {
+      "$type": "number",
+      "$value": 187
+    }
+  },
+  "rule": {
+    "bendPx": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "ambient": {
+    "isPlaying": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "lift": {
+    "letterMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "recordMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "closeMs": {
+      "$type": "number",
+      "$value": 0
+    },
+    "veilMs": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "hover": {
+    "riseMs": {
+      "$type": "number",
+      "$value": 250
+    }
+  },
+  "clock": {
+    "tickMs": {
+      "$type": "number",
+      "$value": 0
+    }
+  }
+}
