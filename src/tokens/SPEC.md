@@ -21,36 +21,50 @@ In: the motion token names and values, their two modes, and how they reach the p
 
 ### Behaviour
 
-The repo holds one snapshot of the motion tokens per mode, in DTCG JSON. The site does not depend on Figma being available: the committed snapshots are what the build reads, and the Figma Motion collection is a record of them. A build step writes `tokens.css`, with the Normal values on `:root` and the Reduced values inside `@media (prefers-reduced-motion: reduce)`, and `motion.ts`, holding both sets for the core.
+The repo holds one snapshot of the motion tokens per mode, in DTCG JSON. The site does not depend on Figma being available: the committed snapshots are what the build reads, and the Figma Motion collection is a record of them. The two snapshots are `src/tokens/motion-normal.tokens.json` and `src/tokens/motion-reduced.tokens.json`. A generator in `tools/tokens/`, given the folder that holds them, writes `motion.css`, with the Normal values on `:root` and the Reduced values inside `@media (prefers-reduced-motion: reduce)`, and `motion.ts`, a plain `as const` object with no imports, holding both sets. Both are written into `src/tokens` and committed. The build runs the generator before Astro, the generator fails on a value that breaks the Reduced rule below, and a test fails when the committed outputs are stale. The page imports `motion.css`; `tokens.css` belongs to Design Tokens in Code.
+
+A snapshot types every number as DTCG `number` and every easing as `cubicBezier`. A flag is 0 or 1 in the snapshot and a boolean in `motion.ts`. A CSS property is named `--motion-` and the token path in kebab case with its suffix kept, as in `--motion-turn-duration-ms`. A value whose name ends in `Ms`, `Deg` or `Px` takes that CSS unit; units of the stage, ratios and flags have none.
 
 The values are the sealed prototype's. The rule behind the Reduced column is to keep the meaning and remove the travel: large movement, parallax and scaling go, and colour, opacity and small in-place changes stay.
 
-| Token                  | Normal | Reduced | Effect in Reduced                                     |
-| ---------------------- | ------ | ------- | ----------------------------------------------------- |
-| `turn.durationMs`      | 760    | 0       | The sheet changes at once, hidden under the fade      |
-| `travel.fadeMs`        | 0      | 200     | The fade                                              |
-| `lean.liftDeg`         | 11     | 0       | No lift                                               |
-| `refuse.strainMs`      | 1500   | 0       | No failed attempt                                     |
-| `refuse.shakeMs`       | 460    | 0       | No head shake                                         |
-| `refuse.flashMs`       | 0      | 400     | The edge flashes instead                              |
-| `note.lifeMs`          | 5200   | 5200    | The note is still pinned                              |
-| `seep.fillHalfLifeMs`  | 380    | 380     | Seep unchanged                                        |
-| `seep.drainHalfLifeMs` | 250    | 250     | Seep unchanged                                        |
-| `arrival.popMs`        | 850    | 0       | Scene layers appear in place                          |
-| `arrival.staggerMs`    | 90     | 0       | Layers do not wait for one another                    |
-| `arrival.firstDelayMs` | 60     | 0       | The first layer does not wait                         |
-| `arrival.foldDeg`      | 84     | 0       | Layers start upright                                  |
-| `depth.travelScale`    | 1      | 0       | Parallax off during travel                            |
-| `depth.driftScale`     | 1      | 0       | No pointer drift                                      |
-| `pointer.halfLifeMs`   | 187    | 187     | Smoothing unchanged: the target is already the centre |
-| `rule.bendPx`          | 46     | 0       | Ruled lines stay straight                             |
-| `ambient.isPlaying`    | true   | false   | Sways and flickers paused                             |
-| `lift.letterMs`        | 780    | 0       | The letter appears upright at once                    |
-| `lift.recordMs`        | 980    | 0       | The record appears upright at once                    |
-| `lift.closeMs`         | 560    | 0       | A lifted sheet goes down at once                      |
-| `lift.veilMs`          | 700    | 0       | The veil appears at once                              |
-| `hover.riseMs`         | 250    | 250     | The small rise stays: in place                        |
-| `clock.tickMs`         | 120    | 0       | The second hand steps without the kick                |
+| Token                  | Normal          | Reduced         | Effect in Reduced                                     |
+| ---------------------- | --------------- | --------------- | ----------------------------------------------------- |
+| `turn.durationMs`      | 760             | 0               | The sheet changes at once, hidden under the fade      |
+| `travel.fadeMs`        | 0               | 200             | The fade                                              |
+| `lean.liftDeg`         | 11              | 0               | No lift                                               |
+| `refuse.strainMs`      | 1500            | 0               | No failed attempt                                     |
+| `refuse.shakeMs`       | 460             | 0               | No head shake                                         |
+| `refuse.flashMs`       | 0               | 400             | The edge flashes instead                              |
+| `note.lifeMs`          | 5200            | 5200            | The note is still pinned                              |
+| `seep.fillHalfLifeMs`  | 380             | 380             | Seep unchanged                                        |
+| `seep.drainHalfLifeMs` | 250             | 250             | Seep unchanged                                        |
+| `arrival.popMs`        | 850             | 0               | Scene layers appear in place                          |
+| `arrival.staggerMs`    | 90              | 0               | Layers do not wait for one another                    |
+| `arrival.firstDelayMs` | 60              | 0               | The first layer does not wait                         |
+| `arrival.foldDeg`      | 84              | 0               | Layers start upright                                  |
+| `depth.travelScale`    | 1               | 0               | Parallax off during travel                            |
+| `depth.driftScale`     | 1               | 0               | No pointer drift                                      |
+| `pointer.halfLifeMs`   | 187             | 187             | Smoothing unchanged: the target is already the centre |
+| `rule.bendPx`          | 46              | 0               | Ruled lines stay straight                             |
+| `ambient.isPlaying`    | true            | false           | Sways and flickers paused                             |
+| `lift.letterMs`        | 780             | 0               | The letter appears upright at once                    |
+| `lift.recordMs`        | 980             | 0               | The record appears upright at once                    |
+| `lift.closeMs`         | 560             | 0               | A lifted sheet goes down at once                      |
+| `lift.veilMs`          | 700             | 0               | The veil appears at once                              |
+| `hover.riseMs`         | 250             | 250             | The small rise stays: in place                        |
+| `clock.tickMs`         | 120             | 0               | The second hand steps without the kick                |
+| `turn.easing`          | [.45,.05,.3,1]  | [.45,.05,.3,1]  | Unused: the turn takes no time                        |
+| `turn.shadeEasing`     | [0,0,.58,1]     | [0,0,.58,1]     | Unused: there is no leaf to shade                     |
+| `lean.releaseMs`       | 320             | 0               | No lifted edge to fall back                           |
+| `lean.releaseEasing`   | [.3,.6,.3,1.25] | [.3,.6,.3,1.25] | Unused                                                |
+| `travel.easing`        | [0,0,1,1]       | [0,0,1,1]       | The fade is linear                                    |
+| `refuse.fallEasing`    | [.5,0,.9,.4]    | [.5,0,.9,.4]    | Unused                                                |
+| `refuse.pushEasing`    | [.2,.6,.4,1]    | [.2,.6,.4,1]    | Unused                                                |
+| `refuse.shakeEasing`   | [0,0,.58,1]     | [0,0,.58,1]     | Unused                                                |
+| `note.easing`          | [0,0,.58,1]     | [0,0,.58,1]     | The fade of the note is unchanged                     |
+| `note.enterRiseUnits`  | 14              | 0               | The note does not drift in                            |
+| `note.enterScale`      | 1.04            | 1               | The note does not shrink into place                   |
+| `note.exitDropUnits`   | 4               | 0               | The note does not drop as it leaves                   |
 
 ### Criteria
 
@@ -68,7 +82,7 @@ Needs: utest
 
 #### The values are the sealed ones
 
-`req~motion-token-values~3`
+`req~motion-token-values~4`
 
 The motion token set SHALL hold the tokens and values in the table above, in both modes.
 
@@ -80,9 +94,9 @@ Needs: utest
 
 #### Reduced removes the travel
 
-`req~motion-reduced-no-travel~1`
+`req~motion-reduced-no-travel~2`
 
-IF a turn, lift, attempt, depth or bend token has a value above zero in Reduced, THEN the token check SHALL fail the build.
+IF any of `turn.durationMs`, `lean.liftDeg`, `lean.releaseMs`, `refuse.strainMs`, `refuse.shakeMs`, `arrival.popMs`, `arrival.staggerMs`, `arrival.firstDelayMs`, `arrival.foldDeg`, `depth.travelScale`, `depth.driftScale`, `rule.bendPx`, `lift.letterMs`, `lift.recordMs`, `lift.closeMs`, `lift.veilMs`, `clock.tickMs`, `note.enterRiseUnits` or `note.exitDropUnits` is above zero in Reduced, or `note.enterScale` is not 1 in Reduced, THEN the token check SHALL fail the build.
 
 Covers:
 
@@ -104,9 +118,9 @@ Needs: utest
 
 #### The build writes the two outputs
 
-`req~motion-token-outputs~1`
+`req~motion-token-outputs~2`
 
-WHEN the build runs, it SHALL write `tokens.css` with the Normal values on `:root` and the Reduced values inside `@media (prefers-reduced-motion: reduce)`, and SHALL write `motion.ts` holding both sets.
+WHEN the build runs, it SHALL write `motion.css` with the Normal values on `:root` and the Reduced values inside `@media (prefers-reduced-motion: reduce)`, and SHALL write `motion.ts` holding both sets.
 
 Covers:
 
