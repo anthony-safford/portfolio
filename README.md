@@ -44,3 +44,5 @@ This project was developed with the help of AI tools (Anthropic's Claude). I dir
 ## Licence
 
 The code is licensed under the [GNU General Public Licence v3.0 or later](LICENSE).
+
+The fonts in `src/tokens/fonts/files/` are not: they are under the SIL Open Font License, and each family's text is in [`public/licences/fonts/`](public/licences/fonts/).

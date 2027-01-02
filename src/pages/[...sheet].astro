@@ -4,6 +4,8 @@
 import { portfolioMap } from '../core/map.ts';
 import { sheetTitles } from '../data/sheet-titles.ts';
 import { pathForSheet } from '../shell/routes.ts';
+import { preloadedFaces, sheetFaces } from '../tokens/fonts/faces.ts';
+import FontFaces from '../tokens/fonts/FontFaces.astro';
 import '../shell/stage.css';
 import '../tokens/motion.css';
 import { placeholderMarkup } from '../sheets/placeholder.ts';
@@ -30,6 +32,7 @@ const { sheet } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{sheetTitles[sheet]}</title>
+    <FontFaces preload={preloadedFaces(sheetFaces[sheet])} />
   </head>
   <body>
     <main id="stage" data-sheet={sheet}>

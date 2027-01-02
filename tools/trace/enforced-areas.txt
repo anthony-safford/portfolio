@@ -3,3 +3,4 @@
 # Intention item and nothing dangles. Add an area's folder here in the same
 # change that lands its first tests. One path prefix per line.
 src/core/
+src/tokens/fonts/

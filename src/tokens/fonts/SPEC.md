@@ -51,7 +51,7 @@ Faces on demand are never preloaded or waited for. The shell's italic, for the p
 
 **Loading.** Every page declares all six families, since a turn mounts the next sheet into the same document, and only the preloading differs. Each face is declared with `font-display: block`. Each built sheet waits for the faces on its list, through one helper, before it reports `ready`. The helper gives up after 3 seconds and never fails: the sheet then shows in its fallback faces. The 3 seconds is a starting value, to be tuned once the site is tested on real connections.
 
-**Fallbacks.** Each family has a fallback stack whose size and line metrics are adjusted to match, drawn from faces the device already has. This holds the edge labels still. Page text and the pinned note are not promised the same layout: an italic gets no adjusted face of its own, and Linux and Android often lack the faces the adjustment names.
+**Fallbacks.** Each family has a fallback stack of faces the device already has, with size and line metrics adjusted to match. JetBrains Mono is the exception: nothing is adjusted for a bold monospace, so its stack names Courier New, whose letters are as wide as its own, ahead of `monospace`. This holds the edge labels still. Page text and the pinned note are not promised the same layout: an italic gets no adjusted face of its own, and Linux and Android often lack the faces the adjustment names.
 
 ### Criteria
 

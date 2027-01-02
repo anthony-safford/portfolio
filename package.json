@@ -27,6 +27,7 @@
     "visual": "playwright test",
     "visual:update": "node tools/visual/update.ts",
     "deploy:check": "cf deploy dist --dry-run",
+    "fonts": "node tools/fonts/build.ts",
     "red-proof": "node tools/red-proof/run.ts",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm trace && pnpm guard",
     "prepare": "lefthook install"
@@ -55,8 +56,10 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "size-limit": "^14.3.0",
+    "subset-font": "2.10.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wawoff2": "2.0.1"
   }
 }

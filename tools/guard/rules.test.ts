@@ -33,6 +33,16 @@ describe('checkText', () => {
       ]);
     });
   });
+  describe('when a licence text holds the address its font author published', () => {
+    // Built in pieces so this file does not trip the guard it tests.
+    const author = ['mail', 'iginomarini.com'].join('@');
+    it('lets it through there', () => {
+      expect(checkText('public/licences/fonts/im-fell-english.txt', author, [])).toEqual([]);
+    });
+    it('flags it anywhere else', () => {
+      expect(checkText('README.md', author, [])).toHaveLength(1);
+    });
+  });
   describe('when the text holds a GitHub token', () => {
     it('flags it with the line number', () => {
       const token = `ghp_${'a'.repeat(36)}`;

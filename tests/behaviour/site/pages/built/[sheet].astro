@@ -1,0 +1,24 @@
+---
+// The head each sheet's page will have once the sheet is built. Test only.
+import { portfolioMap } from '../../../../../src/core/map.ts';
+import { preloadedFaces, sheetFaces } from '../../../../../src/tokens/fonts/faces.ts';
+import FontFaces from '../../../../../src/tokens/fonts/FontFaces.astro';
+
+/** Lists a page for every sheet on the map. */
+export function getStaticPaths() {
+  return portfolioMap.sheets.map(({ id }) => ({ params: { sheet: id } }));
+}
+
+const { sheet = '' } = Astro.params;
+const faces = sheetFaces[sheet]?.faces ?? [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Preloads of a built sheet</title>
+    <FontFaces preload={preloadedFaces({ isBuilt: true, faces })} />
+  </head>
+  <body></body>
+</html>

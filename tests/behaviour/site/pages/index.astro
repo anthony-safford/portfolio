@@ -1,5 +1,7 @@
 ---
 // A 16:9 stage for the shell, with stand-in sheets. Test only.
+import { shellFaces } from '../../../../src/tokens/fonts/faces.ts';
+import FontFaces from '../../../../src/tokens/fonts/FontFaces.astro';
 ---
 
 <!doctype html>
@@ -8,6 +10,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Shell behaviour tests</title>
+    <FontFaces preload={shellFaces.preloaded} />
   </head>
   <body>
     <div id="stage"></div>

@@ -4,5 +4,11 @@
     "path": "dist/**/*.{html,js,css}",
     "brotli": true,
     "limit": "220 kB"
+  },
+  {
+    "name": "Fonts (WOFF2, raw)",
+    "path": "dist/_astro/fonts/*",
+    "brotli": false,
+    "limit": "550 kB"
   }
 ]
