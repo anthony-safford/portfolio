@@ -5,7 +5,7 @@ refs: []
 
 # Tokens
 
-The named values every sheet and the shell draw from: motion, colour, type and space, together with the self-hosted fonts the type tokens name. It holds three board features: Motion Tokens (with Motion Core, in `src/core/SPEC.md`), Design Tokens in Code (colour, type and space), and Self-Hosted Fonts. Motion criteria cover Navigation; the rest cover the site's purpose, because a craftsman's care shows in values that are named once and reused rather than typed again.
+The named values every sheet and the shell draw from: motion, colour, type and space. It holds two board features: Motion Tokens (with Motion Core, in `src/core/SPEC.md`) and Design Tokens in Code (colour, type and space). The self-hosted fonts the type tokens name are specified in `src/tokens/fonts/SPEC.md`. Motion criteria cover Navigation; the rest cover the site's purpose, because a craftsman's care shows in values that are named once and reused rather than typed again.
 
 The values come from the sealed demos. Each snapshot is extracted from the demo code of the sheet it belongs to, and Figma's Library, which records the same values, is a check and never a source.
 
@@ -140,7 +140,7 @@ Hold every colour, text style and measure of the sheets as named values in the r
 
 ### Scope
 
-In: colour, type and space tokens, their committed snapshots, and how they reach the page. Out: motion tokens (above), the fonts' files (Self-Hosted Fonts, below), and how art layers are drawn and optimised (the asset pipeline).
+In: colour, type and space tokens, their committed snapshots, and how they reach the page. Out: motion tokens (above), the fonts' files (`src/tokens/fonts/SPEC.md`), and how art layers are drawn and optimised (the asset pipeline).
 
 ### Behaviour
 
@@ -300,111 +300,6 @@ Covers:
 - `feat~site-purpose~1`
 
 Needs: utest
-
-### Open questions
-
-None.
-
-## Self-Hosted Fonts
-
-### Purpose
-
-Serve every typeface from the site itself, so that no visitor's request goes to a font service, the lettering is the same on every device, and a sheet is never seen in the wrong face.
-
-### Scope
-
-In: the font files, their subsets and licences, fallbacks, preloading, and the wait before a sheet reports ready. Out: which style uses which face (the type tokens above).
-
-### Behaviour
-
-The sealed demos load their faces from Google's font service. The site replaces that with files in the repo, served from the same origin.
-
-| Family                | Cuts                                         | Used by                                                          |
-| --------------------- | -------------------------------------------- | ---------------------------------------------------------------- |
-| Archivo               | variable: width 62 to 125, weight 300 to 900 | the shell, Crossroads, and the Guild Hall inside its proof slip  |
-| JetBrains Mono        | 400, 600, 700                                | edge labels, Crossroads and the case plaque                      |
-| IM Fell English       | regular, italic                              | Workshop, Guild Hall, Exhibition, Drawing Room                   |
-| IM Fell English SC    | regular                                      | Workshop, Guild Hall                                             |
-| Goudy Bookletter 1911 | regular                                      | Exhibition, Drawing Room, Pumping Station                        |
-| Source Sans 3         | 400, 600, 700                                | Guild Hall, inside the drawing of the commission's own interface |
-
-Files are WOFF2, cut to Basic Latin, Latin-1 Supplement and general punctuation. All six families are under the SIL Open Font License (checked against the Google Fonts repository's metadata on 20 Dec), which allows self-hosting and subsetting. Each ships with its licence text beside the file. Three further families are kept in the repo only, to outline lettering at build, and are never shipped: Gelasio Bold Italic, the open twin of Georgia, for the Pumping Station's lettering, and Liberation Serif Regular and Carlito Regular for the Drawing Room's clock and résumé PDF. Each is under the SIL Open Font License (checked 21 Dec: Gelasio and Carlito against the Google Fonts repository's metadata, Liberation against its repository's licence file). IM Fell English italic, which the Exhibition's doodle labels are outlined from, is already among the six families.
-
-Each family has a fallback stack whose size and line metrics are adjusted to match, so that if the file arrives late, nothing on the sheet moves. Each sheet's page preloads only that sheet's faces. The shell's `ready` for a sheet waits for that sheet's faces to load, and gives up waiting after 3 seconds, after which the sheet shows in its fallback faces. The 3 seconds is a starting value, to be tuned once the site is tested on real connections.
-
-### Criteria
-
-#### No request leaves the site for a font
-
-`req~fonts-self-hosted~1`
-
-The built site SHALL make no request to any font host other than its own origin.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: itest
-
-#### Every named family ships, and no other
-
-`req~fonts-set~1`
-
-The build SHALL ship a WOFF2 file for every family and cut the type tokens name, and SHALL ship no file for any that they do not.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: utest
-
-#### Licences travel with the files
-
-`req~fonts-licence~1`
-
-Every font file in the build SHALL have its licence text beside it.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: utest
-
-#### A sheet preloads its own faces only
-
-`req~fonts-preload-sheet~1`
-
-A sheet's page SHALL preload the faces that sheet's text styles use, and SHALL preload no other.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: itest
-
-#### A late font moves nothing
-
-`req~fonts-fallback-metrics~1`
-
-WHEN a family's file has not arrived, the text SHALL be drawn in its fallback stack, whose metrics are adjusted so the layout is the same as with the family.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: vtest
-
-#### A sheet waits for its faces
-
-`req~fonts-ready-wait~1`
-
-A sheet SHALL NOT report `ready` until its faces have loaded or 3 seconds have passed, whichever comes first.
-
-Covers:
-
-- `feat~site-purpose~1`
-
-Needs: itest
 
 ### Open questions
 
