@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { portfolioMap } from '../core/map.ts';
+import type { Motion } from '../core/motion.ts';
 import { createPlaceholder, placeholderMarkup } from './placeholder.ts';
 import { sheetRegistry } from './registry.ts';
 
@@ -12,6 +13,9 @@ function createElement(held: string[] = []) {
   } as unknown as HTMLElement;
   return { element, drawn };
 }
+
+// A placeholder moves nothing.
+const motion = {} as Motion;
 
 const names = [
   ['crossroads', 'Crossroads'],
@@ -26,7 +30,7 @@ describe('a placeholder sheet', () => {
   // [utest->req~placeholder-contract~1]
   it.each(names)('draws %s as "%s" and reports ready', async (sheet, name) => {
     const { element, drawn } = createElement();
-    const mounted = createPlaceholder(sheet).mount(element);
+    const mounted = createPlaceholder(sheet).mount(element, motion);
     await expect(mounted.ready).resolves.toBeUndefined();
     expect(drawn).toHaveLength(1);
     expect(drawn[0]).toContain(`>${name}</h1>`);
@@ -35,7 +39,7 @@ describe('a placeholder sheet', () => {
   // [utest->req~placeholder-contract~1]
   it('gives back what it drew', () => {
     const { element, drawn } = createElement();
-    createPlaceholder('workshop').mount(element).unmount();
+    createPlaceholder('workshop').mount(element, motion).unmount();
     expect(drawn).toEqual([]);
   });
 
@@ -43,7 +47,7 @@ describe('a placeholder sheet', () => {
   it('uses what the page already holds, drawing nothing twice', () => {
     const markup = placeholderMarkup('workshop');
     const { element, drawn } = createElement([markup]);
-    const mounted = createPlaceholder('workshop').mount(element);
+    const mounted = createPlaceholder('workshop').mount(element, motion);
     expect(drawn).toEqual([markup]);
     mounted.unmount();
     expect(drawn).toEqual([]);
@@ -54,7 +58,7 @@ describe('a placeholder sheet', () => {
     for (const { id } of portfolioMap.sheets) {
       const sheetModule = await sheetRegistry[id]?.();
       const { element, drawn } = createElement();
-      sheetModule?.mount(element);
+      sheetModule?.mount(element, motion);
       expect(drawn).toEqual([placeholderMarkup(id)]);
     }
   });

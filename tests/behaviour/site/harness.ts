@@ -15,7 +15,7 @@ import { createPageTurn } from '../../../src/shell/page-turn.ts';
 import { createPinnedNote } from '../../../src/shell/pinned-note.ts';
 import { createSheetStage } from '../../../src/shell/sheet-stage.ts';
 import { createShell } from '../../../src/shell/shell.ts';
-import { prefersReducedMotion } from '../../../src/shell/turn-motion.ts';
+import { startMotion } from '../../../src/shell/start-motion.ts';
 
 /** What a test can read from the page. */
 export interface Harness {
@@ -92,14 +92,19 @@ const registry: SheetRegistry = Object.fromEntries(
 const stage = document.querySelector<HTMLElement>('#stage');
 if (stage === null) throw new Error('There is no stage on the page.');
 
+const reportFailure = (error: unknown): void => {
+  console.error(error);
+};
+const motion = startMotion(reportFailure);
 const labels = createEdgeLabels(stage);
 const shell = createShell({
   map: portfolioMap,
   registry,
   start: new URLSearchParams(location.search).get('start') ?? 'crossroads',
   createBox: createSheetStage(stage),
-  performer: createPageTurn(prefersReducedMotion),
-  notes: createPinnedNote(stage, prefersReducedMotion),
+  motion,
+  performer: createPageTurn(motion),
+  notes: createPinnedNote(stage, motion),
   random: Math.random,
   showEdges: labels.show,
   highlightEdge: labels.highlight,
@@ -109,9 +114,7 @@ const shell = createShell({
   replaceWithPage: () => {
     // No stand-in can fail.
   },
-  reportFailure: (error) => {
-    console.error(error);
-  },
+  reportFailure,
 });
 bindPageInput({ shell, stage, labelAt: labels.labelAt });
 
