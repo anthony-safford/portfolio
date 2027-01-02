@@ -6,6 +6,8 @@
  */
 import type { SheetRegistry } from '../core/contract.ts';
 import { portfolioMap } from '../core/map.ts';
+import { shellFaces } from '../tokens/fonts/faces.ts';
+import { waitForFaces } from '../tokens/fonts/load.ts';
 import { createEdgeLabels } from './edge-labels.ts';
 import { bindPageInput } from './page-input.ts';
 import { createPageTurn } from './page-turn.ts';
@@ -14,6 +16,7 @@ import { followHistory, pushAddress, replaceWithPage } from './router.ts';
 import { createSheetStage } from './sheet-stage.ts';
 import { createShell } from './shell.ts';
 import { startMotion } from './start-motion.ts';
+import { runWhenIdle } from './run-when-idle.ts';
 
 /**
  * Starts the shell resting on the sheet the page was made for.
@@ -49,6 +52,9 @@ export function startSite(registry: SheetRegistry): void {
     onTurn: pushAddress,
     replaceWithPage,
     reportFailure,
+    onFirstReady: () => {
+      runWhenIdle(() => void waitForFaces(shellFaces.whenIdle));
+    },
   });
   bindPageInput({ shell, stage, labelAt: labels.labelAt });
   followHistory(shell);

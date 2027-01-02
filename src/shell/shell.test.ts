@@ -57,6 +57,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const replaced: SheetId[] = [];
   const failures: unknown[] = [];
   const shownEdges: ShownEdges[] = [];
+  let firstReadies = 0;
   const highlights: (Direction | undefined)[] = [];
   const pinned: { edge: Direction; words: string }[] = [];
   const loads: SheetId[] = [];
@@ -175,6 +176,9 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     onTurn: (sheet) => turns.push(sheet),
     replaceWithPage: (sheet) => replaced.push(sheet),
     reportFailure: (error) => failures.push(error),
+    onFirstReady: () => {
+      firstReadies += 1;
+    },
   });
 
   const latest = (sheet: SheetId): FakeSheet => {
@@ -191,6 +195,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     replaced,
     failures,
     shownEdges,
+    firstReadies: () => firstReadies,
     highlights,
     pinned,
     loads,
@@ -233,6 +238,28 @@ describe('the sheet a visitor opens', () => {
     await settle();
     expect(world.mounted.map((fake) => fake.motion)).toEqual([motion, motion]);
     expect(world.latest('crossroads').motion).toBe(motion);
+  });
+});
+
+describe('the first sheet to be ready', () => {
+  it('is told once, however many follow', async () => {
+    const world = createWorld('workshop');
+    await settle();
+    expect(world.firstReadies()).toBe(0);
+    await world.ready('workshop');
+    world.shell.arrive('crossroads');
+    await settle();
+    await world.ready('crossroads');
+    expect(world.firstReadies()).toBe(1);
+  });
+
+  it('may be the one arrived at, if the visitor left before', async () => {
+    const world = createWorld('workshop');
+    await settle();
+    world.shell.arrive('crossroads');
+    await settle();
+    await world.ready('crossroads');
+    expect(world.firstReadies()).toBe(1);
   });
 });
 

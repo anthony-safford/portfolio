@@ -16,6 +16,8 @@ import { createPinnedNote } from '../../../src/shell/pinned-note.ts';
 import { createSheetStage } from '../../../src/shell/sheet-stage.ts';
 import { createShell } from '../../../src/shell/shell.ts';
 import { startMotion } from '../../../src/shell/start-motion.ts';
+import { sheetFaces } from '../../../src/tokens/fonts/faces.ts';
+import { waitForFaces } from '../../../src/tokens/fonts/load.ts';
 
 /** What a test can read from the page. */
 export interface Harness {
@@ -32,6 +34,9 @@ declare global {
 }
 
 const claimedPresses: SideDirection[] = [];
+const query = new URLSearchParams(location.search);
+// A sheet that waits for its faces, as it will once it is built.
+const waiting = query.get('waits');
 
 // Each stand-in has its name and one of each kind of thing a sheet may keep for
 // itself, placed over the press strips.
@@ -63,7 +68,7 @@ function mountStandIn(sheet: SheetId, element: HTMLElement): MountedSheet {
   );
 
   return {
-    ready: Promise.resolve(),
+    ready: waitForFaces(sheet === waiting ? (sheetFaces[sheet]?.faces ?? []) : []),
     unmount() {
       listening.abort();
     },
@@ -100,7 +105,7 @@ const labels = createEdgeLabels(stage);
 const shell = createShell({
   map: portfolioMap,
   registry,
-  start: new URLSearchParams(location.search).get('start') ?? 'crossroads',
+  start: query.get('start') ?? 'crossroads',
   createBox: createSheetStage(stage),
   motion,
   performer: createPageTurn(motion),

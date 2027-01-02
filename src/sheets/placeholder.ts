@@ -6,6 +6,8 @@
  */
 import type { SheetModule } from '../core/contract.ts';
 import type { SheetId } from '../core/map.ts';
+import { restingFaces, sheetFaces } from '../tokens/fonts/faces.ts';
+import { waitForFaces } from '../tokens/fonts/load.ts';
 
 const names: Readonly<Record<SheetId, string>> = {
   crossroads: 'Crossroads',
@@ -40,7 +42,8 @@ export function createPlaceholder(sheet: SheetId): SheetModule {
         element.insertAdjacentHTML('beforeend', markup);
       }
       return {
-        ready: Promise.resolve(),
+        // No face until the sheet is built, which then has its own wait.
+        ready: waitForFaces(restingFaces(sheetFaces[sheet])),
         unmount() {
           element.querySelector('[data-placeholder]')?.remove();
         },

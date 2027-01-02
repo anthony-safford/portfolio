@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { describeFonts } from './src/tokens/fonts/astro-fonts.ts';
 
 // The site is fully static (ADR 0001): no adapter, no server code.
 export default defineConfig({
@@ -9,4 +10,5 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   devToolbar: { enabled: false },
+  fonts: describeFonts(),
 });

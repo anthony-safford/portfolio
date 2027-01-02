@@ -55,7 +55,7 @@ function createCard(page: Document, edge: Direction, words: string): HTMLElement
     padding: `${units(22)} ${units(20)} ${units(18)}`,
     background: 'linear-gradient(170deg, #f6ecd2, #ead9b2)',
     color: '#3a2816',
-    font: `italic ${units(18)}/1.35 "IM Fell English", serif`,
+    font: `italic ${units(18)}/1.35 var(--font-im-fell-english)`,
     boxShadow: `inset 0 0 ${units(30)} rgb(120 80 30 / 18%)`,
     clipPath: tornEdge,
   });

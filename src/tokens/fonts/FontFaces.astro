@@ -1,0 +1,21 @@
+---
+// Declares all six families in a page's head, and preloads the faces given. Every
+// page declares them all, since a turn mounts the next sheet into the same page.
+import { Font } from 'astro:assets';
+import type { Face, FamilyId } from './faces.ts';
+
+interface Props {
+  preload: readonly Face[];
+}
+
+const { preload } = Astro.props;
+const preloadsOf = (id: FamilyId) =>
+  preload.filter(({ family }) => family === id).map(({ weight, style }) => ({ weight, style }));
+---
+
+<Font cssVariable="--font-archivo" preload={preloadsOf('archivo')} />
+<Font cssVariable="--font-jetbrains-mono" preload={preloadsOf('jetbrains-mono')} />
+<Font cssVariable="--font-im-fell-english" preload={preloadsOf('im-fell-english')} />
+<Font cssVariable="--font-im-fell-english-sc" preload={preloadsOf('im-fell-english-sc')} />
+<Font cssVariable="--font-goudy-bookletter-1911" preload={preloadsOf('goudy-bookletter-1911')} />
+<Font cssVariable="--font-source-sans-3" preload={preloadsOf('source-sans-3')} />

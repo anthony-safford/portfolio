@@ -115,6 +115,8 @@ export interface ShellOptions {
    */
   readonly replaceWithPage: (sheet: SheetId) => void;
   readonly reportFailure: (error: unknown) => void;
+  /** Hears once, when the first sheet of the visit to be ready is ready. */
+  readonly onFirstReady?: () => void;
 }
 
 /** What input and routing tell the shell. */
@@ -187,6 +189,14 @@ export function createShell(options: ShellOptions): Shell {
     });
   };
 
+  // A turn may release the first sheet before it is ready, so any sheet counts.
+  let hasBeenReady = false;
+  const tellFirstReady = (): void => {
+    if (hasBeenReady) return;
+    hasBeenReady = true;
+    options.onFirstReady?.();
+  };
+
   const holdSheet = (sheet: SheetId, onReady: () => void, onFailure: () => void): HeldSheet => {
     requested.add(sheet);
     const box = createBox();
@@ -212,7 +222,9 @@ export function createShell(options: ShellOptions): Shell {
     // can never finish, or fail, the move that replaced it.
     void load().then(
       () => {
-        if (!isReleased) onReady();
+        if (isReleased) return;
+        tellFirstReady();
+        onReady();
       },
       (error: unknown) => {
         if (isReleased) return;

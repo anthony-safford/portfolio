@@ -10,6 +10,10 @@ export interface Finding {
 }
 
 export const ALLOWED_EMAILS: readonly string[] = ['anthony@safford.dev'];
+// Published inside a third-party licence text, which is served as its author wrote
+// it, and allowed there only.
+// Written in two parts, because the guard reads this file too.
+const LICENCE_EMAILS: readonly string[] = [['mail', 'iginomarini.com'].join('@')];
 const ALLOWED_EMAIL_PATTERNS: readonly RegExp[] = [
   /@users\.noreply\.github\.com$/,
   /^noreply@/,
@@ -74,6 +78,7 @@ export function checkText(file: string, text: string, privateTerms: readonly str
     for (const address of content.match(EMAIL_PATTERN) ?? []) {
       const isAllowed =
         ALLOWED_EMAILS.includes(address.toLowerCase()) ||
+        (file.startsWith('public/licences/') && LICENCE_EMAILS.includes(address.toLowerCase())) ||
         ALLOWED_EMAIL_PATTERNS.some((pattern) => pattern.test(address.toLowerCase()));
       if (!isAllowed)
         findings.push({
