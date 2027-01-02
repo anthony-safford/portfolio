@@ -4,6 +4,8 @@ dist/
 dist-behaviour/
 .astro/
 .cloudflare/
+# published to the readme-art branch, never to main
+/roadmap.svg
 
 # test output
 coverage/
