@@ -7,12 +7,24 @@
  *
  * @packageDocumentation
  */
-import type { SheetRegistry } from '../core/contract.ts';
+import type { SheetLoader, SheetRegistry } from '../core/contract.ts';
+import type { SheetId } from '../core/map.ts';
+
+function loadPlaceholder(sheet: SheetId): SheetLoader {
+  return async () => (await import('./placeholder.ts')).createPlaceholder(sheet);
+}
 
 /**
  * The loaders for the sheets that have a module.
  *
  * @remarks
- * Empty until the placeholder sheets exist.
+ * Each is a placeholder until its sheet is built, which then changes its line.
  */
-export const sheetRegistry: SheetRegistry = {};
+export const sheetRegistry: SheetRegistry = {
+  crossroads: loadPlaceholder('crossroads'),
+  workshop: loadPlaceholder('workshop'),
+  'guild-hall': loadPlaceholder('guild-hall'),
+  exhibition: loadPlaceholder('exhibition'),
+  'drawing-room': loadPlaceholder('drawing-room'),
+  'pumping-station': loadPlaceholder('pumping-station'),
+};

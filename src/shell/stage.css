@@ -1,0 +1,22 @@
+/* A sheet's page: the 16:9 stage centred in the window, laid out before any
+   script runs. Nothing may scroll, or arrows and swipes would stop turning. */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  margin: 0;
+  background: #d6d2c4;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, 177.78dvh);
+  aspect-ratio: 16 / 9;
+}
+
+/* The sheet the page was made for, until the shell takes it over. */
+.sheet-box {
+  position: absolute;
+  inset: 0;
+  background: #f1efe8;
+}

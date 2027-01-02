@@ -103,6 +103,9 @@ const shell = createShell({
   random: Math.random,
   showEdges: labels.show,
   highlightEdge: labels.highlight,
+  onTurn: () => {
+    // The stand-in site has one address.
+  },
   replaceWithPage: () => {
     // No stand-in can fail.
   },

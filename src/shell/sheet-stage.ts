@@ -26,10 +26,10 @@ export const noShadow = '0 0 32px -4px rgb(0 0 0 / 0%)';
  *
  * @remarks
  * It clips an inner element and not the stage, so that a shadow around the stage
- * is not cut. Call it after the edge labels are in the stage, which keeps them
- * first in the tab order.
+ * is not cut. The element the page already holds for its sheet, if given, becomes
+ * the first box, so what is drawn in it stays on screen; later boxes are new.
  */
-export function createSheetStage(stage: HTMLElement): () => SheetBox {
+export function createSheetStage(stage: HTMLElement, drawn?: HTMLElement): () => SheetBox {
   const clip = document.createElement('div');
   Object.assign(clip.style, {
     position: 'absolute',
@@ -41,8 +41,10 @@ export function createSheetStage(stage: HTMLElement): () => SheetBox {
   });
   stage.append(clip);
 
+  let unclaimed = drawn;
   return () => {
-    const element = document.createElement('div');
+    const element = unclaimed ?? document.createElement('div');
+    unclaimed = undefined;
     Object.assign(element.style, {
       position: 'absolute',
       inset: '0',

@@ -59,7 +59,13 @@ export interface MountedSheet {
  * kept at the `pointerdown`. While something is lifted, it keeps the arrow keys.
  */
 export interface SheetModule {
-  /** Draws a fresh copy of the sheet into an element the shell owns. */
+  /**
+   * Draws a copy of the sheet into an element the shell owns.
+   *
+   * @remarks
+   * The first sheet of a visit is handed the element its prerendered page holds,
+   * already drawn: the sheet takes up what is there and never draws it twice.
+   */
   mount: (element: HTMLElement) => MountedSheet;
 }
 
