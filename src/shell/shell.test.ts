@@ -52,6 +52,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const replaced: SheetId[] = [];
   const failures: unknown[] = [];
   const shownEdges: ShownEdges[] = [];
+  const highlights: (Direction | undefined)[] = [];
   const pinned: { edge: Direction; words: string }[] = [];
   // The note on the stage, if any.
   let note: string | undefined;
@@ -95,7 +96,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
       watchClaimedLabels(show) {
         if (sheet !== 'exhibition') return;
         fake.relabel = show;
-        show({ west: '(NO. 3)' });
+        show({ west: 'NO. 3' });
       },
       ready: promise,
       unmount() {
@@ -157,6 +158,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     // Always the first set.
     random: () => 0,
     showEdges: (edges) => shownEdges.push(edges),
+    highlightEdge: (direction) => highlights.push(direction),
     replaceWithPage: (sheet) => replaced.push(sheet),
     reportFailure: (error) => failures.push(error),
   });
@@ -175,6 +177,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     replaced,
     failures,
     shownEdges,
+    highlights,
     pinned,
     note: () => note,
     latest,
@@ -668,6 +671,7 @@ describe('a first sheet that fails', () => {
 });
 
 describe('the edges that show a label', () => {
+  // [utest->req~label-per-edge~2]
   it('are the ones that turn, never a dead end or a spin', async () => {
     const world = await createRestingWorld('drawing-room');
     expect(world.shownEdges.at(-1)).toEqual({
@@ -676,6 +680,7 @@ describe('the edges that show a label', () => {
     });
   });
 
+  // [utest->req~label-swap-on-finish~1]
   it('change to the destination only once the turn is over', async () => {
     const world = await createRestingWorld('crossroads');
     const before = world.shownEdges.length;
@@ -687,16 +692,40 @@ describe('the edges that show a label', () => {
     world.lastPerformance().done();
     expect(world.shownEdges.at(-1)).toEqual({
       south: { kind: 'turn', destination: 'crossroads' },
-      west: { kind: 'claimed', words: '(NO. 3)' },
+      west: { kind: 'claimed', words: 'NO. 3' },
     });
+  });
+
+  // [utest->req~label-swap-on-finish~1]
+  it('change only once an arrival is over', async () => {
+    const world = await createRestingWorld('crossroads');
+    const before = world.shownEdges.length;
+    world.shell.arrive('workshop');
+    await settle();
+    expect(world.shownEdges).toHaveLength(before);
+
+    await world.ready('workshop');
+    expect(world.shownEdges.at(-1)).toEqual({
+      east: { kind: 'turn', destination: 'guild-hall' },
+      west: { kind: 'turn', destination: 'crossroads' },
+    });
+  });
+
+  it('have the leaned one marked until the leaning stops', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.5);
+    expect(world.highlights.at(-1)).toBe('east');
+
+    world.shell.press('east');
+    expect(world.highlights.at(-1)).toBeUndefined();
   });
 
   it('follow a sheet that changes its words', async () => {
     const world = await createRestingWorld('exhibition');
-    world.latest('exhibition').relabel?.({ east: '(NO. 3)' });
+    world.latest('exhibition').relabel?.({ east: 'NO. 3' });
     expect(world.shownEdges.at(-1)).toEqual({
       south: { kind: 'turn', destination: 'crossroads' },
-      east: { kind: 'claimed', words: '(NO. 3)' },
+      east: { kind: 'claimed', words: 'NO. 3' },
     });
   });
 });

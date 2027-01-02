@@ -94,7 +94,7 @@ test.describe('a mouse', () => {
   // [itest->req~input-mouse~2]
   test('turns with a click on a label', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'north' }).click();
+    await page.getByRole('button', { name: /north edge/ }).click();
     await expectResting(page, 'exhibition');
   });
 });
@@ -125,7 +125,7 @@ test.describe('what is the sheet’s own', () => {
   // [itest->req~input-sheet-control-wins~1]
   test('never takes a press from a label', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'west' }).click();
+    await page.getByRole('button', { name: /west edge/ }).click();
     await expectResting(page, 'guild-hall');
   });
 });
@@ -230,11 +230,12 @@ test.describe('the arrow keys', () => {
 
 test.describe('the keyboard', () => {
   const focused = (page: Page) => page.evaluate(() => document.activeElement?.textContent);
+  const shownLabels = (page: Page) => page.getByRole('button', { name: / edge$/ });
 
   // [itest->req~input-keyboard~2]
   test('tabs through each label that is shown, in order', async ({ page }) => {
     await open(page);
-    for (const label of ['north', 'east', 'south', 'west']) {
+    for (const label of ['(PROJECTS)', '(WORK)', '(CONTACT)', '(CONSULT)']) {
       await page.keyboard.press('Tab');
       expect(await focused(page)).toBe(label);
     }
@@ -243,16 +244,13 @@ test.describe('the keyboard', () => {
   // [itest->req~input-keyboard~2]
   test('shows no label on a spin', async ({ page }) => {
     await open(page, 'drawing-room');
-    await expect(page.getByRole('button', { name: /^(north|east|south|west)$/ })).toHaveText([
-      'north',
-      'south',
-    ]);
+    await expect(shownLabels(page)).toHaveText(['(CROSSROADS)', '(SITE)']);
   });
 
   // [itest->req~input-keyboard~2]
   test('presses the focused label with Enter', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'east' }).focus();
+    await page.getByRole('button', { name: /east edge/ }).focus();
     await page.keyboard.press('Enter');
     await expectResting(page, 'workshop');
   });
@@ -260,7 +258,7 @@ test.describe('the keyboard', () => {
   // [itest->req~input-keyboard~2]
   test('reaches a claimed edge that shows a label', async ({ page }) => {
     await open(page, 'exhibition');
-    await page.getByRole('button', { name: 'walk west' }).focus();
+    await page.getByRole('button', { name: /west edge/ }).focus();
     await page.keyboard.press('Enter');
     expect(await page.evaluate(() => window.harness.claimedPresses)).toEqual(['west']);
   });

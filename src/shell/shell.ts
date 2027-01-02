@@ -94,6 +94,8 @@ export interface ShellOptions {
   readonly random: () => number;
   /** Draws the labels, at once and again whenever the showing sheet's edges change. */
   readonly showEdges: (edges: ShownEdges) => void;
+  /** Marks the label of the edge leaned toward, and none once the leaning stops. */
+  readonly highlightEdge: (direction: Direction | undefined) => void;
   /**
    * Loads a sheet's own page in place of the current history entry.
    *
@@ -141,8 +143,8 @@ interface Move {
  * its place, since reloading the same page could repeat without end.
  */
 export function createShell(options: ShellOptions): Shell {
-  const { map, registry, createBox, performer, notes, showEdges, replaceWithPage, reportFailure } =
-    options;
+  const { map, registry, createBox, performer, notes, showEdges, highlightEdge } = options;
+  const { replaceWithPage, reportFailure } = options;
   const navigator = createNavigator(map, options.start);
   const noteChoice = createNoteChoice(options.random);
 
@@ -298,10 +300,12 @@ export function createShell(options: ShellOptions): Shell {
       isLeaning = true;
       const lean = { direction: state.direction, progress: state.progress };
       showing.lean(lean);
+      highlightEdge(state.direction);
       performer.lift({ ...lean, element: showing.box.element });
     } else if (isLeaning) {
       isLeaning = false;
       showing.lean(undefined);
+      highlightEdge(undefined);
       // A turn starts from wherever the lean left the edge.
       if (state.kind !== 'turning') performer.lower(showing.box.element);
     }

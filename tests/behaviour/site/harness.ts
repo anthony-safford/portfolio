@@ -1,10 +1,15 @@
 // Starts the real shell, input, page turn and notes over stand-in sheets, and
 // lets a test see what they did. The stand-ins give way to the real sheets as
 // they are built.
-import type { MountedSheet, SheetRegistry, SideDirection } from '../../../src/core/contract.ts';
+import type {
+  ClaimedLabels,
+  MountedSheet,
+  SheetRegistry,
+  SideDirection,
+} from '../../../src/core/contract.ts';
 import { portfolioMap, type SheetId } from '../../../src/core/map.ts';
 import type { NavigatorState } from '../../../src/core/navigator.ts';
-import { createEdgeButtons } from '../../../src/shell/edge-buttons.ts';
+import { createEdgeLabels } from '../../../src/shell/edge-labels.ts';
 import { bindPageInput } from '../../../src/shell/page-input.ts';
 import { createPageTurn } from '../../../src/shell/page-turn.ts';
 import { createPinnedNote } from '../../../src/shell/pinned-note.ts';
@@ -31,6 +36,7 @@ const claimedPresses: SideDirection[] = [];
 // Each stand-in has its name and one of each kind of thing a sheet may keep for
 // itself, placed over the press strips.
 function mountStandIn(sheet: SheetId, element: HTMLElement): MountedSheet {
+  let showLabels: ((labels: ClaimedLabels) => void) | undefined;
   element.innerHTML = `
     <h1 data-testid="name">${sheet}</h1>
     <button type="button" data-testid="control" style="position: absolute; left: 0; top: 20%; width: 120px; height: 120px">
@@ -64,12 +70,14 @@ function mountStandIn(sheet: SheetId, element: HTMLElement): MountedSheet {
     lean(lean) {
       element.dataset['lean'] = lean === undefined ? '' : lean.direction;
     },
+    // As at the two ends of the Exhibition's hall: the pressed label goes.
     pressClaimedEdge(direction) {
       claimedPresses.push(direction);
+      showLabels?.(direction === 'west' ? { east: 'NO. 1' } : { west: 'NO. 3' });
     },
-    // As at the far end of the Exhibition's hall, where one label is hidden.
     watchClaimedLabels(show) {
-      show({ west: 'walk west' });
+      showLabels = show;
+      show({ west: 'NO. 3' });
     },
   };
 }
@@ -84,7 +92,7 @@ const registry: SheetRegistry = Object.fromEntries(
 const stage = document.querySelector<HTMLElement>('#stage');
 if (stage === null) throw new Error('There is no stage on the page.');
 
-const buttons = createEdgeButtons(stage);
+const labels = createEdgeLabels(stage);
 const shell = createShell({
   map: portfolioMap,
   registry,
@@ -93,7 +101,8 @@ const shell = createShell({
   performer: createPageTurn(prefersReducedMotion),
   notes: createPinnedNote(stage, prefersReducedMotion),
   random: Math.random,
-  showEdges: buttons.show,
+  showEdges: labels.show,
+  highlightEdge: labels.highlight,
   replaceWithPage: () => {
     // No stand-in can fail.
   },
@@ -101,7 +110,7 @@ const shell = createShell({
     console.error(error);
   },
 });
-bindPageInput({ shell, stage, labelAt: buttons.labelAt });
+bindPageInput({ shell, stage, labelAt: labels.labelAt });
 
 window.harness = {
   state: () => shell.state,
