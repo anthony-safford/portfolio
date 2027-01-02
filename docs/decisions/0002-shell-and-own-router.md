@@ -43,7 +43,7 @@ The parts:
 Code depends in one direction, from the outside in:
 
 - `src/core` imports nothing from the site. It does not import the animation library, which is bound in the shell behind an interface that core defines. It also holds the types of the sheet contract, and no code for it.
-- `src/shell` imports `src/core`. It never imports `src/scene` or anything under `src/sheets`, so the registry is handed to it.
+- `src/shell` imports `src/core` and `src/tokens`. It never imports `src/scene` or anything under `src/sheets`, so the registry is handed to it.
 - `src/scene` imports only `src/core`, `src/tokens` and `src/shared`.
 - `src/shared` imports only `src/tokens`.
 - Each sheet imports `src/core`, `src/tokens`, `src/shared` and `src/scene`, and nothing from the shell or from another sheet.
@@ -56,11 +56,11 @@ The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a
 - Good, because a new sheet is a new coordinate and a new module, with no change to the shell.
 - Good, because every address works cold, and link previews show each sheet.
 - Bad, because the router, the history handling and the lazy loading are written and maintained by hand; Astro's own router is not used.
-- Bad, because the import rules above hold only if a lint check enforces them. The shell, shared and animation-library rules already have criteria; the core rule has none yet.
+- Bad, because the import rules above hold only if a lint check enforces them. The shell, core, shared and animation-library rules have criteria.
 
 ### Confirmation
 
-- Lint fails on an import that breaks the direction above (`req~shell-no-scene-imports~2`, `req~shell-registry-lazy~1`, `req~shared-imports~1`, the sheets' own import criteria and the animation-library criterion in `src/core/SPEC.md`).
+- Lint fails on an import that breaks the direction above (`req~shell-no-scene-imports~2`, `req~shell-registry-lazy~1`, `req~core-imports-nothing~1`, `req~shared-imports~1`, the sheets' own import criteria and the animation-library criterion in `src/core/SPEC.md`).
 - `req~route-addresses~1`, `req~route-prerendered-page~1`, `req~route-back-arrives~1` and `req~route-lean-prefetch~1` in `src/shell/SPEC.md` prove the router in a browser and on the built site.
 
 ## Pros and Cons of the Options
@@ -83,7 +83,8 @@ The stance toward SOLID and Clean Architecture is partial. Two ideas are kept: a
 
 ## More Information
 
-- Agreed 18 Dec 2026 (shell, own router, lazy modules plus prerender, lean prefetch, ClientRouter rejected). The dependency direction and the partial SOLID stance come from the 20 Dec spec work and were accepted on 21 Dec 2026. A "core imports nothing" criterion is the open companion decision.
+- Agreed 18 Dec 2026 (shell, own router, lazy modules plus prerender, lean prefetch, ClientRouter rejected). The dependency direction and the partial SOLID stance come from the 20 Dec spec work and were accepted on 21 Dec 2026.
 - Related: `src/core/SPEC.md` (Map and Navigator Core, Motion Core), `src/shell/SPEC.md` (Shell and Sheet Contract, Routing, URLs and Per-Sheet Prerender).
 - Amended 22 Dec 2026: the contract's types are placed in `src/core`, and the registry is added.
+- Amended 2 Jan 2027: the shell may import `src/tokens`, and the core's import rule has its criterion.
 - Supersedes nothing. ADR 0001 holds the tool that prerenders the pages.

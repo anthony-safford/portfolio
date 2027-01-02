@@ -366,19 +366,23 @@ In: the motion mode (Normal or Reduced), the shared ticker, and the animation ad
 
 ### Behaviour
 
-**Mode.** The core holds one motion mode, Normal or Reduced, and is given it as input. It never looks at the visitor's system setting itself: one small piece of the shell reads the setting and hands the mode over. If the visitor changes the setting mid-visit, the shell hands over the new mode and the core uses it from then on. Everything that moves reads its values through the core, so no renderer branches on a flag.
+**The motion object.** `createMotion` takes the token values for both modes, the mode, a frame source, an animate function and a way to report a failure, and returns one object: the mode, the values for that mode, `setMode`, `watchMode`, `join` for the ticker and `animate` for the adapter. The shell's start-up builds it once and hands it to everything that moves, sheets through `mount`. The core keeps no instance of its own, so nothing is ever used before it is set up, and a test hands in a fake. The core defines the types of the values and is handed the values.
 
-**Ticker.** One shared ticker drives every per-frame update on the site. It takes a frame source: the browser's frame callback in the page, a hand-wound one in tests. Each frame it gives every subscriber the milliseconds since the previous frame, never more than 100. A hidden tab pauses frames, so the first frame back would otherwise report a gap of minutes and fling every moving part to its end; capped, the site resumes where it left off. When nothing is subscribed it asks for no more frames.
+**Mode.** A motion object holds one motion mode, Normal or Reduced. The mode is a required argument of `createMotion`, so there is no hidden default. The core never looks at the visitor's system setting itself: one shell module reads it, passes the first mode and listens for changes. `watchMode` calls back after each change and returns the way to stop. Everything that moves reads its values through the motion object, so no renderer branches on a flag.
+
+**Ticker.** One shared ticker drives every per-frame update on the site. It takes a frame source: the browser's frame callback in the page, a hand-wound one in tests. Each frame it gives every subscriber the milliseconds since the previous frame, never more than 100; the first frame after it starts reports 0. A subscriber that joins is first called on the next frame, and one that leaves is not called again, so an unmounted sheet never hears a frame. An error from one subscriber is reported, and the others still run. A hidden tab pauses frames, so the first frame back would otherwise report a gap of minutes and fling every moving part to its end; capped, the site resumes where it left off. When nothing is subscribed it asks for no more frames.
 
 **Adapter.** Animations that need keyframes go through one thin adapter, which hides the animation library behind an interface the shell and sheets share. The core defines that interface and holds no library code; the binding to Motion (MIT, chosen because it is small and can be swapped) sits in the shell, because Motion animates page elements and the core touches no page. Nothing else imports it, and the full timeline build loads lazily per sheet only where choreography needs it. An animation reports its completion once, which is how the shell learns a turn has finished.
+
+The call is `animate(element, { keyframes, offsets, durationMs, easing }, onFinish)`, and it returns the way to cancel. `keyframes` holds one array per property, and `offsets` may be left out. `easing` is one cubic bezier, as four numbers, for the whole run, or an array with one for each step. After a finish or a cancel the element's inline styles are as they were before. A caller cancels an animation before animating the same property of the same element again, because the library stops the earlier one, keeps its pose and never reports it. There is no delay option: one animation follows another by starting when the first finishes, as the failed attempt's shake follows its strain, and cancelling covers whichever is running. The binding saves and restores the inline styles, since the library writes the final value into them; it always passes an easing, since the library's default is ease-out; it passes easings as four numbers, since a `cubic-bezier(...)` string becomes linear without a word; and it converts milliseconds to the library's seconds.
 
 ### Criteria
 
 #### The core holds a motion mode
 
-`req~motion-mode-input~1`
+`req~motion-mode-input~2`
 
-The core SHALL hold exactly one motion mode, Normal or Reduced, and SHALL take it as input.
+A motion object SHALL hold exactly one motion mode, Normal or Reduced, and SHALL be given it, both when it is created and when it changes.
 
 Covers:
 
@@ -388,9 +392,9 @@ Needs: utest
 
 #### A change of mode applies at once
 
-`req~motion-mode-live~1`
+`req~motion-mode-live~2`
 
-WHEN the motion mode changes while a sheet is showing, the core SHALL use the new mode's values from the next read, without a reload.
+WHEN the motion mode changes while a sheet is showing, the core SHALL use the new mode's values from the next read, without a reload, and SHALL tell every watcher that has not stopped.
 
 Covers:
 
@@ -400,9 +404,9 @@ Needs: utest
 
 #### Only one place reads the setting
 
-`req~motion-setting-read-once~1`
+`req~motion-setting-read-once~2`
 
-The code base SHALL read the visitor's reduced-motion system setting in exactly one place.
+The hand-written code of the site SHALL read the visitor's reduced-motion system setting in exactly one place.
 
 Covers:
 
@@ -412,9 +416,9 @@ Needs: utest
 
 #### One ticker for every frame
 
-`req~motion-single-ticker~1`
+`req~motion-single-ticker~2`
 
-WHILE any number of subscribers are running, the ticker SHALL ask its frame source for one frame per frame, and SHALL call each subscriber once per frame with the milliseconds since the previous frame.
+WHILE any number of subscribers are running, the ticker SHALL ask its frame source for one frame per frame, and SHALL call each subscriber once per frame with the milliseconds since the previous frame, or 0 on the first frame after it starts. A subscriber that joins SHALL first be called on the next frame, one that leaves SHALL NOT be called again, and an error from one SHALL be reported and SHALL NOT stop the others.
 
 Covers:
 
@@ -427,6 +431,18 @@ Needs: utest
 `req~motion-ticker-idle~1`
 
 WHEN the last subscriber leaves, the ticker SHALL stop asking for frames, and WHEN a subscriber joins again, SHALL start asking again.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### The core imports nothing from the site
+
+`req~core-imports-nothing~1`
+
+IF any file in `src/core` imports from any other part of the site, THEN the lint check SHALL fail.
 
 Covers:
 
@@ -460,9 +476,9 @@ Needs: utest
 
 #### An animation finishes once
 
-`req~motion-finish-once~1`
+`req~motion-finish-once~2`
 
-WHEN an animation started through the adapter completes, the adapter SHALL report completion exactly once, and SHALL report nothing if it was cancelled.
+WHEN an animation started through the adapter completes, the adapter SHALL report completion exactly once, and SHALL report nothing if it was cancelled. Either way it SHALL leave the element's inline styles as they were before.
 
 Covers:
 
