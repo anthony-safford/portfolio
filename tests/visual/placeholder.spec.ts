@@ -5,6 +5,8 @@ import { expect, test } from '@playwright/test';
 test.describe('placeholder page', () => {
   test('matches its baseline', async ({ page }) => {
     await page.goto('/');
+    // The labels appear once the shell has started.
+    await expect(page.getByRole('button', { name: /north edge$/ })).toBeVisible();
     await expect(page).toHaveScreenshot('placeholder.png');
   });
 });

@@ -18,7 +18,7 @@ Node is pinned in [`.node-version`](.node-version) and pnpm in `package.json`; [
 pnpm install
 pnpm dev        # the site at http://localhost:4321
 pnpm check      # every gate that runs without a browser
-pnpm behaviour  # the shell in real browsers (needs Playwright's browsers)
+pnpm behaviour  # the shell and built site in real browsers (needs Playwright's browsers)
 ```
 
 Every change passes these gates in CI before it merges:
