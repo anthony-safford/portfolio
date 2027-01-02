@@ -63,6 +63,8 @@ for (const path of paths) {
     expect(links).toHaveLength(1);
     const served = await page.request.get(links[0] ?? '');
     expect((await served.body()).equals(read('jetbrains-mono-700.woff2'))).toBe(true);
+    // The stand-in's name is in a served face too, which it does not preload.
+    await expect.poll(() => statusesOf(page, 'Goudy')).toEqual(['normal loaded']);
     // The note's italic follows in idle time, without a preload.
     await expect.poll(() => statusesOf(page, 'IM Fell English')).toContain('italic loaded');
   });
