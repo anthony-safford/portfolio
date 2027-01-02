@@ -4,7 +4,7 @@
 // against its own violation is broken, and this script fails.
 // Usage: node tools/red-proof/run.ts   (after `pnpm build` to include the size gate)
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,6 +21,15 @@ interface GateCase {
   /** Needs `pnpm build` first; skipped when dist/ is missing. */
   readonly needsBuild?: boolean;
 }
+
+const snapshotOf = (mode: string): string =>
+  readFileSync(join(rootDirectory, `src/tokens/motion-${mode}.tokens.json`), 'utf8');
+
+// The real Reduced snapshot with its edge made to lift, so only that can fail.
+const liftingReduced = snapshotOf('reduced').replace(
+  /"liftDeg": \{[^}]*"\$value": 0/,
+  (entry) => `${entry.slice(0, -1)}11`,
+);
 
 // Every planted file is named so a leftover is obvious, and is removed after.
 const cases: readonly GateCase[] = [
@@ -62,6 +71,14 @@ const cases: readonly GateCase[] = [
         '---\nparent: docs/INTENTION.md#no-such-heading\nrefs: []\n---\n# Plant\n\n`req~red-proof-parent~1`\n\nA criterion under a missing heading.\n\nCovers:\n- feat~navigation~1\n',
     },
     command: ['pnpm', 'trace'],
+  },
+  {
+    gate: 'motion tokens (travel in Reduced)',
+    plant: {
+      [`${plantFolder}/plant-tokens/motion-normal.tokens.json`]: snapshotOf('normal'),
+      [`${plantFolder}/plant-tokens/motion-reduced.tokens.json`]: liftingReduced,
+    },
+    command: ['node', 'tools/tokens/build.ts', `${plantFolder}/plant-tokens`],
   },
   {
     gate: 'public boundary (a stranger email address)',

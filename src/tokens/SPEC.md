@@ -17,7 +17,7 @@ Keep every timing, distance and angle of the site's motion in one set of named v
 
 ### Scope
 
-In: the motion token names and values, their two modes, and how they reach the page. Out: how the core uses them (`src/core`), what any motion looks like (the shell and the sheets). The tokens for a sheet's arrival effect join the table when tile work designs that effect, and the depth and ruled-line tokens are used when the scene runtime is written.
+In: the motion token names and values, their two modes, and how they reach the page. Out: how the core uses them (`src/core`), what any motion looks like (the shell and the sheets). The depth and ruled-line tokens are used when the scene runtime is written.
 
 ### Behaviour
 
