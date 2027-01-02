@@ -17,7 +17,12 @@ export interface Lean {
 /** The two edges a sheet may claim for its own use. */
 export type SideDirection = Extract<Direction, 'east' | 'west'>;
 
-/** The words for the labels on claimed edges, where an edge left out shows none. */
+/**
+ * The words for the labels on claimed edges, where an edge left out shows none.
+ *
+ * @remarks
+ * Bare words, such as `NO. 3`: the shell puts the parentheses around them.
+ */
 export type ClaimedLabels = Readonly<Partial<Record<SideDirection, string>>>;
 
 /**
