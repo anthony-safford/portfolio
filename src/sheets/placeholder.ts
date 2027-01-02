@@ -18,9 +18,10 @@ const names: Readonly<Record<SheetId, string>> = {
   'pumping-station': 'Pumping Station',
 };
 
+// A served face, so that the stand-ins read alike in every browser.
 const look =
   'position: absolute; inset: 0; display: grid; place-items: center; margin: 0; ' +
-  'font: 400 min(4vw, 7dvh) serif; color: #161513';
+  'font: 400 min(4vw, 7dvh) var(--font-goudy-bookletter-1911); color: #161513';
 
 /**
  * What a placeholder draws, for its page to hold before any script runs; throws

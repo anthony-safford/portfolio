@@ -36,7 +36,7 @@ The sealed demos load their faces from Google's font service. The site replaces 
 
 **Outlining only.** Three further families only outline lettering at build and are never shipped: Gelasio Bold Italic, the open twin of Georgia, for the Pumping Station's lettering, and Liberation Serif Regular and Carlito Regular for the Drawing Room's clock and résumé PDF. Each is under the SIL Open Font License (checked 21 Dec: Gelasio and Carlito against the Google Fonts repository's metadata, Liberation against its repository's licence file). The asset pipeline fetches them when it is built: Gelasio and Carlito from google/fonts at the commit above, and Liberation Serif, which is not there, from its own source at its own pin. It also outlines from the full upstream files of the shipped families, since the shipped Archivo has no width axis. IM Fell English italic, which the Exhibition's doodle labels are outlined from, is already among the six families.
 
-**Face lists.** The faces each part of the site uses are held as data, in three groups. Each sheet's list is marked built or not, and porting a sheet marks it built. A placeholder preloads and waits for none of its list.
+**Face lists.** The faces each part of the site uses are held as data, in three groups. Each sheet's list is marked built or not, and porting a sheet marks it built. A placeholder preloads and waits for none of its list. It does set its name in Goudy Bookletter 1911, so that the stand-in pages read alike in every browser.
 
 | Group     | Faces                                                                           |
 | --------- | ------------------------------------------------------------------------------- |
