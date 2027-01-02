@@ -9,18 +9,52 @@
  * @packageDocumentation
  */
 import type { Direction } from '../core/map.ts';
+import type { AnimationRun, Bezier, Motion, MotionValues } from '../core/motion.ts';
 import { blankPaper, leafShadow, noShadow } from './sheet-stage.ts';
 import type { Performer } from './shell.ts';
-import { turnMotion } from './turn-motion.ts';
 
 /** The edge held up by a lean. */
 interface Lift {
   readonly element: HTMLElement;
   readonly direction: Direction;
   readonly progress: number;
-  /** Whether reduced motion was asked for when the lean began. */
-  readonly isStill: boolean;
+  /** The values as the lean began, which it keeps until it ends. */
+  readonly values: MotionValues;
 }
+
+/** Where an animation goes, apart from its time and easing. */
+type Path = Pick<AnimationRun, 'keyframes' | 'offsets'>;
+
+// How dark the sheet beneath starts, from 0 to 1.
+const shade = 0.38;
+// How far a spinning sheet dims where there is no leaf to turn.
+const dipOpacity = 0.6;
+// The viewer's distance from the leaf, as a multiple of the stage's longer side.
+const perspective = 2.4;
+// Each step of the strain at a dead end: how far through it, from 0 to 1, and
+// the lift there in degrees.
+const strain = [
+  [0, 0],
+  [0.1, 16],
+  [0.2, 0],
+  [0.32, 44],
+  [0.37, 39],
+  [0.41, 45],
+  [0.45, 39],
+  [0.49, 43],
+  [0.62, 0],
+  [0.69, 10],
+  [0.75, 0],
+  [0.8, 4],
+  [0.84, 0],
+  [1, 0],
+] as const;
+// A step lifted further than this many degrees eases as a fall, the rest as a push.
+const fallAboveDeg = 20;
+// The head shake, in pixels to one side, with a degree of tilt for every eight.
+const shake = [0, -10, 9, -6, 4, -2, 0];
+// For the flash, which holds still, so any easing would do.
+const steady: Bezier = [0, 0, 1, 1];
 
 // Each edge swings about the opposite one.
 const hinges: Readonly<Record<Direction, string>> = {
@@ -41,8 +75,8 @@ const viewpoints: Readonly<Record<Direction, string>> = {
 
 const centre = '50% 50%';
 
-// The red line shown inside the pressed edge. A stand-in until the motion tokens
-// bring the stage's accent.
+// The red line shown inside the pressed edge. A stand-in until Design Tokens in
+// Code brings the colour.
 const flashLines: Readonly<Record<Direction, string>> = {
   north: 'inset 0 3px 0 #a8392b',
   east: 'inset -3px 0 0 #a8392b',
@@ -59,56 +93,44 @@ function swing(direction: Direction, degrees: number): string {
   }[direction];
 }
 
+const liftedBy = ({ values, progress }: Lift): number => values.lean.liftDeg * progress;
+
 // A spin turns about the centre line, so a sheet already lifted about a side
 // edge is written as shifted there and back, and the shift eases away.
-function spinFrames(direction: Direction, lifted: number): Keyframe[] {
+function spinPath(direction: Direction, lifted: number): Path {
   const end = direction === 'east' ? -1 : 1;
   const frame = (shift: number, degrees: number): string =>
     `translateX(${String(shift)}%) rotateY(${String(degrees)}deg) translateX(${String(-shift)}%)`;
-  if (lifted === 0) return [{ transform: frame(0, 0) }, { transform: frame(0, end * 360) }];
-  return [
-    { transform: frame(end * 50, end * lifted) },
-    { transform: frame(0, end * 90), offset: 0.25 },
-    { transform: frame(0, end * 360) },
-  ];
+  if (lifted === 0) return { keyframes: { transform: [frame(0, 0), frame(0, end * 360)] } };
+  return {
+    keyframes: {
+      transform: [frame(end * 50, end * lifted), frame(0, end * 90), frame(0, end * 360)],
+    },
+    offsets: [0, 0.25, 1],
+  };
+}
+
+// The leaf swings over from wherever the lean left it.
+function turnPath(direction: Direction, lifted: number): Path {
+  return {
+    keyframes: {
+      transform: [swing(direction, lifted), swing(direction, 90), swing(direction, 180)],
+      // Landed past the hinge, its shadow would still fall on the stage.
+      boxShadow: [leafShadow, leafShadow, noShadow],
+    },
+    offsets: [0, 0.5, 1],
+  };
 }
 
 // Shows a layer between two points of the way round, with no fade at either.
-function showBetween(from: number, to: number): Keyframe[] {
-  return [
-    { opacity: 0, offset: 0 },
-    { opacity: 0, offset: from },
-    { opacity: 1, offset: from },
-    { opacity: 1, offset: to },
-    { opacity: 0, offset: to },
-    { opacity: 0, offset: 1 },
-  ];
+function showBetween(from: number, to: number): Path {
+  return { keyframes: { opacity: [0, 0, 1, 1, 0, 0] }, offsets: [0, from, from, to, to, 1] };
 }
 
 function setViewpoint(parent: HTMLElement, viewpoint: string): void {
   const longer = Math.max(parent.clientWidth, parent.clientHeight);
-  parent.style.perspective = `${String(turnMotion.perspective * longer)}px`;
+  parent.style.perspective = `${String(perspective * longer)}px`;
   parent.style.perspectiveOrigin = viewpoint;
-}
-
-// The sheet strains up toward the pressed edge a few times and gives up.
-function strainFrames(direction: Direction): Keyframe[] {
-  const { strain, fallAboveDeg, fallEasing, pushEasing } = turnMotion.refuse;
-  const transformOrigin = hinges[direction];
-  return strain.map(([offset, degrees]) => ({
-    offset,
-    transform: swing(direction, degrees),
-    transformOrigin,
-    easing: degrees > fallAboveDeg ? fallEasing : pushEasing,
-  }));
-}
-
-// Then shakes its head.
-function shakeFrames(): Keyframe[] {
-  return turnMotion.refuse.shake.map((pixels) => ({
-    transform: `translateX(${String(pixels)}px) rotate(${String(pixels / 8)}deg)`,
-    transformOrigin: centre,
-  }));
 }
 
 // A layer added beside the sheets, and takes away again.
@@ -133,47 +155,33 @@ function restyle(element: HTMLElement, styles: TurnStyles): () => void {
   };
 }
 
-// Reports once when an animation has run its course, clearing up first, and
-// returns the way to clear up without reporting.
-function report(last: Animation, clear: () => void, done: () => void): () => void {
-  let isCancelled = false;
-  void last.finished.then(
-    () => {
-      if (isCancelled) return;
-      clear();
-      done();
-    },
-    () => {
-      // Cancelling rejects this, and a move cut short has nothing to report.
-    },
-  );
-  return () => {
-    isCancelled = true;
-    clear();
-  };
-}
-
-/** Starts a performer that asks about reduced motion as each lean, turn and refusal begins. */
-export function createPageTurn(isReducedMotion: () => boolean): Performer {
+/** Starts a performer that takes the values as each lean, turn and refusal begins. */
+export function createPageTurn(motion: Motion): Performer {
   let lifted: Lift | undefined;
-  let falling: Animation | undefined;
+  let falling: (() => void) | undefined;
 
-  const hold = ({ element, direction, progress }: Lift): void => {
+  const hold = (lift: Lift): void => {
+    const { element, direction } = lift;
     if (element.parentElement !== null) {
       setViewpoint(element.parentElement, viewpoints[direction]);
     }
     element.style.transformOrigin = hinges[direction];
-    element.style.transform =
-      progress === 0 ? '' : swing(direction, turnMotion.lean.liftDeg * progress);
+    const degrees = liftedBy(lift);
+    element.style.transform = degrees === 0 ? '' : swing(direction, degrees);
+  };
+
+  const stopFalling = (): void => {
+    falling?.();
+    falling = undefined;
   };
 
   return {
     lift({ element, direction, progress }) {
-      const isStill = lifted?.element === element ? lifted.isStill : isReducedMotion();
-      const next: Lift = { element, direction, progress, isStill };
-      falling?.cancel();
-      falling = undefined;
-      if (isStill) {
+      const values = lifted?.element === element ? lifted.values : motion.values;
+      const next: Lift = { element, direction, progress, values };
+      stopFalling();
+      // Where nothing lifts, nothing is written.
+      if (values.lean.liftDeg === 0) {
         lifted = next;
         return;
       }
@@ -194,164 +202,168 @@ export function createPageTurn(isReducedMotion: () => boolean): Performer {
 
     lower(element) {
       if (lifted?.element !== element) return;
-      const { direction, progress, isStill } = lifted;
+      const { direction, values } = lifted;
+      const degrees = liftedBy(lifted);
       lifted = undefined;
       element.style.transform = '';
-      if (isStill || progress === 0) return;
-      const transformOrigin = hinges[direction];
-      falling = element.animate(
-        [
-          {
-            transform: swing(direction, turnMotion.lean.liftDeg * progress),
-            transformOrigin,
-          },
-          { transform: swing(direction, 0), transformOrigin },
-        ],
-        { duration: turnMotion.lean.releaseMs, easing: turnMotion.lean.releaseEasing },
-      );
+      if (degrees === 0) return;
+      falling = motion.animate(element, {
+        keyframes: { transform: [swing(direction, degrees), swing(direction, 0)] },
+        durationMs: values.lean.releaseMs,
+        easing: values.lean.releaseEasing,
+      });
     },
 
     turn({ direction, leaving, arriving }, done) {
+      const { values } = motion;
       const isSpin = leaving === arriving;
       const liftedDegrees =
-        lifted?.element === leaving && lifted.direction === direction && !lifted.isStill
-          ? turnMotion.lean.liftDeg * lifted.progress
-          : 0;
+        lifted?.element === leaving && lifted.direction === direction ? liftedBy(lifted) : 0;
       lifted = undefined;
-      falling?.cancel();
-      falling = undefined;
+      stopFalling();
       leaving.style.transform = '';
 
       const parent = leaving.parentElement;
-      const animations: Animation[] = [];
+      const cancels: (() => void)[] = [];
       const undo: (() => void)[] = [];
-      let leaf: Animation;
+      const clear = (): void => {
+        for (const cancel of cancels) cancel();
+        for (const restore of undo) restore();
+      };
+      const land = (): void => {
+        clear();
+        done();
+      };
 
       if (!isSpin) undo.push(restyle(arriving, { visibility: 'visible', zIndex: '0' }));
 
-      if (isReducedMotion()) {
+      if (values.turn.durationMs === 0) {
         undo.push(restyle(leaving, { zIndex: '2' }));
-        const opacities = isSpin ? [1, turnMotion.spin.dipOpacity, 1] : [1, 0];
-        leaf = leaving.animate(
-          opacities.map((opacity) => ({ opacity })),
-          {
-            duration: turnMotion.travel.fadeMs,
-            easing: turnMotion.travel.easing,
-            fill: 'forwards',
-          },
+        const { fadeMs, easing } = values.travel;
+        const opacity = isSpin ? [1, dipOpacity, 1] : [1, 0];
+        cancels.push(
+          motion.animate(leaving, { keyframes: { opacity }, durationMs: fadeMs, easing }, land),
         );
-      } else {
-        const { durationMs, easing, shade, shadeEasing } = turnMotion.turn;
-        const timing: KeyframeAnimationOptions = { duration: durationMs, easing, fill: 'forwards' };
-        const transformOrigin = isSpin ? centre : hinges[direction];
-        const frames = isSpin
-          ? spinFrames(direction, liftedDegrees)
-          : [
-              { transform: swing(direction, liftedDegrees), boxShadow: leafShadow },
-              { transform: swing(direction, 90), boxShadow: leafShadow, offset: 0.5 },
-              // Landed past the hinge, its shadow would still fall on the stage.
-              { transform: swing(direction, 180), boxShadow: noShadow },
-            ];
-
-        const shadow = createLayer(leaving, { zIndex: '1', background: '#000', opacity: '0' });
-        // The reverse of the leaf: it lies over the leaf, moves as it does, and
-        // shows while the leaf faces away. Timed by hand, since not every engine
-        // hides a face that has turned away.
-        const reverse = createLayer(leaving, {
-          zIndex: '3',
-          background: blankPaper,
-          boxShadow: leafShadow,
-          opacity: '0',
-          transformOrigin,
-        });
-        undo.push(
-          () => {
-            shadow.remove();
-            reverse.remove();
-          },
-          restyle(leaving, { zIndex: '2', transformOrigin }),
-        );
-
-        if (parent !== null) {
-          setViewpoint(parent, isSpin ? centre : viewpoints[direction]);
-          // A lifted sheet was seen from its edge, so the view slides to the middle.
-          if (isSpin && liftedDegrees !== 0) {
-            animations.push(
-              parent.animate(
-                [
-                  { perspectiveOrigin: viewpoints[direction] },
-                  { perspectiveOrigin: centre, offset: 0.25 },
-                  { perspectiveOrigin: centre },
-                ],
-                timing,
-              ),
-            );
-          }
-        }
-
-        leaf = leaving.animate(frames, timing);
-        animations.push(
-          reverse.animate(frames, timing),
-          reverse.animate(isSpin ? showBetween(0.25, 0.75) : showBetween(0.5, 1), timing),
-          shadow.animate([{ opacity: shade }, { opacity: 0 }], {
-            ...timing,
-            easing: shadeEasing,
-          }),
-        );
+        return clear;
       }
-      animations.push(leaf);
 
-      return report(
-        leaf,
+      const { durationMs, easing, shadeEasing } = values.turn;
+      const timing = { durationMs, easing };
+      const transformOrigin = isSpin ? centre : hinges[direction];
+      const path = isSpin ? spinPath(direction, liftedDegrees) : turnPath(direction, liftedDegrees);
+
+      const shadow = createLayer(leaving, { zIndex: '1', background: '#000', opacity: '0' });
+      // The reverse of the leaf: it lies over the leaf, moves as it does, and
+      // shows while the leaf faces away. Timed by hand, since not every engine
+      // hides a face that has turned away.
+      const reverse = createLayer(leaving, {
+        zIndex: '3',
+        background: blankPaper,
+        boxShadow: leafShadow,
+        opacity: '0',
+        transformOrigin,
+      });
+      undo.push(
         () => {
-          for (const animation of animations) animation.cancel();
-          for (const restore of undo) restore();
+          shadow.remove();
+          reverse.remove();
         },
-        done,
+        restyle(leaving, { zIndex: '2', transformOrigin }),
       );
+
+      if (parent !== null) {
+        setViewpoint(parent, isSpin ? centre : viewpoints[direction]);
+        // A lifted sheet was seen from its edge, so the view slides to the middle.
+        if (isSpin && liftedDegrees !== 0) {
+          cancels.push(
+            motion.animate(parent, {
+              keyframes: { perspectiveOrigin: [viewpoints[direction], centre, centre] },
+              offsets: [0, 0.25, 1],
+              ...timing,
+            }),
+          );
+        }
+      }
+
+      const showing = isSpin ? showBetween(0.25, 0.75) : showBetween(0.5, 1);
+      cancels.push(
+        motion.animate(leaving, { ...path, ...timing }, land),
+        motion.animate(reverse, { ...path, ...timing }),
+        motion.animate(reverse, { ...showing, ...timing }),
+        motion.animate(shadow, {
+          keyframes: { opacity: [shade, 0] },
+          durationMs,
+          easing: shadeEasing,
+        }),
+      );
+      return clear;
     },
 
     refuse({ direction, element }, done) {
+      const { refuse } = motion.values;
       // A lean toward another edge may still be falling back.
       lifted = undefined;
-      falling?.cancel();
-      falling = undefined;
+      stopFalling();
       element.style.transform = '';
 
-      if (isReducedMotion()) {
+      if (refuse.strainMs === 0) {
         const line = createLayer(element, { zIndex: '1', boxShadow: flashLines[direction] });
         line.dataset['flash'] = direction;
-        const flash = line.animate([{ opacity: 1 }, { opacity: 1 }], {
-          duration: turnMotion.refuse.flashMs,
-        });
-        return report(
-          flash,
+        const cancel = motion.animate(
+          line,
+          { keyframes: { opacity: [1, 1] }, durationMs: refuse.flashMs, easing: steady },
           () => {
-            flash.cancel();
             line.remove();
+            done();
           },
-          done,
         );
+        return () => {
+          cancel();
+          line.remove();
+        };
       }
 
       if (element.parentElement !== null) {
         setViewpoint(element.parentElement, viewpoints[direction]);
       }
-      const { strainMs, shakeMs, shakeEasing } = turnMotion.refuse;
-      const strain = element.animate(strainFrames(direction), { duration: strainMs });
-      const shake = element.animate(shakeFrames(), {
-        delay: strainMs,
-        duration: shakeMs,
-        easing: shakeEasing,
-      });
-      return report(
-        shake,
-        () => {
-          strain.cancel();
-          shake.cancel();
+      // The sheet strains up toward the pressed edge a few times and gives up,
+      // then shakes its head about its centre.
+      const restore = restyle(element, { transformOrigin: hinges[direction] });
+      const shakeHead = (): void => {
+        element.style.transformOrigin = centre;
+        cancel = motion.animate(
+          element,
+          {
+            keyframes: {
+              transform: shake.map(
+                (pixels) => `translateX(${String(pixels)}px) rotate(${String(pixels / 8)}deg)`,
+              ),
+            },
+            durationMs: refuse.shakeMs,
+            easing: refuse.shakeEasing,
+          },
+          () => {
+            restore();
+            done();
+          },
+        );
+      };
+      let cancel = motion.animate(
+        element,
+        {
+          keyframes: { transform: strain.map(([, degrees]) => swing(direction, degrees)) },
+          offsets: strain.map(([offset]) => offset),
+          durationMs: refuse.strainMs,
+          easing: strain
+            .slice(0, -1)
+            .map(([, degrees]) => (degrees > fallAboveDeg ? refuse.fallEasing : refuse.pushEasing)),
         },
-        done,
+        shakeHead,
       );
+      return () => {
+        cancel();
+        restore();
+      };
     },
   };
 }

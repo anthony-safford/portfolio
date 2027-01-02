@@ -23,6 +23,7 @@ import {
   type SheetId,
   type SheetMap,
 } from '../core/map.ts';
+import type { Motion } from '../core/motion.ts';
 import { createNavigator, type NavigatorState } from '../core/navigator.ts';
 import { createNoteChoice } from './note-choice.ts';
 
@@ -89,6 +90,8 @@ export interface ShellOptions {
   readonly start: SheetId;
   readonly createBox: () => SheetBox;
   readonly performer: Performer;
+  /** Handed to each sheet as it is mounted. */
+  readonly motion: Motion;
   readonly notes: Notes;
   /** Picks among the sets of notes: a number from 0 up to but not including 1. */
   readonly random: () => number;
@@ -152,6 +155,7 @@ interface Move {
  */
 export function createShell(options: ShellOptions): Shell {
   const { map, registry, createBox, performer, notes, showEdges, highlightEdge } = options;
+  const { motion } = options;
   const { onTurn, replaceWithPage, reportFailure } = options;
   const navigator = createNavigator(map, options.start);
   const noteChoice = createNoteChoice(options.random);
@@ -195,7 +199,7 @@ export function createShell(options: ShellOptions): Shell {
       const sheetModule = await loader();
       // A sheet released while its module was on the way is never mounted.
       if (isReleased) return;
-      mounted = sheetModule.mount(box.element);
+      mounted = sheetModule.mount(box.element, motion);
       mounted.watchClaimedLabels?.((labels) => {
         held.claimedLabels = labels;
         // A sheet that is not showing keeps its words until it is.

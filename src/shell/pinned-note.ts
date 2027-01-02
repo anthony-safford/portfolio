@@ -10,11 +10,15 @@
  * @packageDocumentation
  */
 import type { Direction } from '../core/map.ts';
+import type { AnimationRun, Motion, MotionValues } from '../core/motion.ts';
 import type { Notes } from './shell.ts';
-import { turnMotion } from './turn-motion.ts';
 
 // The visible stage is this many units wide.
 const stageUnitsWide = 1509.43;
+
+// When the note is fully in, and when it starts to leave, as parts of its life.
+const inBy = 0.06;
+const outFrom = 0.9;
 
 function units(count: number): string {
   return `${((count * 100) / stageUnitsWide).toFixed(3)}cqw`;
@@ -73,25 +77,27 @@ function createCard(page: Document, edge: Direction, words: string): HTMLElement
   return card;
 }
 
-// Under reduced motion it fades where it lies, with no drift.
-function lifeFrames(isStill: boolean): Keyframe[] {
-  const { easing, inBy, outFrom, enterRise, enterScale, exitDrop } = turnMotion.note;
-  const moved = (transform: string): Keyframe => (isStill ? {} : { transform });
-  const frames = [
-    {
-      offset: 0,
-      opacity: 0,
-      ...moved(`translateY(${units(-enterRise)}) scale(${String(enterScale)})`),
-    },
-    { offset: inBy, opacity: 1, ...moved('none') },
-    { offset: outFrom, opacity: 1, ...moved('none') },
-    { offset: 1, opacity: 0, ...moved(`translateY(${units(exitDrop)})`) },
+// Where the values leave it at rest, it fades where it lies, with no transform.
+function lifeRun(note: MotionValues['note']): AnimationRun {
+  const { lifeMs, easing, enterRiseUnits, enterScale, exitDropUnits } = note;
+  const isDrifting = enterRiseUnits !== 0 || enterScale !== 1 || exitDropUnits !== 0;
+  const transform = [
+    `translateY(${units(-enterRiseUnits)}) scale(${String(enterScale)})`,
+    'none',
+    'none',
+    `translateY(${units(exitDropUnits)})`,
   ];
-  return frames.map((frame) => ({ ...frame, easing }));
+  return {
+    keyframes: { opacity: [0, 1, 1, 0], ...(isDrifting ? { transform } : {}) },
+    offsets: [0, inBy, outFrom, 1],
+    durationMs: lifeMs,
+    // Each step eases on its own, so the marks stay where they are.
+    easing: [easing, easing, easing],
+  };
 }
 
-/** Puts the place for the note in the stage, and asks about reduced motion at each pin. */
-export function createPinnedNote(stage: HTMLElement, isReducedMotion: () => boolean): Notes {
+/** Puts the place for the note in the stage, and takes the values at each pin. */
+export function createPinnedNote(stage: HTMLElement, motion: Motion): Notes {
   const page = stage.ownerDocument;
   // Always in the page, so that a screen reader hears what is put into it.
   const holder = page.createElement('div');
@@ -106,9 +112,10 @@ export function createPinnedNote(stage: HTMLElement, isReducedMotion: () => bool
   });
   stage.append(holder);
 
-  let shown: HTMLElement | undefined;
+  let shown: { readonly card: HTMLElement; readonly cancel: () => void } | undefined;
   const clear = (): void => {
-    shown?.remove();
+    shown?.cancel();
+    shown?.card.remove();
     shown = undefined;
   };
 
@@ -118,13 +125,11 @@ export function createPinnedNote(stage: HTMLElement, isReducedMotion: () => bool
     pin({ edge, words }) {
       clear();
       const card = createCard(page, edge, words);
-      shown = card;
       holder.append(card);
-      void card
-        .animate(lifeFrames(isReducedMotion()), { duration: turnMotion.note.lifeMs })
-        .finished.then(() => {
-          card.remove();
-        });
+      const cancel = motion.animate(card, lifeRun(motion.values.note), () => {
+        card.remove();
+      });
+      shown = { card, cancel };
     },
   };
 }

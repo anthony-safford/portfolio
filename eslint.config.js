@@ -20,6 +20,28 @@ const notAbbreviated = { regex: bannedAbbreviations, match: false };
 // (ADR 0002). Type imports count too.
 const shellReach = 'The shell reaches sheets only through the registry it is handed.';
 const sheetOrScene = String.raw`(^|\u002F)(scene|sheets)(\u002F|$)`;
+// The animation library has one door: the adapter's binding in the shell.
+const oneDoor = 'Only src/shell/animate.ts imports the animation library.';
+const animationLibrary = String.raw`^(motion|framer-motion|motion-dom)($|\u002F)`;
+// The core imports nothing from the rest of the site (ADR 0002).
+const coreAlone = 'The core imports nothing from the rest of the site.';
+const outsideCore = String.raw`^(\.\u002F)*\.\.($|\u002F)|^\u002F`;
+
+// Flat config replaces a rule's options instead of adding to them, so each block
+// below lists every pattern and selector that holds for its files.
+const noLibraryImport = { regex: animationLibrary, message: oneDoor };
+const noLibrarySyntax = [
+  { selector: `ImportExpression[source.value=/${animationLibrary}/]`, message: oneDoor },
+  { selector: `TSImportType Literal[value=/${animationLibrary}/]`, message: oneDoor },
+];
+const noSheetImport = { regex: sheetOrScene, message: shellReach };
+const noSheetSyntax = [
+  { selector: `ImportExpression[source.value=/${sheetOrScene}/]`, message: shellReach },
+  // A computed path could not be checked.
+  { selector: "ImportExpression[source.type!='Literal']", message: shellReach },
+  { selector: `TSImportType Literal[value=/${sheetOrScene}/]`, message: shellReach },
+];
+
 // A static import in the registry would put that sheet in the first script a
 // visitor downloads.
 const lazyOnly = 'The registry imports sheets lazily: import() for code, import type for types.';
@@ -141,19 +163,41 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/shell/**/*.{ts,astro}'],
+    files: ['**/*.{ts,js,astro}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [noLibraryImport] }],
+      'no-restricted-syntax': ['error', ...noLibrarySyntax],
+    },
+  },
+  {
+    files: ['src/core/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [{ regex: sheetOrScene, message: shellReach }] },
+        { patterns: [noLibraryImport, { regex: outsideCore, message: coreAlone }] },
       ],
       'no-restricted-syntax': [
         'error',
-        { selector: `ImportExpression[source.value=/${sheetOrScene}/]`, message: shellReach },
-        // A computed path could not be checked.
-        { selector: "ImportExpression[source.type!='Literal']", message: shellReach },
-        { selector: `TSImportType Literal[value=/${sheetOrScene}/]`, message: shellReach },
+        ...noLibrarySyntax,
+        { selector: `ImportExpression[source.value=/${outsideCore}/]`, message: coreAlone },
+        { selector: "ImportExpression[source.type!='Literal']", message: coreAlone },
+        { selector: `TSImportType Literal[value=/${outsideCore}/]`, message: coreAlone },
       ],
+    },
+  },
+  {
+    files: ['src/shell/**/*.{ts,astro}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [noSheetImport, noLibraryImport] }],
+      'no-restricted-syntax': ['error', ...noSheetSyntax, ...noLibrarySyntax],
+    },
+  },
+  {
+    // The binding, which is the one door.
+    files: ['src/shell/animate.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [noSheetImport] }],
+      'no-restricted-syntax': ['error', ...noSheetSyntax],
     },
   },
   {
@@ -164,6 +208,7 @@ export default defineConfig(
         { selector: "ImportDeclaration[importKind!='type']", message: lazyOnly },
         { selector: "ExportAllDeclaration[exportKind!='type']", message: lazyOnly },
         { selector: "ExportNamedDeclaration[source][exportKind!='type']", message: lazyOnly },
+        ...noLibrarySyntax,
       ],
     },
   },

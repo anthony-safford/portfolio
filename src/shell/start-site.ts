@@ -1,6 +1,6 @@
 /**
- * Starts the shell on a sheet's page: its labels, input, page turn, notes and
- * router.
+ * Starts the shell on a sheet's page: its motion, labels, input, page turn,
+ * notes and router.
  *
  * @packageDocumentation
  */
@@ -13,7 +13,7 @@ import { createPinnedNote } from './pinned-note.ts';
 import { followHistory, pushAddress, replaceWithPage } from './router.ts';
 import { createSheetStage } from './sheet-stage.ts';
 import { createShell } from './shell.ts';
-import { prefersReducedMotion } from './turn-motion.ts';
+import { startMotion } from './start-motion.ts';
 
 /**
  * Starts the shell resting on the sheet the page was made for.
@@ -30,22 +30,25 @@ export function startSite(registry: SheetRegistry): void {
     throw new Error('The page holds no stage with a sheet.');
   }
 
+  const reportFailure = (error: unknown): void => {
+    console.error(error);
+  };
+  const motion = startMotion(reportFailure);
   const labels = createEdgeLabels(stage);
   const shell = createShell({
     map: portfolioMap,
     registry,
     start,
     createBox: createSheetStage(stage, firstBox),
-    performer: createPageTurn(prefersReducedMotion),
-    notes: createPinnedNote(stage, prefersReducedMotion),
+    motion,
+    performer: createPageTurn(motion),
+    notes: createPinnedNote(stage, motion),
     random: Math.random,
     showEdges: labels.show,
     highlightEdge: labels.highlight,
     onTurn: pushAddress,
     replaceWithPage,
-    reportFailure: (error) => {
-      console.error(error);
-    },
+    reportFailure,
   });
   bindPageInput({ shell, stage, labelAt: labels.labelAt });
   followHistory(shell);

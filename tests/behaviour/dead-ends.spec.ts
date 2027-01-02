@@ -22,6 +22,13 @@ const expectResting = (page: Page, sheet: string) =>
 
 const animationsOn = (leaf: Locator) => leaf.evaluate((element) => element.getAnimations().length);
 
+// Where the sheet's first animation ends up, which tells the shake from the strain.
+const lastTransformOf = (leaf: Locator) =>
+  leaf.evaluate((element) => {
+    const effect = element.getAnimations()[0]?.effect as KeyframeEffect | undefined;
+    return String(effect?.getKeyframes().at(1)?.['transform']);
+  });
+
 // Holds every animation at one moment, once the sheet has started to move.
 async function holdAt(page: Page, leaf: Locator, milliseconds: number): Promise<void> {
   await expect.poll(() => animationsOn(leaf)).toBeGreaterThan(0);
@@ -64,8 +71,13 @@ test.describe('a dead end', () => {
       expect(strained.m23 * sign).toBeCloseTo(Math.sin((44 * Math.PI) / 180), 2);
       await expect(page.getByTestId('name')).toHaveCount(1);
 
-      // Then the head shake, flat, about the centre.
-      await holdAt(page, leaf, 1545);
+      // Then the head shake, flat, about the centre. It starts when the strain
+      // has finished.
+      await leaf.evaluate((element) => {
+        for (const animation of element.getAnimations()) animation.finish();
+      });
+      await expect.poll(() => lastTransformOf(leaf)).toContain('translateX');
+      await holdAt(page, leaf, 45);
       const shaking = await shapeOf(leaf);
       expect(shaking.origin).toBe('800px 450px');
       expect(shaking.m23).toBe(0);

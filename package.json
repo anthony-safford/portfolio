@@ -32,7 +32,8 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "motion": "^15.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

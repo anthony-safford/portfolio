@@ -7,6 +7,7 @@
  * @packageDocumentation
  */
 import type { Direction, SheetId } from './map.ts';
+import type { Motion } from './motion.ts';
 
 /** The edge a visitor is leaning toward, and how far, from 0 to 1. */
 export interface Lean {
@@ -65,8 +66,10 @@ export interface SheetModule {
    * @remarks
    * The first sheet of a visit is handed the element its prerendered page holds,
    * already drawn: the sheet takes up what is there and never draws it twice.
+   * Everything the sheet moves takes its values, frames and animations from
+   * `motion`, and the sheet gives back what it joins or watches.
    */
-  mount: (element: HTMLElement) => MountedSheet;
+  mount: (element: HTMLElement, motion: Motion) => MountedSheet;
 }
 
 /** Fetches one sheet's module when it is first needed. */

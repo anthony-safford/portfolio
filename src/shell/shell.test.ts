@@ -7,6 +7,7 @@ import type {
   SideDirection,
 } from '../core/contract.ts';
 import { portfolioMap, type Direction, type SheetId } from '../core/map.ts';
+import type { Motion } from '../core/motion.ts';
 import { deadEndNoteSets, rowSpinNotes } from '../data/dead-end-notes.ts';
 import {
   createShell,
@@ -19,6 +20,7 @@ import {
 interface FakeSheet {
   readonly sheet: SheetId;
   readonly box: FakeBox;
+  readonly motion: Motion;
   readonly leans: (Lean | undefined)[];
   readonly claimedPresses: SideDirection[];
   isUnmounted: boolean;
@@ -38,6 +40,9 @@ interface Performance {
   isCancelled: boolean;
   done: () => void;
 }
+
+// The shell only hands it on, so nothing of it is used.
+const motion = {} as Motion;
 
 // Lets every pending load and ready report run.
 const settle = (): Promise<void> =>
@@ -75,13 +80,14 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     return box;
   };
 
-  const mount = (sheet: SheetId, element: HTMLElement): MountedSheet => {
+  const mount = (sheet: SheetId, element: HTMLElement, handed: Motion): MountedSheet => {
     const box = boxes.find((candidate) => candidate.element === element);
     if (box === undefined) throw new Error('Mounted outside a box.');
     const { promise, resolve, reject } = Promise.withResolvers<undefined>();
     const fake: FakeSheet = {
       sheet,
       box,
+      motion: handed,
       leans: [],
       claimedPresses: [],
       isUnmounted: false,
@@ -120,7 +126,9 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
         loads.push(id);
         return unloadable.includes(id)
           ? Promise.reject(new Error(`${id} did not arrive`))
-          : Promise.resolve({ mount: (element: HTMLElement) => mount(id, element) });
+          : Promise.resolve({
+              mount: (element: HTMLElement, handed: Motion) => mount(id, element, handed),
+            });
       },
     ]),
   );
@@ -150,6 +158,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     start,
     createBox,
     performer,
+    motion,
     notes: {
       pin: (next) => {
         pinned.push(next);
@@ -216,6 +225,14 @@ describe('the sheet a visitor opens', () => {
     expect(world.stillMounted()).toEqual(['workshop']);
     expect(world.latest('workshop').box.isShown).toBe(true);
     expect(world.performances).toEqual([]);
+  });
+
+  it('is handed the motion object as it mounts, as every sheet after it is', async () => {
+    const world = await createRestingWorld('workshop');
+    world.shell.arrive('crossroads');
+    await settle();
+    expect(world.mounted.map((fake) => fake.motion)).toEqual([motion, motion]);
+    expect(world.latest('crossroads').motion).toBe(motion);
   });
 });
 
