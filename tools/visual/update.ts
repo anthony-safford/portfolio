@@ -10,7 +10,8 @@ if (process.env['CI'] !== 'true') {
   process.exit(1);
 }
 
-const result = spawnSync('pnpm', ['exec', 'playwright', 'test', '--update-snapshots'], {
+// Every baseline, since one that still passes within the tolerance may be stale.
+const result = spawnSync('pnpm', ['exec', 'playwright', 'test', '--update-snapshots=all'], {
   stdio: 'inherit',
 });
 process.exit(result.status ?? 1);
