@@ -1,8 +1,9 @@
 // The README roadmap map. Pure function: progress in, SVG string out.
 // The drawing is art, approved 2 Jan 2027: change it only on purpose.
 //
-// roadmap({ now, bench: [line, line], foundation: [done, total], shell, assets, runtime,
+// roadmap({ now, foundation: [done, total], shell, assets, runtime,
 //           sheets: { crossroads: [done, total], workshop, guildhall, exhibition, drawing, pumping } })
+// `now` is the image's alt text; `bench` may still be passed and is not drawn.
 // A total of 0 on a sheet means "not started"; the four machinery totals must be above 0.
 const T = { w: 252, h: 142, g: 12 }; // 16:9 tiles, like the sheets
 const X = (c) => 40 + c * (T.w + T.g),
@@ -84,103 +85,109 @@ const SCENE = {
   // Signature features of the sealed scene: brick arches, gilt rosette, walnut cases, the No. 1 engine.
   exhibition: ([s, a, b, c, g]) => {
     const vault = (x) =>
-      `<path d="M${x - 66} 78a66 66 0 0 1 132 0" fill="none" stroke="${a}" stroke-width="10"/>` +
-      `<path d="M${x - 50} 80a50 50 0 0 1 100 0" fill="none" stroke="${b}" stroke-width="3"/>` +
+      `<path d="M${x - 63} 74a63 63 0 0 1 126 0" fill="none" stroke="${a}" stroke-width="9"/>` +
       ci(x, 22, 7, g) +
       ci(x, 22, 2.5, c);
-    const pillar = (x) =>
-      rc(x - 6, 72, 12, 52, b) + rc(x - 10, 66, 20, 6, a) + rc(x - 9, 72, 18, 4, b);
-    const pane = (x, y, w, h) =>
+    const pillar = (x) => rc(x - 5, 74, 10, 50, b) + rc(x - 9, 68, 18, 6, a);
+    const glass = (x, y, w, h) =>
       rc(x, y, w, h, s) +
-      `<path d="M${x + w * 0.65} ${y}l-${w * 0.45} ${h}" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>`;
-    const small = (x) =>
-      rc(x - 3, 58, 30, 5, c) +
-      rc(x, 62, 24, 62, c) +
-      pane(x + 3, 66, 18, 40) +
-      rc(x + 3, 85, 18, 2, a) +
-      rc(x + 7, 77, 10, 8, g) +
-      ci(x + 12, 99, 5, b);
+      p(`M${x + w * 0.55} ${y}h${w * 0.2}l${-w * 0.45} ${h}h${-w * 0.2}z`, '#fff').replace(
+        '/>',
+        ' opacity=".45"/>',
+      );
+    const cabinet = (x, model) =>
+      rc(x - 3, 52, 40, 6, c) +
+      rc(x, 58, 34, 66, c) +
+      glass(x + 4, 62, 26, 42) +
+      model(x + 17) +
+      rc(x + 4, 110, 26, 10, b);
+    const boat = (x) =>
+      p(`M${x - 11} 92h22l-5 8h-12z`, b) +
+      rc(x - 0.75, 70, 1.5, 22, c) +
+      p(`M${x + 2} 72l9 17h-9z`, g) +
+      p(`M${x - 2} 76l-8 13h8z`, a);
+    const mill = (x) =>
+      p(`M${x - 7} 101l3-20h8l3 20z`, b) +
+      [45, 135, 225, 315]
+        .map(
+          (d) =>
+            `<rect x="${x - 1.5}" y="65" width="3" height="15" fill="${c}" transform="rotate(${d} ${x} 80)"/>`,
+        )
+        .join('') +
+      ci(x, 80, 2.5, g);
     return (
       vault(63) +
       vault(189) +
-      pillar(8) +
       pillar(126) +
+      pillar(8) +
       pillar(244) +
-      small(24) +
-      small(58) +
+      cabinet(22, boat) +
+      cabinet(70, mill) +
       rc(140, 40, 96, 7, c) +
       rc(144, 47, 88, 77, c) +
-      rc(176, 49, 24, 7, g) +
-      pane(150, 60, 37, 52) +
-      pane(189, 60, 37, 52) +
-      rc(154, 88, 26, 14, g) +
-      rc(164, 80, 4, 8, g) +
-      ci(166, 79, 3.5, g) +
-      rc(158, 102, 6, 10, b) +
-      rc(172, 102, 6, 10, b) +
-      `<path d="M180 95L207 90" stroke="${g}" stroke-width="3"/>` +
-      `<circle cx="207" cy="90" r="17" fill="none" stroke="${c}" stroke-width="4"/>` +
+      rc(174, 50, 28, 6, g) +
+      glass(150, 60, 76, 52) +
+      rc(156, 88, 28, 13, g) +
+      rc(160, 101, 6, 11, b) +
+      rc(174, 101, 6, 11, b) +
+      rc(167, 78, 4, 10, g) +
+      ci(169, 77, 3.5, g) +
+      `<path d="M184 95L206 88" stroke="${g}" stroke-width="3"/>` +
+      `<circle cx="206" cy="88" r="17" fill="none" stroke="${c}" stroke-width="4"/>` +
       [0, 60, 120]
         .map(
           (d) =>
-            `<rect x="206" y="74" width="2" height="32" fill="${c}" transform="rotate(${d} 207 90)"/>`,
+            `<rect x="205" y="72" width="2" height="32" fill="${c}" transform="rotate(${d} 206 88)"/>`,
         )
         .join('') +
-      ci(207, 90, 4, g) +
-      rc(150, 116, 37, 8, b) +
-      rc(189, 116, 37, 8, b)
+      ci(206, 88, 4, g) +
+      rc(150, 115, 76, 9, b)
     );
   },
   // Plank wall, water wheel at the window, tongs on the rack, trip hammer over the glowing bar.
   workshop: ([s, a, b, c, g]) => {
-    const planks = [18, 44, 70, 96, 122, 148]
-      .map((x) => rc(x, 0, 1.5, 124, c).replace('/>', ' opacity=".22"/>'))
+    const planks = [36, 72, 108, 144]
+      .map((x) => rc(x, 18, 1.5, 106, c).replace('/>', ' opacity=".14"/>'))
       .join('');
     const tongs = (x) =>
-      `<path d="M${x} 38q-7 7 0 12q7 -5 0 -12M${x - 1} 49l-4 40M${x + 1} 49l4 40" fill="none" stroke="${c}" stroke-width="3"/>`;
+      `<path d="M${x - 3} 82L${x + 2} 50q6-6 1-11M${x + 3} 82L${x - 2} 50q-6-6-1-11" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>` +
+      ci(x, 53, 2, b);
     const wheel =
-      `<clipPath id="win"><rect x="176" y="22" width="62" height="50"/></clipPath><g clip-path="url(#win)"><circle cx="212" cy="84" r="46" fill="none" stroke="${b}" stroke-width="9"/>` +
-      `<circle cx="212" cy="84" r="33" fill="none" stroke="${b}" stroke-width="3"/>` +
-      [-75, -50, -25, 0, 25, 50, 75]
+      `<clipPath id="win"><rect x="180" y="34" width="54" height="46"/></clipPath><g clip-path="url(#win)">` +
+      `<circle cx="207" cy="80" r="36" fill="none" stroke="${b}" stroke-width="7"/>` +
+      [-60, -30, 0, 30, 60]
         .map(
           (d) =>
-            `<rect x="210.5" y="36" width="3" height="48" fill="${b}" transform="rotate(${d} 212 84)"/>`,
+            `<rect x="205.5" y="44" width="3" height="36" fill="${b}" transform="rotate(${d} 207 80)"/>`,
         )
         .join('') +
+      ci(207, 80, 7, b) +
       `</g>`;
     return (
       rc(0, 0, 252, 124, a).replace('/>', ' opacity=".38"/>') +
       planks +
       rc(0, 10, 252, 8, c) +
-      rc(171, 18, 72, 60, b) +
-      rc(176, 23, 62, 50, s) +
+      rc(174, 28, 66, 58, b) +
+      rc(180, 34, 54, 46, s) +
       wheel +
-      rc(14, 32, 58, 5, c) +
-      tongs(26) +
-      tongs(43) +
-      tongs(60) +
-      rc(86, 18, 8, 106, b) +
-      rc(150, 18, 8, 106, b) +
-      p('M86 40l24 -22h8l-32 30z', b) +
-      `<g transform="rotate(9 154 66)">${rc(98, 62, 78, 9, c)}${ci(154, 66, 5, b)}</g>` +
-      rc(96, 55, 22, 30, c) +
-      rc(92, 60, 30, 5, b) +
-      `<ellipse cx="107" cy="96" rx="30" ry="12" fill="${g}" opacity=".35"/>` +
-      rc(82, 93, 62, 5, g) +
-      p('M90 98h34l-6 8v6h8v12H88v-12h8v-6z', c) +
-      [
-        [84, 84],
-        [128, 80],
-        [136, 90],
-        [76, 91],
-        [121, 74],
-      ]
-        .map(([x, y]) => ci(x, y, 1.8, g))
-        .join('') +
-      rc(182, 98, 40, 26, b) +
-      rc(182, 103, 40, 3, c) +
-      rc(182, 115, 40, 3, c) +
-      rc(0, 119, 252, 5, c)
+      rc(14, 34, 54, 4, c) +
+      tongs(24) +
+      tongs(41) +
+      tongs(58) +
+      rc(150, 66, 10, 54, b) +
+      p('M142 124l8-12h10l8 12z', b) +
+      rc(94, 58, 76, 8, c) +
+      ci(155, 62, 5, s) +
+      ci(155, 62, 2, c) +
+      rc(88, 52, 20, 32, c) +
+      rc(88, 74, 20, 4, b) +
+      rc(76, 93, 52, 5, g) +
+      p('M82 98h32l-7 8v8h10v10H79v-10h10v-8z', c) +
+      `<path d="M80 88l-8-6M116 88l8-6M98 88v-2" stroke="${g}" stroke-width="2" stroke-linecap="round"/>` +
+      rc(190, 98, 34, 26, b) +
+      rc(190, 103, 34, 3, c) +
+      rc(190, 115, 34, 3, c) +
+      rc(0, 120, 252, 4, c)
     );
   },
   // Artus Court: fan vaults with gilt stars, great windows, hanging ships, three shields, the crowned door, the indenture.
@@ -269,143 +276,133 @@ const SCENE = {
       rc(115, 100, 7, 4, c)
     );
   },
-  // The Drawing room: bird wallpaper, longcase clock, two sashes, ship plates over the fire, the letter table, the curtain.
+  // The Drawing room: longcase clock, two sashes, ship plates over the fire, the letter table, the curtain.
   drawing: ([s, a, b, c, g]) => {
-    const W = '#f6f3ea';
-    const paper = [...Array(6)]
-      .flatMap((_, i) =>
-        [...Array(5)].map((_, j) => {
-          const x = 8 + i * 22 + (j % 2) * 11,
-            y = 26 + j * 20;
-          return `<path d="M${x - 5} ${y}q5-6 10 0q-5 2-10 0M${x} ${y + 3}v7" fill="none" stroke="${a}" stroke-width="1.2"/>`;
-        }),
-      )
+    const white = '#f6f3ea';
+    const panelling = [...Array(13)]
+      .map((_, i) => rc(6 + i * 20, 19, 1.5, 105, a).replace('/>', ' opacity=".28"/>'))
       .join('');
     const sash = (x) =>
-      rc(x - 3, 26, 46, 80, W) +
-      rc(x, 29, 40, 74, s) +
-      p(`M${x} 70q8-12 14-4q6-10 14 0q6-6 12 0v14H${x}z`, a) +
-      rc(x + 13, 29, 1.5, 74, W) +
-      rc(x + 26, 29, 1.5, 74, W) +
-      rc(x, 47, 40, 1.5, W) +
-      rc(x, 65, 40, 3, W) +
-      rc(x, 84, 40, 1.5, W);
+      rc(x - 3, 30, 40, 70, white) +
+      rc(x, 33, 34, 64, s) +
+      p(`M${x} 82q17-12 34 0v15H${x}z`, a) +
+      rc(x + 16, 33, 2, 64, white) +
+      rc(x, 63, 34, 3, white) +
+      rc(x - 5, 100, 44, 4, white);
     const plate = (x, y, r) =>
-      ci(x, y, r, W) +
-      `<circle cx="${x}" cy="${y}" r="${r - 3}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+      ci(x, y, r, white) +
+      `<circle cx="${x}" cy="${y}" r="${r - 3.5}" fill="none" stroke="${b}" stroke-width="1.5"/>`;
     const clock =
-      rc(19, 34, 18, 90, c) +
-      p('M17 34q2-12 11-12q9 0 11 12z', c) +
-      ci(28, 20, 2.5, g) +
-      ci(28, 43, 8, W) +
-      `<path d="M28 43v-5M28 43h4" stroke="${c}" stroke-width="1.2"/>` +
-      rc(23, 56, 10, 44, b) +
-      rc(16, 102, 24, 22, c) +
-      rc(20, 106, 16, 14, b);
+      rc(16, 46, 18, 78, c) +
+      p('M13 46V34q12-14 24 0v12z', c) +
+      ci(25, 38, 7.5, white) +
+      `<path d="M25 38v-5M25 38h4" stroke="${c}" stroke-width="1.5"/>` +
+      rc(21, 54, 8, 42, b) +
+      rc(13, 110, 24, 14, c);
+    const table = (x) =>
+      rc(x - 17, 108, 34, 4, c) + rc(x - 13, 112, 3, 12, c) + rc(x + 10, 112, 3, 12, c);
+    const envelope = (x) =>
+      rc(x - 12, 97, 24, 11, white) +
+      `<path d="M${x - 12} 97l12 6.5 12-6.5" fill="none" stroke="${b}" stroke-width="1.2"/>` +
+      ci(x, 104, 1.8, g);
+    const record = (x) =>
+      rc(x - 8, 94, 16, 14, white) + [97, 100.5, 104].map((y) => rc(x - 5, y, 10, 1.3, a)).join('');
     return (
       rc(0, 0, 252, 124, b) +
-      paper +
+      panelling +
       rc(0, 10, 252, 9, s) +
-      rc(0, 19, 252, 2, W) +
+      rc(0, 19, 252, 2, white) +
       clock +
-      sash(54) +
-      sash(158) +
-      rc(98, 68, 56, 56, W) +
-      rc(95, 64, 62, 6, W) +
-      rc(108, 80, 36, 44, a) +
-      arch(113, 84, 26, 40, c) +
-      p('M116 106q-1-11 7-18q0 8 4 9q0-9 5-13q-1 10 5 13q4 4 2 9z', g) +
-      rc(114, 104, 24, 3, b) +
-      plate(126, 49, 17) +
-      plate(102, 56, 9) +
-      plate(150, 56, 9) +
-      p('M116 51h21l-4 6h-13z', c) +
-      rc(125.5, 39, 1.5, 12, c) +
-      p('M119 41h6v8h-8zM128 40q7 3 8 9h-8z', g) +
-      ci(102, 56, 3, c) +
-      ci(150, 56, 3, c) +
-      rc(74, 107, 104, 4, s) +
-      rc(78, 111, 96, 8, W) +
-      [0, 1, 2, 3, 4, 5, 6, 7]
-        .map(
-          (i) =>
-            `<path d="M${78 + i * 12} 118a6 6 0 0 1 12 0" fill="none" stroke="${b}" stroke-width="1.5"/>`,
-        )
-        .join('') +
-      rc(84, 119, 4, 5, c) +
-      rc(164, 119, 4, 5, c) +
-      rc(79, 97, 24, 10, W) +
-      `<path d="M79 97l12 6 12-6" fill="none" stroke="${a}" stroke-width="1"/>` +
-      rc(97, 99, 4, 4, g) +
-      rc(150, 94, 20, 13, W) +
-      [97, 100, 103].map((y) => rc(153, y, 14, 1.2, a)).join('') +
-      rc(208, 22, 44, 102, c) +
-      [216, 228, 240].map((x) => rc(x, 22, 5, 102, b)).join('') +
-      rc(204, 19, 48, 3, g) +
-      [211, 220, 229, 238, 247].map((x) => ci(x, 21, 2.5, g)).join('') +
-      rc(0, 119, 14, 5, c)
+      sash(53) +
+      sash(165) +
+      table(70) +
+      table(182) +
+      envelope(70) +
+      record(182) +
+      rc(98, 66, 56, 58, white) +
+      rc(94, 61, 64, 6, white) +
+      rc(109, 76, 34, 40, c) +
+      p('M126 82c9 10 12 16 9 22q-3 7-9 7t-9-7c-3-6 0-12 9-22z', g) +
+      p('M126 94c4 5 5 8 4 11q-1 4-4 4t-4-4c-1-3 0-6 4-11z', white) +
+      rc(106, 112, 40, 4, a) +
+      plate(126, 44, 16) +
+      plate(103, 52, 8.5) +
+      plate(149, 52, 8.5) +
+      p('M115 47h22l-4 6h-14z', c) +
+      rc(125.25, 35, 1.5, 12, c) +
+      p('M128 36q8 4 9 10h-9z', g) +
+      p('M124 38q-6 3-7 8h7z', g) +
+      ci(103, 52, 2.5, g) +
+      ci(149, 52, 2.5, g) +
+      rc(214, 22, 38, 102, c) +
+      [222, 235].map((x) => rc(x, 22, 6, 102, b)).join('') +
+      rc(208, 19, 44, 3, g) +
+      ci(210, 20.5, 3, g)
     );
   },
-  // Crossness: engine beam, iron railing, the oval panels, banded arches with the pierced lunette and the gates.
+  // Crossness: engine beam, iron railing, the gilt ovals, three banded arches with the pierced lunette and the gates.
   pumping: ([s, a, b, c, g]) => {
-    const oval = (x, i) =>
-      `<ellipse cx="${x}" cy="50" rx="9" ry="16" fill="${c}" stroke="${s}" stroke-width="2"/>` +
-      `<path d="M${x} 62V40M${x} 56q-9 -1 -5 -8M${x} 56q9 -1 5 -8M${x} 48q-7 -1 -4 -7M${x} 48q7 -1 4 -7" fill="none" stroke="${i % 3 === 1 ? a : g}" stroke-width="2"/>`;
+    const oval = (x) =>
+      `<ellipse cx="${x}" cy="53" rx="9" ry="10.5" fill="${c}" stroke="${s}" stroke-width="2.5"/>` +
+      p(
+        `M${x} 45q5 6 0 12q-5-6 0-12zM${x - 1} 60q-7-1-6-9q6 2 6 9zM${x + 1} 60q7-1 6-9q-6 2-6 9z`,
+        g,
+      );
     const banded = (x, y, w) =>
-      `<path d="M${x} 124V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V124" fill="${c}" stroke="${b}" stroke-width="8"/>` +
-      `<path d="M${x - 5} ${y + w / 2}a${w / 2 + 5} ${w / 2 + 5} 0 0 1 ${w + 10} 0" fill="none" stroke="${a}" stroke-width="2"/>`;
+      `<path d="M${x} 124V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V124" fill="${c}" stroke="${b}" stroke-width="7"/>`;
     const gate = (x) =>
-      rc(x, 100, 48, 24, c) +
-      [0, 1, 2, 3]
-        .map(
-          (i) =>
-            `<circle cx="${x + 6 + i * 12}" cy="112" r="6" fill="none" stroke="${g}" stroke-width="1.5"/>` +
-            ci(x + 6 + i * 12, 100, 2, g),
-        )
+      [0, 1, 2, 3, 4]
+        .map((i) => rc(x - 18 + i * 9, 98, 2, 26, a) + ci(x - 17 + i * 9, 97, 2.2, g))
         .join('') +
-      ci(x + 24, 112, 7, b) +
-      `<circle cx="${x + 24}" cy="112" r="7" fill="none" stroke="${g}" stroke-width="2"/>`;
-    const stair = (x, dir) =>
-      `<path d="M${x} 74l${34 * dir} 28" stroke="${a}" stroke-width="5" stroke-dasharray="4 1.5"/>`;
+      rc(x - 20, 103, 40, 2.5, g) +
+      ci(x, 113, 8, b) +
+      `<circle cx="${x}" cy="113" r="8" fill="none" stroke="${g}" stroke-width="2"/>`;
     const column = (x) =>
-      rc(x - 3, 70, 6, 54, b) + p(`M${x - 8} 70h16l-4 10h-8z`, a) + rc(x - 9, 67, 18, 3, g);
-    const posts = Array.from(
-      { length: 20 },
-      (_, i) => rc(9 + i * 12.4, 20, 2, 12, b) + ci(10 + i * 12.4, 19, 2.2, g),
-    ).join('');
+      rc(x - 3, 76, 6, 48, b) + p(`M${x - 7} 72h14l-4 8h-6z`, a) + rc(x - 8, 69, 16, 3, g);
+    const posts = [...Array(11)]
+      .map((_, i) => rc(25 + i * 20, 27, 2, 13, b) + ci(26 + i * 20, 26, 2.4, g))
+      .join('');
     return (
-      rc(0, 0, 252, 32, c) +
-      p('M0 18Q70 6 112 14l-2 10Q60 18 0 30zM252 18Q182 6 140 14l2 10q50 -6 110 6z', a) +
+      rc(0, 0, 252, 42, c) +
+      p('M12 17q114-9 228 0v7q-114-9-228 0z', a) +
+      ci(126, 17, 4.5, g) +
       posts +
-      rc(0, 31, 252, 38, b) +
-      rc(0, 31, 252, 3, s) +
-      [18, 40, 62, 91, 112, 140, 161, 190, 212, 234].map(oval).join('') +
-      rc(0, 69, 252, 55, s) +
-      [...Array(5)]
+      rc(0, 39, 252, 3, s) +
+      rc(0, 42, 252, 23, b) +
+      [36, 66, 96, 126, 156, 186, 216].map(oval).join('') +
+      rc(0, 65, 252, 59, s) +
+      rc(0, 66, 252, 2, a) +
+      banded(40, 80, 44) +
+      banded(168, 80, 44) +
+      banded(100, 72, 52) +
+      p('M106 100a20 20 0 0 1 40 0z', s) +
+      [-60, -30, 0, 30, 60]
         .map(
-          (_, i) =>
-            ci(10 + i * 9, 80, 1.5, b) +
-            ci(206 + i * 9, 80, 1.5, b) +
-            ci(10 + i * 9, 92, 1.5, b) +
-            ci(206 + i * 9, 92, 1.5, b),
+          (d) =>
+            `<rect x="125" y="81" width="2" height="19" fill="${a}" transform="rotate(${d} 126 100)"/>`,
         )
         .join('') +
-      banded(47, 76, 48) +
-      banded(157, 76, 48) +
-      banded(102, 70, 48) +
-      stair(52, 1) +
-      stair(200, -1) +
-      p('M106 94a20 20 0 0 1 40 0z', s) +
-      `<path d="M126 94V77M126 90q-12 0 -14 -8M126 90q12 0 14 -8M126 84q-7 0 -9 -7M126 84q7 0 9 -7" fill="none" stroke="${a}" stroke-width="2"/>` +
-      rc(104, 94, 44, 3, a) +
-      rc(116, 104, 20, 20, a) +
-      rc(125.5, 104, 1, 20, c) +
-      gate(47) +
-      gate(157) +
-      column(42) +
-      column(100) +
-      column(152) +
-      column(210)
+      ci(126, 100, 5, a) +
+      rc(106, 100, 40, 3, a) +
+      rc(112, 103, 28, 21, a) +
+      rc(125, 103, 2, 21, c) +
+      gate(62) +
+      gate(190) +
+      column(32) +
+      column(92) +
+      column(160) +
+      column(220) +
+      [5, 229]
+        .map(
+          (x) =>
+            rc(x, 76, 18, 42, a) +
+            p(
+              `M${x + 9} 84q5 7 0 16q-5-9 0-16zM${x + 8} 104q-7 0-7-9q6 2 7 9zM${x + 10} 104q7 0 7-9q-6 2-7 9z`,
+              s,
+            ) +
+            rc(x + 8, 100, 2, 12, s),
+        )
+        .join('')
     );
   },
 };
@@ -470,15 +467,6 @@ const EMBLEM = {
   // Scene runtime and effects: a magic lantern throwing its light.
   runtime: ([g, a, b, c, d, e]) =>
     p('M6 -2L44 -30V28z', a) +
-    [
-      [30, -12],
-      [38, 6],
-      [24, 8],
-      [40, -20],
-      [33, 18],
-    ]
-      .map(([x, y]) => ci(x, y, 1.6, e))
-      .join('') +
     rc(-34, -12, 34, 34, c) +
     rc(-30, -8, 26, 26, d) +
     ci(-17, 5, 7, e) +
@@ -489,11 +477,13 @@ const EMBLEM = {
     rc(-27, -32, 18, 5, c) +
     p('M-34 -12h34l-6 -6h-22z', b) +
     rc(-40, 22, 50, 5, d) +
-    ln('M-34 27l-5 12M4 27l5 12', c, 3) +
-    ln('M-18 -38q-6 -5 0 -9', c, 2),
+    ln('M-34 27l-5 12M4 27l5 12', c, 3),
 };
 const CELL = { foundation: [0, 2], shell: [0, 3], assets: [2, 3], runtime: [2, 2] };
 const centre = (k) => [X(CELL[k][0]) + T.w / 2, Y(CELL[k][1]) + 59];
+
+// How far each emblem shrinks to clear the inner ring.
+const FIT = { foundation: 0.74, shell: 0.92, assets: 0.74, runtime: 0.76 };
 
 function medallion(k, name, [a, b]) {
   const [x, y] = centre(k),
@@ -506,7 +496,8 @@ function medallion(k, name, [a, b]) {
       t1 = ((i + 1) / b) * 2 * Math.PI - gap / 2;
     return `<path d="M${at(t0)}A${R} ${R} 0 0 1 ${at(t1)}" fill="none" stroke="${i < a ? INK : '#d4d0c6'}" stroke-width="5"/>`;
   }).join('');
-  const face = (pal) => ci(0, 0, 49, pal[0]) + EMBLEM[k](pal);
+  const face = (pal) =>
+    ci(0, 0, 49, pal[0]) + `<g transform="scale(${FIT[k]})">${EMBLEM[k](pal)}</g>`;
   return `<g transform="translate(${x} ${y})">${ci(2, 4, 58, 'rgba(22,21,19,.1)')}${ci(0, 0, 58, '#fbfaf6')}${face(PALE)}
 ${f ? `<clipPath id="m-${k}"><rect x="-49" y="${49 - 98 * f}" width="98" height="${98 * f}"/></clipPath><g clip-path="url(#m-${k})">${face(BRASS)}</g>` : ''}
 <circle r="49" fill="none" stroke="${INK}" stroke-opacity=".35"/>${ring}
@@ -514,17 +505,44 @@ ${f ? `<clipPath id="m-${k}"><rect x="-49" y="${49 - 98 * f}" width="98" height=
 ${text(-91, 74.5, name, { size: 13 })}${text(91, 74, `${a}/${b}`, { size: 10, font: MONO, anchor: 'end', fill: '#4a4843' })}</g>`;
 }
 
-// The route runs in build order, under the map and up into the sheets: inked once walked.
+// The route runs in build order and up into the sheets. A leg is drawn only once walked.
+const ORDER = ['foundation', 'shell', 'assets', 'runtime'];
+const walked = (d, k) => d[k][0] === d[k][1];
+
 function route(d) {
-  const keys = ['foundation', 'shell', 'assets', 'runtime'],
-    pts = keys.map(centre);
-  const legs = pts.map((from, i) => [from, pts[i + 1] ?? [pts[3][0], Y(1) + T.h]]);
-  return legs
-    .map(([[x0, y0], [x1, y1]], i) => {
-      const walked = d[keys[i]][0] === d[keys[i]][1];
-      return `<path d="M${x0} ${y0}L${x1} ${y1}" fill="none" stroke="${INK}" stroke-width="${walked ? 3 : 2}"${walked ? '' : ' stroke-opacity=".4" stroke-dasharray="3 6"'}/>`;
+  const pts = ORDER.map(centre);
+  return pts
+    .map(([x0, y0], i) => {
+      const [x1, y1] = pts[i + 1] ?? [pts[3][0], Y(1) + T.h];
+      return walked(d, ORDER[i]) ? ln(`M${x0} ${y0}L${x1} ${y1}`, INK, 3) : '';
     })
     .join('');
+}
+
+// Where the route goes under the pumping station: a brick mouth each side, and an arrowhead
+// on each long run. The short links between medallions stay plain lines.
+function waymarks(d) {
+  if (!walked(d, 'shell')) return '';
+  const [left, low] = centre('shell'),
+    [right] = centre('assets');
+  const arrow = (x) =>
+    `<path d="M-6 -5L6 0L-6 5z" fill="${INK}" transform="translate(${x} ${low})"/>`;
+  const mouth = (x, side) =>
+    `<g transform="translate(${x} ${low}) scale(${side} 1)">` +
+    `<path d="M0 -17a17 17 0 0 0 0 34z" fill="#8a3a2c"/><path d="M0 -10a10 10 0 0 0 0 20z" fill="${INK}"/>` +
+    [-45, 0, 45]
+      .map(
+        (r) =>
+          `<path d="M-10 0h-7" stroke="${PAPER}" stroke-width="1.5" transform="rotate(${r})"/>`,
+      )
+      .join('') +
+    `</g>`;
+  return (
+    mouth(X(1), 1) +
+    mouth(X(1) + T.w, -1) +
+    arrow((left + X(1)) / 2 + 20) +
+    arrow((right + X(1) + T.w) / 2 - 20)
+  );
 }
 
 // Anth0x marks where the work is.
@@ -534,7 +552,7 @@ ${rc(-14, -9, 28, 9, '#3d2c21')}${[-8, 0, 8].map((w) => ci(w, -4.5, 3, '#86664a'
 ${ln('M-11 -24l-7 5 1 8M11 -24l8 -6 0 -9', '#3d2c21', 2.5)}${ln('M-20 -10l3 -3 3 3M16 -42l3 3 3 -3', '#3d2c21', 1.5)}
 <rect x="-12" y="-36" width="24" height="28" rx="9" fill="#c9a85a" stroke="#3d2c21" stroke-width="1.5"/>
 ${rc(-12, -28, 24, 2.5, '#a0603a')}${rc(-12, -15, 24, 2.5, '#a0603a')}${ci(0, -23, 6, '#3d2c21')}${ci(0, -23, 4, '#475576')}${ci(1, -24, 1.6, '#f7e2a1')}
-${rc(-3, -45, 6, 9, '#3d2c21')}${rc(-5, -47, 10, 3, '#86664a')}${ci(2, -52, 2.5, '#d4d0c6')}${ci(7, -57, 3.5, '#d4d0c6')}</g>`;
+${rc(-3, -45, 6, 9, '#3d2c21')}${rc(-5, -47, 10, 3, '#86664a')}</g>`;
 }
 
 const text = (
@@ -594,7 +612,7 @@ export function roadmap(d) {
     mark = anth0x([x + (CELL[now][0] ? 84 : -84), y + 46]);
   } else {
     const s = SHEETS.find((s) => d.sheets[s.id][0] < d.sheets[s.id][1] && d.sheets[s.id][0] > 0);
-    mark = anth0x(s ? [X(s.c) + T.w - 30, Y(s.r) + T.h - 28] : [X(0) + 190, Y(0) + 134]);
+    mark = anth0x(s ? [X(s.c) + T.w - 30, Y(s.r) + T.h - 28] : [X(0) + T.w / 2, Y(0) + 141]);
   }
   const creases =
     [X(1) - 6, X(2) - 6]
@@ -603,22 +621,19 @@ export function roadmap(d) {
     [Y(1) - 6, Y(2) - 6, Y(3) - 6]
       .map((y) => `<path d="M0 ${y}H${W}" stroke="${INK}" stroke-opacity=".07" stroke-width="2"/>`)
       .join('');
-  const side = (y, a, b) =>
-    text(X(0), y, a, { size: 10, font: MONO, track: 2, fill: '#6a6660' }) +
-    b.map((l, i) => text(X(0), y + 22 + i * 19, l, { size: 14, style: 'italic' })).join('');
   const label = `Roadmap map of the six sheets. ${d.now}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}">
 <rect width="${W}" height="${H}" fill="${PAPER}"/>${creases}
 <rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="${INK}" stroke-opacity=".5"/>
-${text(X(0), Y(0) + 30, 'The roadmap', { size: 30 })}${text(X(0), Y(0) + 52, 'SIX SHEETS, ONE MAP', { size: 10, font: MONO, track: 2, fill: '#6a6660' })}
-${side(Y(0) + 92, 'NOW ON THE BENCH', d.bench)}
-<g transform="translate(${X(2)} ${Y(0) + 24})">
+${text(X(0) + T.w / 2, Y(0) + 81, 'The roadmap', { size: 30, anchor: 'middle' })}
+<g transform="translate(${X(2) + 52} ${Y(0) + 50})">
 <rect width="16" height="16" fill="${PAPER}" stroke="${INK}" stroke-opacity=".55"/>${text(26, 13, 'pale: still to build', { size: 13 })}
 <rect y="26" width="16" height="16" fill="#86664a"/>${text(26, 39, 'coloured: built', { size: 13 })}
 </g>
 ${route(d)}
 ${SHEETS.map((s) => tile(s, ...d.sheets[s.id])).join('')}
 ${machines}
+${waymarks(d)}
 ${mark}
 </svg>`;
 }
