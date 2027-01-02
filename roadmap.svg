@@ -22,7 +22,7 @@
 <rect x=".5" y=".5" width="251" height="141" fill="none" stroke="#161513" stroke-opacity=".55"/>
 <rect y="114" width="252" height="28" fill="#fbfaf6"/>
 <path d="M0 114H252" stroke="#161513" stroke-opacity=".35"/>
-<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Guild Hall</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">not started</text>
+<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Guild Hall</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">0 of 1</text>
 </g><g transform="translate(304 194)">
 <clipPath id="t-crossroads"><rect width="252" height="142"/></clipPath>
 <rect x="3" y="5" width="252" height="142" fill="#161513" opacity=".14"/>
@@ -38,7 +38,7 @@
 <rect x=".5" y=".5" width="251" height="141" fill="none" stroke="#161513" stroke-opacity=".55"/>
 <rect y="114" width="252" height="28" fill="#fbfaf6"/>
 <path d="M0 114H252" stroke="#161513" stroke-opacity=".35"/>
-<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Workshop</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">not started</text>
+<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Workshop</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">0 of 1</text>
 </g><g transform="translate(304 348)">
 <clipPath id="t-drawing"><rect width="252" height="142"/></clipPath>
 <rect x="3" y="5" width="252" height="142" fill="#161513" opacity=".14"/>
@@ -46,7 +46,7 @@
 <rect x=".5" y=".5" width="251" height="141" fill="none" stroke="#161513" stroke-opacity=".55"/>
 <rect y="114" width="252" height="28" fill="#fbfaf6"/>
 <path d="M0 114H252" stroke="#161513" stroke-opacity=".35"/>
-<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Drawing Room</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">not started</text>
+<text x="12" y="132.5" font-family="Georgia,'Times New Roman',serif" font-size="13.5" fill="#161513" text-anchor="start" letter-spacing="0" font-weight="400">Drawing Room</text><text x="240" y="132" font-family="ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace" font-size="10" fill="#4a4843" text-anchor="end" letter-spacing="0" font-weight="400">0 of 1</text>
 </g><g transform="translate(304 502)">
 <clipPath id="t-pumping"><rect width="252" height="142"/></clipPath>
 <rect x="3" y="5" width="252" height="142" fill="#161513" opacity=".14"/>
