@@ -37,7 +37,7 @@ In: the promises above, the sheet's contract with the shell, and the proof still
 
 **The promises.** At rest the sheet shows an open deed on a table in a hall, with blank sheets stacked beside it. Lifted and read, the deed's front gives the two parties and the month, what the client needed, and the work agreed; its back gives what was delivered and how it serves the client now. There is one deed, for the one commission, InRow Ag. The sheet holds no praise of Anthony in anyone's voice, no rating, no figure of money, no link and no address. Nothing on the sheet says how the deed is lifted, turned over or unfolded: a visitor who looks around finds out.
 
-**The contract.** The sheet module offers `mount`, `ready` and `unmount`, as the shell defines them. It reports `ready` when its layers are in the page and its four seal images have loaded, after its fonts have loaded or 3 s have passed (`src/tokens`, Self-Hosted Fonts). It holds one subscription to the shared ticker of its own, which steps the ships, the flags, the seals, the smoke and the salute's timer, and gives it back on unmount. Every random choice (the seals' phases and kicks, the salute's gun, its smoke and its waits) comes from one function that the sheet is given: the site gives it `Math.random`, and a test gives it a fixed sequence.
+**The contract.** The sheet module offers `mount`, `ready` and `unmount`, as the shell defines them. It reports `ready` when its layers are in the page and its four seal images have loaded, after its resting faces (not the proof slip's on-demand ones) have loaded or 3 s have passed (`src/tokens/fonts/SPEC.md`). It holds one subscription to the shared ticker of its own, which steps the ships, the flags, the seals, the smoke and the salute's timer, and gives it back on unmount. Every random choice (the seals' phases and kicks, the salute's gun, its smoke and its waits) comes from one function that the sheet is given: the site gives it `Math.random`, and a test gives it a fixed sequence.
 
 **Proof stills.** Every `vtest` of this sheet takes its still in Reduced motion, in the Full tier, with no pointer, after `ready`, at 1600 by 900, and compares it with the sealed still of version 16 taken the same way. A pixel counts as different when any channel differs by more than 32 of 255. There are four sealed stills: at rest; with the deed lifted, front; with it turned over, back; and with the proof slip unfolded. The sealed page makes them with its `#still`, `#still&lift`, `#still&lift&back` and `#still&lift&back&unf` switches, which the port replaces with test hooks (Scene Port). The thresholds come from the sheet's own recorded parity in the Figma record (rest 0.43 per cent, lifted front 1.20, back 0.70): 0.5 per cent of pixels for the rest still and 1.5 per cent for the other three.
 
@@ -83,9 +83,9 @@ Needs: utest
 
 #### The sheet is ready with its art in place
 
-`req~guild-ready~1`
+`req~guild-ready~2`
 
-WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the page, its four seal images have loaded, and its fonts have loaded or 3 s have passed, and SHALL NOT wait for the pop, for the first salute, for the lifted deed's markup, or for any image of another sheet.
+WHEN the sheet is mounted, it SHALL report `ready` once its layers are in the page, its four seal images have loaded, and its resting faces have loaded or 3 s have passed, and SHALL NOT wait for the pop, for the first salute, for the lifted deed's markup, or for any image of another sheet.
 
 Covers:
 

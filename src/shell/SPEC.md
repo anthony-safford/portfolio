@@ -13,7 +13,7 @@ refs:
 
 The persistent frame that holds one sheet at a time and moves the visitor between them. It owns everything the visitor touches while travelling: input, the page turn, dead-end refusals, edge labels, the address bar, and the screen's shape. It asks `src/core` where each edge leads and hears back what state the navigator is in.
 
-Self-Hosted Fonts is not specified here: the board lists it under Shell and Navigation, but it is specified in `src/tokens/SPEC.md` beside the type tokens.
+Self-Hosted Fonts is not specified here: the board lists it under Shell and Navigation, but it is specified in `src/tokens/fonts/SPEC.md`.
 
 The shell never knows what a sheet draws. Sheets plug into it through one small contract, and a Scene is only ever something a sheet does inside its own box.
 
@@ -641,7 +641,7 @@ Tell a visitor which edges lead somewhere without turning the sheet into a menu.
 
 ### Scope
 
-In: showing, placing and focusing the labels, their look and highlight, and the words they carry. Out: a colour pair for each sheet (Design Tokens in Code) and the font files (Self-Hosted Fonts).
+In: showing, placing and focusing the labels, their look and highlight, and the words they carry. Out: a colour pair for each sheet (Design Tokens in Code) and the font files (`src/tokens/fonts/SPEC.md`).
 
 ### Behaviour
 
@@ -658,7 +658,7 @@ Each edge that turns to another sheet shows a short label in parentheses. The la
 
 A label is also the keyboard's way to an edge. A dead end and a spin show no label. An edge a sheet has claimed shows the words the sheet gives it, and none when the sheet gives none. The shell puts the parentheses around every label, so a sheet gives bare words, such as `NO. 3`.
 
-**Look.** A label is a small paper chip with square corners and no border. It is set in JetBrains Mono 700, falling back to the system's monospace face until Self-Hosted Fonts brings the file, at 11.17 units and never below 10 CSS pixels, with a line height of 1 and letter spacing of 0.14 em. The chip is padded 7.5 units above and below the words and 10.6 at either end. Units are stage units, where the visible stage is 1509.43 wide. One pair of colours serves every sheet until the colour tokens exist: ink `#161513` on paper `#fbfaf6`, with the paper at 86% opacity.
+**Look.** A label is a small paper chip with square corners and no border. It is set in JetBrains Mono 700, with an adjusted monospace fallback while the file is not there (`src/tokens/fonts/SPEC.md`), at 11.17 units and never below 10 CSS pixels, with a line height of 1 and letter spacing of 0.14 em. The chip is padded 7.5 units above and below the words and 10.6 at either end. Units are stage units, where the visible stage is 1509.43 wide. One pair of colours serves every sheet until the colour tokens exist: ink `#161513` on paper `#fbfaf6`, with the paper at 86% opacity.
 
 **Place.** Each label is centred along its edge, with its outer side 16.6 units in from it. North and south read level. The west label is turned to read from bottom to top, and the east label from top to bottom.
 

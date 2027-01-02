@@ -83,4 +83,4 @@ Versions and pins:
 
 - Agreed 4 Dec 2026 (stack, rejected options) and 18 Dec 2026 (Node pin, fonts, hosting as static files).
 - Hosting and the deploy tool are not architecture and are recorded in the repo's contributing notes.
-- Related: `src/shell/SPEC.md` (Routing, URLs and Per-Sheet Prerender), `src/tokens/SPEC.md` (Self-Hosted Fonts).
+- Related: `src/shell/SPEC.md` (Routing, URLs and Per-Sheet Prerender), `src/tokens/fonts/SPEC.md` (Self-Hosted Fonts).
