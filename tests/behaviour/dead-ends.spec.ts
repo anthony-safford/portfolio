@@ -72,11 +72,12 @@ test.describe('a dead end', () => {
       await expect(page.getByTestId('name')).toHaveCount(1);
 
       // Then the head shake, flat, about the centre. It starts when the strain
-      // has finished.
+      // has finished. WebKit now and then reports a forced finish only when the
+      // strain would have ended, so look often enough not to miss the shake.
       await leaf.evaluate((element) => {
         for (const animation of element.getAnimations()) animation.finish();
       });
-      await expect.poll(() => lastTransformOf(leaf)).toContain('translateX');
+      await expect.poll(() => lastTransformOf(leaf), { intervals: [50] }).toContain('translateX');
       await holdAt(page, leaf, 45);
       const shaking = await shapeOf(leaf);
       expect(shaking.origin).toBe('800px 450px');
