@@ -1,0 +1,44 @@
+---
+// One page for each sheet, holding the stage with that sheet already drawn, so
+// that it paints before any script runs.
+import { portfolioMap } from '../core/map.ts';
+import { sheetTitles } from '../data/sheet-titles.ts';
+import { pathForSheet } from '../shell/routes.ts';
+import '../shell/stage.css';
+import { placeholderMarkup } from '../sheets/placeholder.ts';
+
+/** Lists a page for every sheet on the map, at that sheet's address. */
+export function getStaticPaths() {
+  return portfolioMap.sheets.map(({ id }) => ({
+    // The home page's address has nothing after its slash.
+    params: { sheet: pathForSheet(id).slice(1) || undefined },
+    props: { sheet: id },
+  }));
+}
+
+interface Props {
+  sheet: string;
+}
+
+const { sheet } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sheetTitles[sheet]}</title>
+  </head>
+  <body>
+    <main id="stage" data-sheet={sheet}>
+      <div class="sheet-box" set:html={placeholderMarkup(sheet)} />
+    </main>
+    <script>
+      import { startSite } from '../shell/start-site.ts';
+      import { sheetRegistry } from '../sheets/registry.ts';
+
+      startSite(sheetRegistry);
+    </script>
+  </body>
+</html>

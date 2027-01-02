@@ -54,6 +54,8 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const shownEdges: ShownEdges[] = [];
   const highlights: (Direction | undefined)[] = [];
   const pinned: { edge: Direction; words: string }[] = [];
+  const loads: SheetId[] = [];
+  const turns: SheetId[] = [];
   // The note on the stage, if any.
   let note: string | undefined;
 
@@ -114,10 +116,12 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
   const registry: SheetRegistry = Object.fromEntries(
     portfolioMap.sheets.map(({ id }) => [
       id,
-      () =>
-        unloadable.includes(id)
+      () => {
+        loads.push(id);
+        return unloadable.includes(id)
           ? Promise.reject(new Error(`${id} did not arrive`))
-          : Promise.resolve({ mount: (element: HTMLElement) => mount(id, element) }),
+          : Promise.resolve({ mount: (element: HTMLElement) => mount(id, element) });
+      },
     ]),
   );
 
@@ -159,6 +163,7 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     random: () => 0,
     showEdges: (edges) => shownEdges.push(edges),
     highlightEdge: (direction) => highlights.push(direction),
+    onTurn: (sheet) => turns.push(sheet),
     replaceWithPage: (sheet) => replaced.push(sheet),
     reportFailure: (error) => failures.push(error),
   });
@@ -179,6 +184,8 @@ function createWorld(start: SheetId, unloadable: readonly SheetId[] = []) {
     shownEdges,
     highlights,
     pinned,
+    loads,
+    turns,
     note: () => note,
     latest,
     stillMounted: () => mounted.filter((fake) => !fake.isUnmounted).map((fake) => fake.sheet),
@@ -727,5 +734,113 @@ describe('the edges that show a label', () => {
       south: { kind: 'turn', destination: 'crossroads' },
       east: { kind: 'claimed', words: 'NO. 3' },
     });
+  });
+});
+
+describe('a lean warms the sheet beyond', () => {
+  // [utest->req~route-lean-prefetch~1]
+  it('starts loading it, and mounts nothing', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('north', 0.2);
+    await settle();
+    expect(world.loads).toEqual(['crossroads', 'exhibition']);
+    expect(world.stillMounted()).toEqual(['crossroads']);
+  });
+
+  // [utest->req~route-lean-prefetch~1]
+  it('asks once, however long and often the lean', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('north', 0.2);
+    world.shell.lean('north', 0.4);
+    world.shell.release();
+    world.shell.lean('north', 0.1);
+    expect(world.loads).toEqual(['crossroads', 'exhibition']);
+  });
+
+  // [utest->req~route-lean-prefetch~1]
+  it('asks for nothing it has loaded already', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    await settle();
+    await world.ready('exhibition');
+    world.lastPerformance().done();
+    world.shell.lean('south', 0.2);
+    expect(world.loads).toEqual(['crossroads', 'exhibition']);
+  });
+
+  // [utest->req~route-lean-prefetch~1]
+  it.each<[string, SheetId, Direction]>([
+    ['a spin', 'drawing-room', 'east'],
+    ['a dead end', 'workshop', 'north'],
+    ['a claimed edge', 'exhibition', 'east'],
+  ])('asks for nothing toward %s', async (_kind, start, direction) => {
+    const world = await createRestingWorld(start);
+    world.shell.lean(direction, 0.5);
+    expect(world.loads).toEqual([start]);
+  });
+
+  // [utest->req~route-lean-prefetch~1]
+  it('says nothing if that load fails, leaving the turn to report it', async () => {
+    const world = await createRestingWorld('crossroads', ['exhibition']);
+    world.shell.lean('north', 0.2);
+    await settle();
+    expect(world.failures).toEqual([]);
+    expect(world.replaced).toEqual([]);
+
+    world.shell.press('north');
+    await settle();
+    expect(world.failures).toHaveLength(1);
+    expect(world.replaced).toEqual(['exhibition']);
+  });
+});
+
+describe('the report of a turn', () => {
+  it('names the destination as the turn begins, before it has loaded', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.press('north');
+    expect(world.turns).toEqual(['exhibition']);
+  });
+
+  it('comes from a released lean as from a press', async () => {
+    const world = await createRestingWorld('crossroads');
+    world.shell.lean('east', 0.8);
+    world.shell.release();
+    expect(world.turns).toEqual(['workshop']);
+  });
+
+  it.each<[string, SheetId, (shell: Shell) => void]>([
+    [
+      'a spin',
+      'drawing-room',
+      (shell) => {
+        shell.press('east');
+      },
+    ],
+    [
+      'a refusal',
+      'workshop',
+      (shell) => {
+        shell.press('north');
+      },
+    ],
+    [
+      'an arrival',
+      'crossroads',
+      (shell) => {
+        shell.arrive('workshop');
+      },
+    ],
+    [
+      'a claimed edge',
+      'exhibition',
+      (shell) => {
+        shell.press('east');
+      },
+    ],
+  ])('does not come from %s', async (_move, start, move) => {
+    const world = await createRestingWorld(start);
+    move(world.shell);
+    await settle();
+    expect(world.turns).toEqual([]);
   });
 });

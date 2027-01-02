@@ -97,6 +97,14 @@ export interface ShellOptions {
   /** Marks the label of the edge leaned toward, and none once the leaning stops. */
   readonly highlightEdge: (direction: Direction | undefined) => void;
   /**
+   * Hears of each turn to another sheet as it begins, before the destination has
+   * loaded.
+   *
+   * @remarks
+   * Not called for a spin, a refusal or an arrival.
+   */
+  readonly onTurn: (destination: SheetId) => void;
+  /**
    * Loads a sheet's own page in place of the current history entry.
    *
    * @remarks
@@ -144,7 +152,7 @@ interface Move {
  */
 export function createShell(options: ShellOptions): Shell {
   const { map, registry, createBox, performer, notes, showEdges, highlightEdge } = options;
-  const { replaceWithPage, reportFailure } = options;
+  const { onTurn, replaceWithPage, reportFailure } = options;
   const navigator = createNavigator(map, options.start);
   const noteChoice = createNoteChoice(options.random);
 
@@ -162,7 +170,21 @@ export function createShell(options: ShellOptions): Shell {
     return edges;
   };
 
+  // The sheets whose modules have been asked for.
+  const requested = new Set<SheetId>();
+
+  // Starts loading a sheet that may be turned to, so a press finds it ready.
+  const warm = (sheet: SheetId): void => {
+    const loader = registry[sheet];
+    if (loader === undefined || requested.has(sheet)) return;
+    requested.add(sheet);
+    loader().catch(() => {
+      // A turn to the sheet asks again, and reports the failure then.
+    });
+  };
+
   const holdSheet = (sheet: SheetId, onReady: () => void, onFailure: () => void): HeldSheet => {
+    requested.add(sheet);
     const box = createBox();
     let mounted: MountedSheet | undefined;
     let isReleased = false;
@@ -280,6 +302,7 @@ export function createShell(options: ShellOptions): Shell {
       move.spun = direction;
       playLeaf(showing);
     } else {
+      onTurn(to);
       move.destination = loadDestination(to, playLeaf);
     }
   };
@@ -298,6 +321,7 @@ export function createShell(options: ShellOptions): Shell {
     const { state } = navigator;
     if (state.kind === 'leaning') {
       isLeaning = true;
+      warm(state.destination);
       const lean = { direction: state.direction, progress: state.progress };
       showing.lean(lean);
       highlightEdge(state.direction);

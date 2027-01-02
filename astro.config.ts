@@ -4,5 +4,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://safford.dev',
   output: 'static',
+  // A file per page, such as workshop.html, which the host serves at /workshop
+  // and redirects /workshop/ to.
+  build: { format: 'file' },
+  trailingSlash: 'never',
   devToolbar: { enabled: false },
 });

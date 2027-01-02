@@ -23,8 +23,8 @@ export interface EdgeLabels {
 }
 
 /**
- * Puts the labels in the stage, ahead of the sheets so they take focus first,
- * and lets the stage take focus from a label that is hidden.
+ * Puts the labels first in the stage, ahead of the sheets so they take focus
+ * first, and lets the stage take focus from a label that is hidden.
  */
 export function createEdgeLabels(stage: HTMLElement): EdgeLabels {
   const page = stage.ownerDocument;
@@ -41,7 +41,7 @@ export function createEdgeLabels(stage: HTMLElement): EdgeLabels {
     holder.append(button);
     return { direction, button };
   });
-  stage.append(holder);
+  stage.prepend(holder);
 
   return {
     show(edges) {
