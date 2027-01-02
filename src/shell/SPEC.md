@@ -782,7 +782,18 @@ In: the History API router built on the navigator, one prerendered page per shee
 
 ### Behaviour
 
-Each sheet has its own address and its own prerendered page: `/` for Crossroads, then `/workshop`, `/guild-hall`, `/exhibition`, `/drawing-room` and `/pumping-station`. A visitor who opens an address starts resting on that sheet with no turn. When a turn begins the address changes to the destination, so Back in the middle of a turn returns to the sheet being left. Back and Forward arrive, with no turn, on the sheet they name, as soon as it is ready. A sheet's module is loaded on demand, and leaning toward an edge starts loading the sheet beyond it, so a press is usually ready when it comes. An address that names no sheet gets the site's not-found page.
+Each sheet has its own address and its own prerendered page: `/` for Crossroads, then `/workshop`, `/guild-hall`, `/exhibition`, `/drawing-room` and `/pumping-station`. A visitor who opens an address starts resting on that sheet with no turn, and the shell draws that sheet into what its page already holds. When a turn to another sheet begins the address changes to the destination, so Back in the middle of a turn returns to the sheet being left. A spin, a refusal, an arrival and a press on a claimed edge add no history entry. Back and Forward arrive, with no turn, on the sheet they name, as soon as it is ready. A sheet's module is loaded on demand, and leaning toward an edge starts loading the sheet beyond it, so a press is usually ready when it comes. An address that names no sheet gets the site's not-found page. A trailing slash redirects to the bare address, query strings and fragments are ignored, and capitals matter.
+
+Each page has its own title, which the router also sets whenever the address changes:
+
+| Address            | Title                                    |
+| ------------------ | ---------------------------------------- |
+| `/`                | Anthony Safford                          |
+| `/workshop`        | Work · Anthony Safford                   |
+| `/guild-hall`      | Consulting · Anthony Safford             |
+| `/exhibition`      | Projects · Anthony Safford               |
+| `/drawing-room`    | Contact · Anthony Safford                |
+| `/pumping-station` | How this site was made · Anthony Safford |
 
 ### Criteria
 
@@ -824,9 +835,9 @@ Needs: itest
 
 #### The address follows the turn
 
-`req~route-address-follows~1`
+`req~route-address-follows~2`
 
-WHEN a turn begins, the router SHALL push the destination sheet's address onto the browser's history.
+WHEN a turn to another sheet begins, the router SHALL push the destination sheet's address onto the browser's history, and SHALL push nothing for a spin.
 
 Covers:
 
@@ -872,9 +883,33 @@ Needs: utest
 
 #### An unknown address is not found
 
-`req~route-not-found~1`
+`req~route-not-found~2`
 
-IF an address names no sheet, THEN the site SHALL answer with its not-found page.
+IF an address names no sheet, THEN the site SHALL answer with its not-found page, which reads "There is no sheet at this address." and links to Crossroads.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### Each page has its title
+
+`req~route-title~1`
+
+Each sheet's page SHALL carry that sheet's title, and the router SHALL set the title whenever the address changes.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### The first sheet reuses its page
+
+`req~shell-first-sheet-reuses-page~1`
+
+WHEN the shell mounts the first sheet of a visit, it SHALL hand it the element that the prerendered page holds for that sheet, with its contents in place.
 
 Covers:
 
