@@ -1,0 +1,81 @@
+/*
+ * The edge labels: small paper chips on the four edges of the stage. The two
+ * colours are written out until the colour tokens exist, and the face falls back
+ * until its file is served.
+ */
+.edge-labels {
+  --edge-label-ink: #161513;
+  --edge-label-paper: #fbfaf6;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.edge-labels button {
+  /* One stage unit: the visible stage is 1509.43 of them wide. */
+  --unit: calc(100cqw / 1509.43);
+  --offset: calc(16.6 * var(--unit));
+
+  position: absolute;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: calc(7.5 * var(--unit)) calc(10.6 * var(--unit));
+  background: color-mix(in srgb, var(--edge-label-paper) 86%, transparent);
+  color: var(--edge-label-ink);
+  font:
+    700 max(10px, calc(11.17 * var(--unit))) / 1 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.edge-labels button[data-edge='north'] {
+  top: var(--offset);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.edge-labels button[data-edge='south'] {
+  bottom: var(--offset);
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* Turned a quarter about its own middle, then moved in to sit on its outer side. */
+.edge-labels button[data-edge='west'] {
+  top: 50%;
+  left: var(--offset);
+  transform: translate(-50%, -50%) rotate(-90deg) translateY(50%);
+}
+
+.edge-labels button[data-edge='east'] {
+  top: 50%;
+  right: var(--offset);
+  transform: translate(50%, -50%) rotate(90deg) translateY(50%);
+}
+
+.edge-labels button[data-leaned] {
+  background: var(--edge-label-ink);
+  color: var(--edge-label-paper);
+}
+
+.edge-labels button[data-claimed]:hover,
+.edge-labels button[data-claimed]:focus-visible {
+  background: var(--edge-label-paper);
+}
+
+/* The paper halo keeps the ink ring in sight over dark art. */
+.edge-labels button:focus-visible {
+  outline: 2px solid var(--edge-label-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--edge-label-paper);
+}

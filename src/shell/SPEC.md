@@ -641,7 +641,7 @@ Tell a visitor which edges lead somewhere without turning the sheet into a menu.
 
 ### Scope
 
-In: showing, placing and focusing the labels, and the words they carry.
+In: showing, placing and focusing the labels, their look and highlight, and the words they carry. Out: a colour pair for each sheet (Design Tokens in Code) and the font files (Self-Hosted Fonts).
 
 ### Behaviour
 
@@ -656,7 +656,17 @@ Each edge that turns to another sheet shows a short label in parentheses. The la
 | Pumping Station | (SITE)       |
 | Crossroads      | (CROSSROADS) |
 
-A label is also the keyboard's way to an edge. A dead end and a spin show no label. An edge a sheet has claimed shows the words the sheet gives it, and none when the sheet gives none.
+A label is also the keyboard's way to an edge. A dead end and a spin show no label. An edge a sheet has claimed shows the words the sheet gives it, and none when the sheet gives none. The shell puts the parentheses around every label, so a sheet gives bare words, such as `NO. 3`.
+
+**Look.** A label is a small paper chip with square corners and no border. It is set in JetBrains Mono 700, falling back to the system's monospace face until Self-Hosted Fonts brings the file, at 11.17 units and never below 10 CSS pixels, with a line height of 1 and letter spacing of 0.14 em. The chip is padded 7.5 units above and below the words and 10.6 at either end. Units are stage units, where the visible stage is 1509.43 wide. One pair of colours serves every sheet until the colour tokens exist: ink `#161513` on paper `#fbfaf6`, with the paper at 86% opacity.
+
+**Place.** Each label is centred along its edge, with its outer side 16.6 units in from it. North and south read level. The west label is turned to read from bottom to top, and the east label from top to bottom.
+
+**Highlight.** While the visitor leans toward an edge, on any sheet, its label inverts to paper on solid ink. A claimed edge is not leaned toward, so its label turns to ink on solid paper while the pointer is over it or the keyboard has focused it. Colour changes take 0.3 s, under reduced motion too.
+
+**During a move.** The labels of the sheet being left stay as they are until the turn or arrival has finished, and then give way to those of the sheet landed on.
+
+**Focus.** A label is named by its words and its edge, as in "(WORK), east edge". A label focused by keyboard shows a ring of 2px solid ink, offset 2px, over a paper halo so that it shows on dark art. IF a focused label is hidden for any reason, such as an arrival on a sheet with nothing beyond that edge, or the end of the Exhibition's hall, focus moves to the stage, which shows no ring of its own.
 
 ### Criteria
 
@@ -686,9 +696,9 @@ Needs: utest
 
 #### A label is written in parentheses
 
-`req~label-parentheses~1`
+`req~label-parentheses~2`
 
-The shell SHALL write every label inside parentheses.
+The shell SHALL put parentheses around the words of every label, including the bare words a sheet gives for a claimed edge.
 
 Covers:
 
@@ -698,15 +708,67 @@ Needs: utest
 
 #### A label is a real control
 
-`req~label-focusable~1`
+`req~label-focusable~2`
 
-The shell SHALL make each label reachable by keyboard focus and SHALL name the edge it controls.
+The shell SHALL make each label reachable by keyboard focus, SHALL name it with its words followed by the edge it controls, as in "(WORK), east edge", and SHALL show a ring around one focused by keyboard.
 
 Covers:
 
 - `feat~navigation~1`
 
 Needs: itest
+
+#### A label sits on its edge
+
+`req~label-placement~1`
+
+The shell SHALL centre each label along its edge with its outer side 16.6 units in from that edge, level on north and south, reading from bottom to top on west and from top to bottom on east.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### A lean lights its label
+
+`req~label-highlight~1`
+
+WHILE a visitor leans toward an edge that shows a label, the shell SHALL show that label as paper on solid ink, and WHILE the pointer is over a claimed edge's label or the keyboard has focused it, SHALL show it as ink on solid paper.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### Labels change when the move is over
+
+`req~label-swap-on-finish~1`
+
+WHILE a turn or an arrival is under way, the shell SHALL keep showing the labels of the sheet being left, and WHEN it has finished SHALL show those of the sheet landed on.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: utest
+
+#### A hidden label gives up focus
+
+`req~label-hidden-focus~1`
+
+IF a focused label is hidden, THEN the shell SHALL move focus to the stage.
+
+Covers:
+
+- `feat~navigation~1`
+
+Needs: itest
+
+#### The labels look like neighbours' names
+
+By eye: the labels read as small paper tags naming what lies beyond, clear over every sheet's art, and the sheet does not read as a menu.
 
 ## Routing, URLs and Per-Sheet Prerender
 

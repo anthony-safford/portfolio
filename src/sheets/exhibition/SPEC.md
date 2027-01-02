@@ -349,7 +349,7 @@ In: the hall's positions, the claim on the east and west edges, the labels' word
 
 **The hall.** Bay `n` holds Case No. `n`: Case No. 1 at the first position, then Nos. 2 to 10 along the hall to the west. The sheet starts at position 0, which shows Case No. 1 on the right and Case No. 2 left of centre. Positions run from 0 to 8, and each is one bay (640 units) further west than the last, so the last position shows Nos. 9 and 10.
 
-**The edges.** The sheet asks the shell for its west and east edges, so that a press on either reaches the sheet and no turn begins. A press is a click or tap on the label, Enter on a focused label, an arrow key, or a swipe, as the shell takes them. A press on the west edge walks one bay west, and a press on the east edge one bay east. The shell draws each label in the words the sheet gives it: the west label reads `(NO. p+3)` and the east label `(NO. p)`, where p is the position, so each names the case that the walk brings into view. The west label is not shown at position 8, and the east label is not shown at position 0. A press on an edge with no label does nothing.
+**The edges.** The sheet asks the shell for its west and east edges, so that a press on either reaches the sheet and no turn begins. A press is a click or tap on the label, Enter on a focused label, an arrow key, or a swipe, as the shell takes them. A press on the west edge walks one bay west, and a press on the east edge one bay east. The shell draws each label in the words the sheet gives it, inside parentheses: the sheet gives `NO. p+3` for the west edge and `NO. p` for the east, where p is the position, so the labels read `(NO. p+3)` and `(NO. p)` and each names the case that the walk brings into view. The west label is not shown at position 8, and the east label is not shown at position 0. A press on an edge with no label does nothing.
 
 **The walk.** A walk moves the hall by 640 units in 1350 ms, on the curve 4q³ for the first half and 1 − (2 − 2q)³ ÷ 2 for the second half, where q is the part of the 1350 ms gone. While it moves, input to the edges is ignored and not queued.
 
@@ -408,9 +408,9 @@ Needs: utest
 
 #### The edges' labels name the next case
 
-`req~exhibition-walk-labels~1`
+`req~exhibition-walk-labels~2`
 
-At position p the west label SHALL read `(NO. p+3)` and the east label `(NO. p)`, the west label SHALL be absent at position 8, and the east label SHALL be absent at position 0.
+At position p the sheet SHALL give `NO. p+3` as the west label's words and `NO. p` as the east label's, SHALL give no west words at position 8, and SHALL give no east words at position 0.
 
 Covers:
 

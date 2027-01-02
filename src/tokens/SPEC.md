@@ -30,10 +30,6 @@ The values are the sealed prototype's. The rule behind the Reduced column is to 
 | `turn.durationMs`      | 760    | 0       | The sheet changes at once, hidden under the fade      |
 | `travel.fadeMs`        | 0      | 200     | The fade                                              |
 | `lean.liftDeg`         | 11     | 0       | No lift                                               |
-| `label.shiftPx`        | 10     | 0       | Label stays in place                                  |
-| `label.barGrowPx`      | 120    | 120     | Bar still grows: small and in place                   |
-| `label.stretchPct`     | 55     | 0       | Type width stays still                                |
-| `name.stretchPct`      | 50     | 0       | Centre name stays still                               |
 | `refuse.strainMs`      | 1500   | 0       | No failed attempt                                     |
 | `refuse.shakeMs`       | 460    | 0       | No head shake                                         |
 | `refuse.flashMs`       | 0      | 400     | The edge flashes instead                              |
@@ -72,7 +68,7 @@ Needs: utest
 
 #### The values are the sealed ones
 
-`req~motion-token-values~2`
+`req~motion-token-values~3`
 
 The motion token set SHALL hold the tokens and values in the table above, in both modes.
 
