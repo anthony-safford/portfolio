@@ -8,7 +8,9 @@
     "coverage",
     "playwright-report",
     "test-results",
-    ".local"
+    ".local",
+    // Art, like the sealed demos: kept as approved. Its types are in draw.d.ts.
+    "tools/roadmap/draw.js"
   ],
   "compilerOptions": {
     "allowImportingTsExtensions": true,

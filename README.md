@@ -2,7 +2,7 @@
 
 The source of Anthony Safford's portfolio site: a folded map of six sheets that you explore by turning from one to the next, built with a craftsman's care.
 
-> The live roadmap map goes here once the board exists.
+![Roadmap map of the six sheets, coloured in as each part is built](https://raw.githubusercontent.com/anthony-safford/portfolio/readme-art/roadmap.svg)
 
 ## How it's built
 

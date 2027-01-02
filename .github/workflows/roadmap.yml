@@ -1,0 +1,63 @@
+name: Roadmap map
+
+# Redraws the README's roadmap map from the epics' sub-issue counts and keeps it
+# on the orphan branch readme-art, so main is never written to. The daily run
+# catches what no issue event reports, such as a sub-issue moved between epics.
+on:
+  issues:
+    types: [opened, closed, reopened, deleted]
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/roadmap/**
+      - .github/workflows/roadmap.yml
+
+permissions:
+  contents: write
+  issues: read
+
+# One run at a time, so two never push to the branch at once.
+concurrency:
+  group: roadmap
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    name: Draw and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The tool has no dependencies, so nothing is installed.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: node tools/roadmap/update.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Built with git's plumbing, so the checkout never leaves main and the
+      # branch holds the one file.
+      - name: Commit the map to readme-art if it changed
+        shell: bash
+        env:
+          GIT_AUTHOR_NAME: Anthony Safford
+          GIT_AUTHOR_EMAIL: 102701217+anthony-safford@users.noreply.github.com
+          GIT_COMMITTER_NAME: Anthony Safford
+          GIT_COMMITTER_EMAIL: 102701217+anthony-safford@users.noreply.github.com
+        run: |
+          blob=$(git hash-object -w roadmap.svg)
+          parent=''
+          existing=$(git ls-remote --heads origin readme-art)
+          if [ -n "$existing" ]; then
+            git fetch --depth=1 origin readme-art
+            parent=$(git rev-parse FETCH_HEAD)
+            if [ "$(git rev-parse --quiet --verify FETCH_HEAD:roadmap.svg)" = "$blob" ]; then
+              echo "The map has not changed."
+              exit 0
+            fi
+          fi
+          tree=$(printf '100644 blob %s\troadmap.svg\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m 'chore(readme): update the roadmap map')
+          git push origin "$commit:refs/heads/readme-art"

@@ -67,6 +67,10 @@ export default defineConfig(
     'playwright-report/',
     'test-results/',
     '.local/',
+    // The roadmap map's drawing is art, like the sealed demos: it is kept as
+    // approved, not held to the code rules (draw.d.ts gives its types). The
+    // coming no-written-colours lint must skip it too.
+    'tools/roadmap/draw.js',
   ]),
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
